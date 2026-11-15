@@ -1,0 +1,16 @@
+#,description,part,kind,direction,nominal,plus,minus,mean,tolerance,pct_wc,pct_rss,source
+1,Steel frame: datum B to lower-guide axle (basic),,dimension,+,65.9,0.0,0.0,65.9,0.0,0.0,0.0,"ES-HD-101 drawing, theoretically exact"
+2,Lower-guide axle hole position (PMI),,position,+,0.0,0.05,0.05,0.0,0.05,42.553,67.801,
+3,Axle in Ø5 H7 hole (floats),,assembly shift,+,0.0,0.01,0.01,0.0,0.01,8.511,2.712,hole LMC 5.012 - axle MMC 4.992
+4,Ceramic bearing 625: outer radius,,dimension,+,8.0,0.0,0.004,7.998,0.002,1.702,0.108,"ISO 492 normal class, D 16 0/-0.008"
+5,Bearing radial clearance (C0),,other,+,0.0,0.0065,0.0065,0.0,0.0065,5.532,1.146,625 C0: 0.002-0.013
+6,Steel frame: datum B to ruby-holder dowel hole (basic),,dimension,-,72.0,0.0,0.0,72.0,0.0,0.0,0.0,proposal: holder on the steel frame
+7,"Dowel hole position (laser cut + reamed, Ø0.05)",,position,+,0.0,0.025,0.025,0.0,0.025,21.277,16.95,proposal
+8,Dowel Ø3 m6 in Ø3 H7 (fit clearance),,assembly shift,+,0.0,0.004,0.004,0.0,0.004,3.404,0.434,"ISO 286 3 H7/m6: -0.008..+0.008, half the max clearance"
+9,Ruby guide holder: dowel to wire axis (machined),,dimension,-,1.9,0.02,0.02,1.9,0.02,17.021,10.848,proposal: machined holder
+
+method,tolerance,min,max,verdict
+worst case,0.11750000000000001,-0.11949999999998957,0.11550000000001044,FAILS
+RSS,0.06072273050514116,-0.06272273050513072,0.058722730505151595,OK
+adjusted RSS (1.5 x RSS),0.09108409575771174,-0.09308409575770131,0.08908409575772218,OK
+MRSS (Cf 1.2841),0.07797238089677026,-0.07997238089675983,0.0759723808967807,OK

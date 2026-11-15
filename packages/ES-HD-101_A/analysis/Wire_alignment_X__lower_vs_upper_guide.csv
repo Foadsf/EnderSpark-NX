@@ -1,0 +1,15 @@
+#,description,part,kind,direction,nominal,plus,minus,mean,tolerance,pct_wc,pct_rss,source
+1,Steel frame: datum B to lower-guide axle (basic),,dimension,+,65.9,0.0,0.0,65.9,0.0,0.0,0.0,"ES-HD-101 drawing, theoretically exact"
+2,Lower-guide axle hole position (PMI),,position,+,0.0,0.05,0.05,0.0,0.05,17.036,12.036,
+3,Axle in Ø5 H7 hole (floats),,assembly shift,+,0.0,0.01,0.01,0.0,0.01,3.407,0.481,hole LMC 5.012 - axle MMC 4.992
+4,Ceramic bearing 625: outer radius,,dimension,+,8.0,0.0,0.004,7.998,0.002,0.681,0.019,"ISO 492 normal class, D 16 0/-0.008"
+5,Bearing radial clearance (C0),,other,+,0.0,0.0065,0.0065,0.0,0.0065,2.215,0.203,625 C0: 0.002-0.013
+6,Steel / feeder frame lap: M4 in Ø4.1 holes (floats),,assembly shift,+,0.0,0.075,0.075,0.0,0.075,25.554,27.081,hole LMC 4.1 - screw MMC 3.95
+7,Feeder frame: lap hole to upper-guide M4 hole,,dimension,-,72.0,0.1,0.1,72.0,0.1,34.072,48.143,"ES-HD-102, printed (FDM capability)"
+8,Ruby guide holder: hole to wire axis,,dimension,-,1.9,0.05,0.05,1.9,0.05,17.036,12.036,holder not in upstream; required offset
+
+method,tolerance,min,max,verdict
+worst case,0.29350000000000004,-0.2954999999999896,0.2915000000000105,FAILS
+RSS,0.14412234386104053,-0.1461223438610301,0.14212234386105096,FAILS
+adjusted RSS (1.5 x RSS),0.2161835157915608,-0.21818351579155038,0.21418351579157124,FAILS
+MRSS (Cf 1.3149),0.18950515933707113,-0.1915051593370607,0.18750515933708156,FAILS

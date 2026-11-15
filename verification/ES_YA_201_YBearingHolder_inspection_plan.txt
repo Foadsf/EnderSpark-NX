@@ -1,0 +1,22 @@
+PMI of ES_YA_201_YBearingHolder: inspection plan, functional gauge, checks
+Standard: ISO GPS (ISO 8015 independency); general tolerances ISO 2768-mK
+
+ No.  Requirement                                        Lower     Upper  Datums    Method
+   1  Ø19.000 H8 (+0.033/0) Ⓔ                           19.000    19.033            GO gauge (envelope) and two-point NO-GO, or CMM
+      envelope: perfect form at MMC
+   2  perpendicularity | Ø0.050 | A                      0.000     0.050  A         CMM
+   3  6.000 +0.200/0                                     6.000     6.200            caliper, height gauge or CMM
+   4  2X Ø5.200 +0.200/0                                 5.200     5.400            bore gauge or CMM
+      2 places
+   5  position | Ø0.300 (M) | A | B                      0.000     0.300  A|B       functional gauge (virtual condition) or CMM
+      0.300 at MMC (5.200), up to 0.500 at LMC (5.400)
+
+Functional gauge
+  gauge pin x2               Ø4.900      position | Ø0.300 (M) | A | B  (virtual condition: MMC 5.2 - 0.3)
+
+Checks: 1 finding(s)
+  note    PMI_Dimension002: ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate
+
+Datum reference frames (degrees of freedom, Drake 5.9.7: a plane arrests 3, 2 or 1 in order of precedence, an axis up to 4):
+  A arrests 3 of 6 degrees of freedom (A 3); free: translation along X; translation along Y; rotation about Z
+  A | B arrests 5 of 6 degrees of freedom (A 3, B 2); free: rotation about Z through (20, 34, 0)

@@ -66,7 +66,7 @@ define(G, "ym_s3_a1", 47.5, "Arc slot 3 end angle", unit="deg")
 G = "yaxis_alu"
 define(G, "yal_t", 6, "Aluminium Y holder plate thickness (6082 plate, CNC cut)")
 define(G, "yal_x1", 94.95, "Aluminium Y holder right edge")
-define(G, "yal_by", 34.5, "Aluminium Y holder bearing axis Y")
+define(G, "yal_by", 34, "Aluminium Y holder bearing axis Y (ECO-001: was 34.5; now on the rear holder's axis)")
 define(G, "yal_mx", 75.035, "Aluminium Y holder motor axis X")
 define(G, "yal_notch_x", 40.067, "Aluminium Y holder: lobe flank meets the top edge")
 define(G, "yal_slit", 0.4, "Aluminium Y holder flexure slit width")

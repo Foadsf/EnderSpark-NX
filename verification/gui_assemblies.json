@@ -27,62 +27,75 @@
     "grounded": "GroundedJoint"
    }
   },
-  "clearance": {
-   "pairs": 5,
+  "clearance_machine_level": {
+   "pairs": 3,
    "by_kind": {
-    "touching": 1,
+    "touching": 3
+   }
+  },
+  "clearance_subassemblies": {
+   "ES_AS_100_Head": {
+    "pairs": 9,
+    "by_kind": {
+     "touching": 8,
+     "soft": 1
+    },
+    "report": "clearance_ES_AS_100_Head.txt"
+   },
+   "ES_AS_200_YAxis": {
+    "pairs": 7,
+    "by_kind": {
+     "touching": 7
+    },
+    "report": "clearance_ES_AS_200_YAxis.txt"
+   },
+   "ES_AS_300_XDrive": {
+    "pairs": 3,
+    "by_kind": {
+     "touching": 1,
+     "soft": 2
+    },
+    "report": "clearance_ES_AS_300_XDrive.txt"
+   },
+   "ES_AS_400_Tank": {
+    "pairs": 17,
+    "by_kind": {
+     "touching": 13,
+     "hard": 4
+    },
+    "report": "clearance_ES_AS_400_Tank.txt"
+   },
+   "ES_AS_500_EBox": {
+    "pairs": 2,
+    "by_kind": {
+     "touching": 1,
+     "soft": 1
+    },
+    "report": "clearance_ES_AS_500_EBox.txt"
+   },
+   "ES_AS_900_Ender3V2Frame": {
+    "pairs": 6,
+    "by_kind": {
+     "touching": 6
+    },
+    "report": "clearance_ES_AS_900_Ender3V2Frame.txt"
+   }
+  },
+  "clearance_components": {
+   "pairs": 49,
+   "by_kind": {
+    "touching": 41,
+    "soft": 4,
     "hard": 4
    },
-   "hard": [
-    {
-     "a": "Wire feeder head",
-     "a_name": "Link",
-     "b": "Water tank",
-     "b_name": "Link003",
-     "distance": 0.0,
-     "kind": "hard",
-     "penetration": 6.527394804022947,
-     "status": "New",
-     "volume": 727.1562260147953,
-     "zone": 1.0
-    },
-    {
-     "a": "Y axis drive",
-     "a_name": "Link001",
-     "b": "Ender-3 V2 frame (nominal)",
-     "b_name": "Link005",
-     "distance": 0.0,
-     "kind": "hard",
-     "penetration": 1.0000002000007555,
-     "status": "New",
-     "volume": 757.5256673234809,
-     "zone": 1.0
-    },
-    {
-     "a": "X axis drive",
-     "a_name": "Link002",
-     "b": "Water tank",
-     "b_name": "Link003",
-     "distance": 0.0,
-     "kind": "hard",
-     "penetration": 8.0,
-     "status": "New",
-     "volume": 502.65482457436724,
-     "zone": 1.0
-    },
-    {
-     "a": "X axis drive",
-     "a_name": "Link002",
-     "b": "Ender-3 V2 frame (nominal)",
-     "b_name": "Link005",
-     "distance": 0.0,
-     "kind": "hard",
-     "penetration": 1.0000000000004654,
-     "status": "New",
-     "volume": 441.48435465643695,
-     "zone": 1.0
-    }
-   ]
+   "report": "clearance_components.txt"
+  },
+  "volume_claims": {
+   "claims": 7,
+   "findings": {
+    "intrusion": 8,
+    "overlap": 5
+   }
   }
  },
  "ok": true

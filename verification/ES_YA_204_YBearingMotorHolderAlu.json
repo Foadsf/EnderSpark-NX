@@ -1,9 +1,9 @@
 {
  "part": "ES_YA_204_YBearingMotorHolderAlu",
  "reference": "Parts/Sheetmetal/y bearing +motor holder ender 3v2_alu.STEP",
- "volume": 18675.92,
+ "volume": 18673.45,
  "ref_volume": 18815.45,
- "volume_dev_pct": -0.74,
+ "volume_dev_pct": -0.75,
  "bbox_min": [
   -0.0,
   -20.0,
@@ -35,6 +35,7 @@
  "features": 8,
  "errors": [],
  "note": "SheetMetal base wall + clamp tongue + slits; slit-end radii r0.5 and the tongue's r2/r5 blends simplified",
+ "ref_solids": 1,
  "pass": true,
  "tolerance": {
   "volume_pct": 3.0,

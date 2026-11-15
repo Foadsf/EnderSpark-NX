@@ -1,0 +1,23 @@
+unit schema Internal
+PMI ES_YA_204_YBearingMotorHolderAlu 10 
+PMI ES_YA_201_YBearingHolder 7 
+PMI ES_HD_105_XBearingHolderL 7 
+PMI ES_HD_107_WaterNozzle 5 
+PMI ES_HD_108_WireGuide 6 
+PMI ES_HD_101_SteelFrame 7 
+STEP pmi True 
+release ES-YA-204 A all files match 
+release ES-YA-201 A all files match 
+release ES-HD-105 A all files match 
+release ES-HD-107 A all files match 
+release ES-HD-108 A all files match 
+release ES-HD-101 A all files match 
+STEP plm True 
+clearance ES_AS_100_Head clearance rules []
+clearance ES_AS_200_YAxis clearance rules ['Link005|Link006=exclude']
+clearance ES_AS_300_XDrive clearance rules ['Link005|Link006=exclude']
+clearance ES_AS_400_Tank clearance rules ['Link|Link001=exclude', 'Link|Link002=exclude', 'Link|Link003=exclude', 'Link|Link004=exclude', 'Link001|Link002=exclude', 'Link001|Link003=exclude', 'Link001|Link004=exclude', 'Link002|Link003=exclude', 'Link002|Link004=exclude', 'Link003|Link004=exclude']
+clearance ES_AS_500_EBox clearance rules []
+clearance ES_AS_900_Ender3V2Frame clearance rules []
+clearance Component clearance rules ['Link016|Link017=exclude', 'Link025|Link026=exclude', 'Link027|Link028=exclude', 'Link027|Link029=exclude', 'Link027|Link030=exclude', 'Link027|Link031=exclude', 'Link028|Link029=exclude', 'Link028|Link030=exclude', 'Link028|Link031=exclude', 'Link029|Link030=exclude', 'Link029|Link031=exclude', 'Link030|Link031=exclude']
+STEP assemblies True 

@@ -1,0 +1,268 @@
+{
+ "step": "pmi",
+ "result": {
+  "ES_YA_204_YBearingMotorHolderAlu": {
+   "pmi": 10,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 8,
+   "callouts": [
+    "datum feature A",
+    "\u00d819.000 H7 (+0.021/0) \u24ba",
+    "datum feature B",
+    "perpendicularity | \u00d80.020 | A",
+    "flatness | 0.050",
+    "\u00d828.000 +0.100/0",
+    "position | \u00d80.100 | A | B",
+    "4X \u00d85.200 +0.100/0",
+    "position | \u00d80.200 (M) | A | B",
+    "6.000 \u00b10.100"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension001",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ],
+    [
+     "note",
+     "PMI_Dimension002",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ],
+    [
+     "note",
+     "PMI_Dimension003",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "step_ap242": {
+    "bytes": 119553,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_YA_204_YBearingMotorHolderAlu.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position\n\nNot written:\n  Diameter "
+   },
+   "drawing": {
+    "views": 2,
+    "inherited": 9,
+    "skipped": [
+     "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view ()'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Flatness', 'its face is not seen edge-on in this view')]}",
+     "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view ()'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Flatness', 'its face is not seen edge-on in this view')], 'View001': [('Diameter 19.000', 'already on this sheet'), ('Diameter 28.000', 'already on this sheet'), ('Diame"
+    ],
+    "pdf": 510808,
+    "dxf": 36449
+   }
+  },
+  "ES_YA_201_YBearingHolder": {
+   "pmi": 7,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 5,
+   "callouts": [
+    "datum feature A",
+    "\u00d819.000 H8 (+0.033/0) \u24ba",
+    "datum feature B",
+    "perpendicularity | \u00d80.050 | A",
+    "6.000 +0.200/0",
+    "2X \u00d85.200 +0.200/0",
+    "position | \u00d80.300 (M) | A | B"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension002",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "step_ap242": {
+    "bytes": 21753,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_YA_201_YBearingHolder.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with \u00b1 tolerances: 3; fits: H8; geometric tolerances: 1 perpendicularity, 1 position\n\nNot written:\n  Diameter 19.000: ISO 14405 envelope (E) ha"
+   },
+   "drawing": {
+    "views": 2,
+    "inherited": 5,
+    "skipped": [
+     "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 9.5, axis in the view Vector (-27.475, -3.0000000000000013, 0.0) -> Vector (-27.475, -13.000000000000002, 0.0), 16 lines, parallel ones at [16.0, 20.0, 54.835, 55.235, 70.95, 74.95] from the axis)'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 ",
+     "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 9.5, axis in the view Vector (-27.475, -3.0000000000000013, 0.0) -> Vector (-27.475, -13.000000000000002, 0.0), 16 lines, parallel ones at [16.0, 20.0, 54.835, 55.235, 70.95, 74.95] from the axis)'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 "
+    ],
+    "pdf": 461460,
+    "dxf": 11490
+   }
+  },
+  "ES_HD_105_XBearingHolderL": {
+   "pmi": 7,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 5,
+   "callouts": [
+    "datum feature A",
+    "\u00d816.000 H7 (+0.018/0) \u24ba",
+    "datum feature B",
+    "perpendicularity | \u00d80.030 | A",
+    "\u00d818.000 +0.100/0",
+    "1.500 +0.100/0",
+    "concentricity | \u00d80.200 | B"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension001",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "step_ap242": {
+    "bytes": 59616,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_HD_105_XBearingHolderL.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with \u00b1 tolerances: 3; fits: H7; geometric tolerances: 1 coaxiality, 1 perpendicularity\n\nNot written:\n  Diameter 16.000: ISO 14405 envelope (E)"
+   },
+   "drawing": {
+    "views": 2,
+    "inherited": 4,
+    "skipped": [
+     "{'View': [('Distance 1.500', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 9.5, axis in the view Vector (0.0, 3.4999999999999822, 0.0) -> Vector (0.0, 13.499999999999982, 0.0), 4 lines, parallel ones at [20.0, 20.0] from the axis)'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Concentricity",
+     "{'View': [('Distance 1.500', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 9.5, axis in the view Vector (0.0, 3.4999999999999822, 0.0) -> Vector (0.0, 13.499999999999982, 0.0), 4 lines, parallel ones at [20.0, 20.0] from the axis)'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Concentricity"
+    ],
+    "pdf": 454712,
+    "dxf": 29327
+   }
+  },
+  "ES_HD_107_WaterNozzle": {
+   "pmi": 5,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 3,
+   "callouts": [
+    "datum feature A",
+    "\u00d88.000 H8 (+0.022/0) \u24ba",
+    "concentricity | \u00d80.050 | A",
+    "25.000 \u00b10.100",
+    "Print in PLA, 0.1 mm layers, tip up\nRuby guide bore: ream H8 after printing"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension001",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "step_ap242": {
+    "bytes": 122051,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_HD_107_WaterNozzle.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A (1 datum systems); sizes: 1 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 2; fits: H8; geometric tolerances: 1 coaxiality\n\nNot written:\n  Note Print in PLA, 0.1 mm lay: a note has no AP242 se"
+   },
+   "drawing": {
+    "views": 2,
+    "inherited": 5,
+    "skipped": [
+     "{'View': [('Distance 25.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)')], 'View001': [('Diameter 16.000', 'already on this sheet'), ('Diameter 18.000', 'already on this sheet'), ('Distance 1.500', 'no matching edge in this view'), ('Datum B', 'its face is not seen edge-on in this view (r 8, axis in the ",
+     "{'View': [('Distance 25.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)')], 'View001': [('Diameter 8.000', 'already on this sheet'), ('Concentricity', 'already on this sheet'), ('Note Print in PLA, 0.1 mm lay', 'already on this sheet')]}"
+    ],
+    "pdf": 459620,
+    "dxf": 19703
+   }
+  },
+  "ES_HD_108_WireGuide": {
+   "pmi": 6,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 4,
+   "callouts": [
+    "datum feature A",
+    "datum feature C",
+    "\u00d82.000 H7 (+0.010/0) \u24ba",
+    "position | \u00d80.050 | A | C",
+    "2X 3.200 +0.100/0",
+    "7.500 \u00b10.050"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension001",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ],
+    [
+     "note",
+     "PMI_Dimension002",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "step_ap242": {
+    "bytes": 63891,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_HD_108_WireGuide.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, C (1 datum systems); sizes: 1 diameter, 2 thickness; locations: 0; with \u00b1 tolerances: 3; fits: H7; geometric tolerances: 1 position\n\nNot written:\n  Diameter 2.000: ISO 14405 envelope (E) has no AP242 se"
+   },
+   "drawing": {
+    "views": 2,
+    "inherited": 6,
+    "skipped": [
+     "{'View': [('Diameter 2.000', 'no matching edge in this view'), ('Distance 7.500', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 8, axis in the view Vector (0.0, -12.49999995, 0.0) -> Vector (0.0, -2.4999999499999994, 0.0), 7 lines, parallel ones at [8.0, 8.0] from the axis)')], 'View001': [('Diameter 8.000', 'already on this sheet'), ('Concentricity', ",
+     "{'View': [('Diameter 2.000', 'no matching edge in this view'), ('Distance 7.500', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view (r 8, axis in the view Vector (0.0, -12.49999995, 0.0) -> Vector (0.0, -2.4999999499999994, 0.0), 7 lines, parallel ones at [8.0, 8.0] from the axis)')], 'View001': [('Distance 3.200', 'already on this sheet'), ('Datum C', 'alrea"
+    ],
+    "pdf": 464117,
+    "dxf": 36780
+   }
+  },
+  "ES_HD_101_SteelFrame": {
+   "pmi": 7,
+   "invalid": [],
+   "standard": "ISO",
+   "general": "ISO 2768-mK",
+   "characteristics": 4,
+   "callouts": [
+    "datum feature A",
+    "flatness | 0.200",
+    "2X \u00d84.000 +0.100/0",
+    "datum feature B",
+    "datum feature C",
+    "2X \u00d85.000 H7 (+0.012/0) \u24ba",
+    "position | \u00d80.100 | A | B | C"
+   ],
+   "checks": [
+    [
+     "note",
+     "PMI_Dimension",
+     "ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate"
+    ]
+   ],
+   "stackup": {
+    "as_designed": {
+     "Nominal": -0.0019999999999895657,
+     "WorstCaseMin": -0.2954999999999896,
+     "WorstCaseMax": 0.2915000000000105,
+     "RSSMin": -0.1461223438610301,
+     "RSSMax": 0.14212234386105096,
+     "AdjustedMin": -0.21818351579155038,
+     "AdjustedMax": 0.21418351579157124,
+     "MonteCarloPPM": 36760.0,
+     "Verdict": "worst case FAILS, adjusted RSS FAILS",
+     "Valid": true
+    },
+    "proposal_doweled_holder": {
+     "Nominal": -0.0019999999999895657,
+     "WorstCaseMin": -0.11949999999998957,
+     "WorstCaseMax": 0.11550000000001044,
+     "RSSMin": -0.06272273050513072,
+     "RSSMax": 0.058722730505151595,
+     "AdjustedMin": -0.09308409575770131,
+     "AdjustedMax": 0.08908409575772218,
+     "MonteCarloPPM": 0.0,
+     "Verdict": "worst case FAILS, adjusted RSS OK",
+     "Valid": true
+    }
+   },
+   "step_ap242": {
+    "bytes": 43905,
+    "result": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX\\export\\step_ap242\\ES_HD_101_SteelFrame.step\nSTEP AP242 with semantic PMI: schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B, C (1 datum systems); sizes: 2 diameter; locations: 0; with \u00b1 tolerances: 2; fits: H7; geometric tolerances: 1 flatness, 1 position\n\nNot written:\n  Diameter 4.000: 2X has no AP242 semantic form in OC"
+   },
+   "drawing": {
+    "views": 1,
+    "inherited": 3,
+    "skipped": [
+     "{'View': [('Datum A', 'its face is not seen edge-on in this view (r 1, axis in the view Vector (-4.5, -3.0, 0.0) -> Vector (5.5, -3.0, 0.0), 12 lines, parallel ones at [1.0, 1.0, 5.0, 11.0] from the axis)'), ('Flatness', 'its face is not seen edge-on in this view'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Datum C', 'its face is not"
+    ],
+    "pdf": 471896,
+    "dxf": 13560
+   }
+  }
+ },
+ "ok": true
+}

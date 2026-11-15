@@ -1,11 +1,11 @@
 Assembly clearance: ES_AS_200_YAxis clearance
-Default clearance zone 1 mm; 3 hard, 0 containment, 4 touching, 0 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 7 touching, 0 soft
 
-Object 1               Object 2               Interference  Distance Penetration  Volume mm³  Status
-Y rear bearing holder  Y rear bearing 698     hard             0.000       1.000       170.4  New
-Y lead screw           Y nut                  hard             0.000       8.000        78.0  New
-Y bearing + motor hold Y front bearing 698    hard             0.000       0.613         2.5  New
-Y bearing + motor hold Y motor                touching         0.000       0.000         0.0  New
-Y motor                Y pulley 20T (motor)   touching         0.000       0.000         0.0  New
-Y pulley 60T (lead scr Y lead screw           touching         0.000       0.000         0.0  New
-Y front bearing 698    Y lead screw           touching         0.000       0.000         0.0  New
+Object 1                             Object 2                             Interference  Distance Penetration  Volume mm³  Status
+Y bearing + motor holder (aluminium) Y front bearing 698                  touching         0.000       0.000         0.0  New
+Y bearing + motor holder (aluminium) Y motor                              touching         0.000       0.000         0.0  New
+Y front bearing 698                  Y lead screw                         touching         0.000       0.000         0.0  New
+Y motor                              Y pulley 20T (motor)                 touching         0.000       0.000         0.0  New
+Y pulley 60T (lead screw)            Y lead screw                         touching         0.000       0.000         0.0  New
+Y lead screw                         Y rear bearing 698                   touching         0.000       0.000         0.0  New
+Y rear bearing holder                Y rear bearing 698                   touching         0.000       0.000         0.0  New

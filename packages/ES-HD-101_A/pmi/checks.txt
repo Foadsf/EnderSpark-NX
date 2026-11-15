@@ -1,0 +1,1 @@
+ISO GPS (ISO 8015) checks: note: PMI_Dimension: ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate

@@ -39,7 +39,7 @@ HEAD_IN_MACHINE = P(V(-60, -39, 141), rot(("x", 90)))
 XDRIVE = [
     ("ES_PP_902_MGN12Rail", "MGN12 rail", P(V(-150, -10, 250), rot(("x", 90)))),
     ("ES_PP_903_MGN12HBlock", "MGN12H block", P(V(0, -10, 250), rot(("x", 90)))),
-    ("ES_HD_104_XMotorSupport", "X motor support (on top of the X beam)", P(V(-110, -21, 264), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
+    ("ES_HD_104_XMotorSupport", "X motor support (on top of the X beam)", P(V(-110, 45, 264), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
     ("ES_HD_105_XBearingHolderL", "X bearing holder left", P(V(-156, 20, 240), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
     ("ES_HD_106_XBearingHolderR", "X bearing holder right", P(V(150, 20, 240), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
     ("ES_PP_905_LeadScrewX", "X lead screw (behind the beam)", P(V(-150, 30, 250), rot(("y", 90)))),
@@ -49,14 +49,14 @@ XDRIVE = [
 # ---- Y axis at the front end of the 4040 rail (rail ends at Y -190 / +190)
 YAXIS = [
     ("ES_YA_204_YBearingMotorHolderAlu", "Y bearing + motor holder (aluminium)", P(V(-20, -190, 40), rot(("x", 90)))),
-    ("ES_PP_907_Bearing698", "Y front bearing 698", P(V(0, -190, 74.5), rot(("x", 90)))),
+    ("ES_PP_907_Bearing698", "Y front bearing 698", P(V(0, -190, 74), rot(("x", 90)))),
     ("ES_PP_904_Nema17", "Y motor", P(V(55.035, -190, 40), rot(("x", 90)))),
-    ("ES_PP_910_PulleyGT2_60T", "Y pulley 60T (lead screw)", P(V(0, -200, 74.5), rot(("x", 90)))),
+    ("ES_PP_910_PulleyGT2_60T", "Y pulley 60T (lead screw)", P(V(0, -200, 74), rot(("x", 90)))),
     ("ES_PP_911_PulleyGT2_20T", "Y pulley 20T (motor)", P(V(55.035, -200, 40), rot(("x", 90)))),
-    ("ES_PP_906_LeadScrewY", "Y lead screw", P(V(0, -215, 74.5), rot(("x", -90)))),
-    ("ES_PP_901_Tr8AntiBacklashNut", "Y nut", P(V(0, -20, 74.5), rot(("x", -90)))),
+    ("ES_PP_906_LeadScrewY", "Y lead screw", P(V(0, -205, 74), rot(("x", -90)))),   # y -205 .. 195: pulley, front and rear 698
+    ("ES_PP_901_Tr8AntiBacklashNut", "Y nut", P(V(0, -20, 74), rot(("x", -90)))),
     ("ES_YA_201_YBearingHolder", "Y rear bearing holder", P(V(20, 191, 40), rot(("x", 90), ("z", 180)))),
-    ("ES_PP_907_Bearing698", "Y rear bearing 698", P(V(0, 190, 74), rot(("x", -90)))),
+    ("ES_PP_907_Bearing698", "Y rear bearing 698", P(V(0, 191, 74), rot(("x", -90)))),
 ]
 
 # ---- tank on the Y bed, the head's lower arm inside it
@@ -82,8 +82,8 @@ EBOX_IN_MACHINE = P(V(300, -150, 80), rot(("x", 90)))
 # ---- Ender-3 V2 frame (nominal)
 FRAME = [
     ("ES_FR_921_Ext4040_YRail", "Y rail 4040", P(V(0, -190, 20), rot(("z", 90)))),
-    ("ES_FR_922_Ext2040_Cross", "Base crossbar front", P(V(-175, -170, 0), R())),
-    ("ES_FR_922_Ext2040_Cross", "Base crossbar rear", P(V(-175, 170, 0), R())),
+    ("ES_FR_922_Ext2040_Cross", "Base crossbar front", P(V(-175, -120, 0), R())),
+    ("ES_FR_922_Ext2040_Cross", "Base crossbar rear", P(V(-175, 120, 0), R())),
     ("ES_FR_923_Ext2040_Upright", "Z upright left", P(V(-165, 0, 20), rot(("y", -90)))),
     ("ES_FR_923_Ext2040_Upright", "Z upright right", P(V(185, 0, 20), rot(("y", -90)))),
     ("ES_FR_924_Ext2020_Top", "Top bar", P(V(-175, 0, 440), R())),

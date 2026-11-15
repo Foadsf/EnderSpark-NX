@@ -1,0 +1,83 @@
+{
+ "format": "freecad-nxstyle release package 1",
+ "profile": "release",
+ "package": {
+  "part_number": "ES-HD-105",
+  "revision": "A",
+  "description": "X bearing holder left (printed)",
+  "state": "Released",
+  "released_by": "EnderSpark-NX build",
+  "approved_by": "EnderSpark-NX build",
+  "version": "V1",
+  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "source_document": "parts/head/ES_HD_105_XBearingHolderL.FCStd",
+  "released": "2026-11-15",
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with ± tolerances: 3; fits: H7; geometric tolerances: 1 coaxiality, 1 perpendicularity",
+  "step_pmi_not_written": [
+   "Diameter 16.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written"
+  ],
+  "drawings": 1,
+  "standard": "ISO GPS (ISO 8015)",
+  "general_tolerances": "ISO 2768-mK",
+  "characteristics": 5,
+  "gauge_elements": 0,
+  "check_findings": 1,
+  "stackups": 0,
+  "units": "mm",
+  "digital_product_definition": "ISO 16792",
+  "created": "2026-11-15",
+  "created_with": "FreeCAD 1.1.4 with FreeCAD NX-Style"
+ },
+ "files": [
+  {
+   "path": "analysis/mass_properties.csv",
+   "bytes": 162,
+   "sha256": "122dada556f533e3f276829290290caa10a91d81540f28acf9f34db5c085a8e0",
+   "role": "table, analysis"
+  },
+  {
+   "path": "drawings/ES-HD-105_drawing.pdf",
+   "bytes": 437339,
+   "sha256": "e49c79032eea3ed85ecc9438fed72070b25d0db328d2f282d64409cfcfdbcc99",
+   "role": "drawing (PDF), drawings"
+  },
+  {
+   "path": "model/ES-HD-105_A.FCStd",
+   "bytes": 171418,
+   "sha256": "f880fbea278d6bf39741fa983df448a399d2ef92e9e71b4c4c6193579eb37865",
+   "role": "model (FreeCAD, native), model"
+  },
+  {
+   "path": "model/ES-HD-105_A.step",
+   "bytes": 56382,
+   "sha256": "5131d890eec524a41545d430b1b26a2534f0c2b33cafafa67daf1f01ecae635c",
+   "role": "model (STEP), model"
+  },
+  {
+   "path": "pmi/checks.txt",
+   "bytes": 142,
+   "sha256": "8d90e0d7154e7e121a1987f9adc635afa1d77267f665faf9c95b16f7d8407193",
+   "role": "report, pmi"
+  },
+  {
+   "path": "pmi/inspection_plan.csv",
+   "bytes": 863,
+   "sha256": "49a8cda24fbfc8c42ddaee6e05fa6b2f96f2baaff7914e924f7a7ce2dc15b480",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/pmi.json",
+   "bytes": 3177,
+   "sha256": "eed544dec1faf623300ac517e45c9f9e832e303eb1562cf493f994b797fd9d3b",
+   "role": "data, pmi"
+  }
+ ],
+ "losses": [
+  {
+   "what": "STEP: Diameter 16.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  }
+ ],
+ "pmi_complete": false
+}

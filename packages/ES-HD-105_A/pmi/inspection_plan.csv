@@ -1,0 +1,6 @@
+number,requirement,kind,segment,nominal,lower,upper,tolerance_from,upper_at_departure,uncertainty,tur,accept_lower,accept_upper,datums,feature,method,note
+1,Ø16.000 H7 (+0.018/0) Ⓔ,diameter,,16.0,16.0,16.018,ISO 286 H7,,,,,,,X bearing holder left:Face19,"GO gauge (envelope) and two-point NO-GO, or CMM",envelope: perfect form at MMC
+2,perpendicularity | Ø0.030 | A,perpendicularity,,0.0,0.0,0.03,individual,,,,,,A,X bearing holder left:Face19,CMM,
+3,Ø18.000 +0.100/0,diameter,,18.0,18.0,18.1,individual,,,,,,,X bearing holder left:Face6,bore gauge or CMM,
+4,1.500 +0.100/0,distance,,1.5000000000000062,1.5000000000000062,1.6000000000000063,individual,,,,,,,X bearing holder left:Face1 | X bearing holder left:Face16,"caliper, height gauge or CMM",
+5,concentricity | Ø0.200 | B,concentricity,,0.0,0.0,0.2,individual,,,,,,B,X bearing holder left:Face17,CMM,

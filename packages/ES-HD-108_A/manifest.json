@@ -1,0 +1,88 @@
+{
+ "format": "freecad-nxstyle release package 1",
+ "profile": "release",
+ "package": {
+  "part_number": "ES-HD-108",
+  "revision": "A",
+  "description": "Lower wire guide (brass)",
+  "state": "Released",
+  "released_by": "EnderSpark-NX build",
+  "approved_by": "EnderSpark-NX build",
+  "version": "V1",
+  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "source_document": "parts/head/ES_HD_108_WireGuide.FCStd",
+  "released": "2026-11-15",
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, C (1 datum systems); sizes: 1 diameter, 2 thickness; locations: 0; with ± tolerances: 3; fits: H7; geometric tolerances: 1 position",
+  "step_pmi_not_written": [
+   "Diameter 2.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "Distance 3.200: 2X has no AP242 semantic form in OCCT; not written"
+  ],
+  "drawings": 1,
+  "standard": "ISO GPS (ISO 8015)",
+  "general_tolerances": "ISO 2768-mK",
+  "characteristics": 4,
+  "gauge_elements": 0,
+  "check_findings": 2,
+  "stackups": 0,
+  "units": "mm",
+  "digital_product_definition": "ISO 16792",
+  "created": "2026-11-15",
+  "created_with": "FreeCAD 1.1.4 with FreeCAD NX-Style"
+ },
+ "files": [
+  {
+   "path": "analysis/mass_properties.csv",
+   "bytes": 162,
+   "sha256": "908139684cfcd4167a20404524e85847808a6442266ab6bdf6ea54c6136523d9",
+   "role": "table, analysis"
+  },
+  {
+   "path": "drawings/ES-HD-108_drawing.pdf",
+   "bytes": 452995,
+   "sha256": "34d26f53d0313c6b65be84875b2d74310b843c709fea2c7437ebccfaaeb2337e",
+   "role": "drawing (PDF), drawings"
+  },
+  {
+   "path": "model/ES-HD-108_A.FCStd",
+   "bytes": 75852,
+   "sha256": "8cee75c776e581dc58d72c040a094671dbfe02f433d262d59d0fcd3ce896466d",
+   "role": "model (FreeCAD, native), model"
+  },
+  {
+   "path": "model/ES-HD-108_A.step",
+   "bytes": 63389,
+   "sha256": "a901c4edc281920361afdc76d6ad7492e81813704edb212e9891559393617aca",
+   "role": "model (STEP), model"
+  },
+  {
+   "path": "pmi/checks.txt",
+   "bytes": 257,
+   "sha256": "cb98be9b217ffdcd41b87f6d5a1ecedda50796c4092979dac4728e156d6c9e74",
+   "role": "report, pmi"
+  },
+  {
+   "path": "pmi/inspection_plan.csv",
+   "bytes": 708,
+   "sha256": "289961c464974e308cf9213aefc7cd7873a5416b8b133fda3d9d8a936d6961e6",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/pmi.json",
+   "bytes": 2861,
+   "sha256": "ef623c54529ea4867905967ca459079950cbded20b63ef77eba92e0057ee282b",
+   "role": "data, pmi"
+  }
+ ],
+ "losses": [
+  {
+   "what": "STEP: Diameter 2.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  },
+  {
+   "what": "STEP: Distance 3.200: 2X has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  }
+ ],
+ "pmi_complete": false
+}

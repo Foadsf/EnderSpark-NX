@@ -1,0 +1,211 @@
+{
+ "standard": "ISO GPS (ISO 8015)",
+ "general_tolerances": "ISO 2768-mK",
+ "units": "mm",
+ "model_views": [
+  {
+   "name": "Front",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Top",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Back",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Bottom",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Left",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Isometric",
+   "direction": [
+    -0.57735,
+    0.57735,
+    -0.57735
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Trimetric",
+   "direction": [
+    -0.409576,
+    0.709406,
+    -0.573576
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "id": "PMI_Datum",
+   "label": "Datum A",
+   "feature": "Steel frame:Face28",
+   "feature_type": "plane",
+   "number": 0,
+   "kind": "datum",
+   "letter": "A"
+  },
+  {
+   "id": "PMI_FCF",
+   "label": "Flatness",
+   "feature": "Steel frame:Face28",
+   "feature_type": "plane",
+   "number": 1,
+   "kind": "fcf",
+   "characteristic": "flatness",
+   "tolerance": 0.2,
+   "diameter": false,
+   "modifier": "",
+   "datums": []
+  },
+  {
+   "id": "PMI_Dimension",
+   "label": "Diameter 4.000",
+   "feature": "Steel frame:Face17",
+   "feature_type": "hole",
+   "number": 2,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 4.0,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 2,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_Datum001",
+   "label": "Datum B",
+   "feature": "Steel frame:Face17",
+   "feature_type": "hole",
+   "number": 0,
+   "kind": "datum",
+   "letter": "B"
+  },
+  {
+   "id": "PMI_Datum002",
+   "label": "Datum C",
+   "feature": "Steel frame:Face18",
+   "feature_type": "hole",
+   "number": 0,
+   "kind": "datum",
+   "letter": "C"
+  },
+  {
+   "id": "PMI_Dimension001",
+   "label": "Diameter 5.000",
+   "feature": "Steel frame:Face16",
+   "feature_type": "hole",
+   "number": 3,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 5.0,
+   "plus": 0.0,
+   "minus": 0.0,
+   "basic": false,
+   "count": 2,
+   "fit": "H7",
+   "envelope": true
+  },
+  {
+   "id": "PMI_FCF001",
+   "label": "Position",
+   "feature": "Steel frame:Face16",
+   "feature_type": "hole",
+   "number": 4,
+   "kind": "fcf",
+   "characteristic": "position",
+   "tolerance": 0.1,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "A",
+     ""
+    ],
+    [
+     "B",
+     ""
+    ],
+    [
+     "C",
+     ""
+    ]
+   ]
+  }
+ ]
+}

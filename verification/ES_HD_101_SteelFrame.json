@@ -32,6 +32,7 @@
  "features": 2,
  "errors": [],
  "note": "SheetMetal base wall (NX Tab) from one sketch with the holes",
+ "ref_solids": 1,
  "pass": true,
  "tolerance": {
   "volume_pct": 2.0,

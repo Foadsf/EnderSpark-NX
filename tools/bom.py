@@ -79,6 +79,17 @@ def volume(name):
     return None
 
 
+# parts the build needs but the layout does not place (bought items inside other parts)
+NOT_PLACED = {"ES_PP_908_BearingF688": (2, "ES_AS_300_XDrive")}     # X lead-screw bearings in the X holders L/R
+# a length to state in the description, from the parameter table
+LENGTH = {"ES_PP_905_LeadScrewX": "t8_l_x", "ES_PP_906_LeadScrewY": "t8_l_y"}
+
+
+def params():
+    with open(os.path.join(ROOT, "params", "parameters.csv"), encoding="utf-8") as fh:
+        return {r["parameter"]: r["value"] for r in csv.DictReader(fh)}
+
+
 def main():
     qty = collections.Counter()
     where = collections.defaultdict(set)
@@ -86,6 +97,10 @@ def main():
         for pdoc, clabel, _ in comps:
             qty[pdoc] += 1
             where[pdoc].add(sname)
+    for pdoc, (n, sname) in NOT_PLACED.items():
+        qty[pdoc] += n
+        where[pdoc].add(sname + " (not placed in the model)")
+    par = params()
     rows = []
     for pdoc, n in sorted(qty.items()):
         path = find(pdoc)
@@ -94,6 +109,8 @@ def main():
             m = {"PartNumber": "ES-TK-410", "Description": "Water tank, five 5 mm acrylic panels with tabs and slots",
                  "Material": "PMMA (cast acrylic) 5 mm", "Process": "laser cut, solvent welded + silicone",
                  "Upstream": "Parts/Water_container.svg"}
+        if pdoc in LENGTH and LENGTH[pdoc] in par:
+            m["Description"] = f"{m.get('Description', pdoc)}, {float(par[LENGTH[pdoc]]):g} mm long"
         vol = volume(pdoc)
         dens = float(m.get("Density") or 0)
         mass = round(vol * dens * 1e-6, 2) if vol and dens else ""

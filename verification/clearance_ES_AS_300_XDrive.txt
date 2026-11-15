@@ -1,8 +1,7 @@
 Assembly clearance: ES_AS_300_XDrive clearance
-Default clearance zone 1 mm; 3 hard, 0 containment, 0 touching, 1 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 1 touching, 2 soft
 
-Object 1               Object 2               Interference  Distance Penetration  Volume mm³  Status
-MGN12 rail             MGN12H block           hard             0.000       3.000      1576.7  New
-X motor support (on to X bearing holder left  hard             0.000       4.509       170.1  New
-X lead screw (behind t X nut                  hard             0.000       8.000        78.0  New
-X bearing holder right X lead screw (behind t soft             0.250       0.000         0.0  New
+Object 1                               Object 2                               Interference  Distance Penetration  Volume mm³  Status
+MGN12 rail                             MGN12H block                           touching         0.000       0.000         0.0  New
+X bearing holder right                 X lead screw (behind the beam)         soft             0.250       0.000         0.0  New
+X motor support (on top of the X beam) X bearing holder left                  soft             1.000       0.000         0.0  New

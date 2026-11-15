@@ -1,0 +1,168 @@
+{
+ "step": "plm",
+ "result": {
+  "project": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX",
+  "releases_A": [
+   {
+    "part_number": "ES-YA-204",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-YA-204_A",
+    "zip": "packages\\ES-YA-204_A.zip",
+    "files": 8,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position"
+   },
+   {
+    "part_number": "ES-YA-201",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-YA-201_A",
+    "zip": "packages\\ES-YA-201_A.zip",
+    "files": 8,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with \u00b1 tolerances: 3; fits: H8; geometric tolerances: 1 perpendicularity, 1 position"
+   },
+   {
+    "part_number": "ES-HD-105",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-HD-105_A",
+    "zip": "packages\\ES-HD-105_A.zip",
+    "files": 7,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with \u00b1 tolerances: 3; fits: H7; geometric tolerances: 1 coaxiality, 1 perpendicularity"
+   },
+   {
+    "part_number": "ES-HD-107",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-HD-107_A",
+    "zip": "packages\\ES-HD-107_A.zip",
+    "files": 7,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A (1 datum systems); sizes: 1 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 2; fits: H8; geometric tolerances: 1 coaxiality"
+   },
+   {
+    "part_number": "ES-HD-108",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-HD-108_A",
+    "zip": "packages\\ES-HD-108_A.zip",
+    "files": 7,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, C (1 datum systems); sizes: 1 diameter, 2 thickness; locations: 0; with \u00b1 tolerances: 3; fits: H7; geometric tolerances: 1 position"
+   },
+   {
+    "part_number": "ES-HD-101",
+    "revision": "A",
+    "state": "Released",
+    "package": "packages\\ES-HD-101_A",
+    "zip": "packages\\ES-HD-101_A.zip",
+    "files": 11,
+    "verify": "all files match",
+    "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B, C (1 datum systems); sizes: 2 diameter; locations: 0; with \u00b1 tolerances: 2; fits: H7; geometric tolerances: 1 flatness, 1 position"
+   }
+  ],
+  "eco_check": {
+   "solids": 1,
+   "valid": true,
+   "volume": 18569.31
+  },
+  "eco_outputs": {
+   "flat_dxf": {
+    "bytes": 23624,
+    "flat_bbox": [
+     94.95,
+     67.482
+    ]
+   },
+   "drawing_pdf": 510790
+  },
+  "eco": {
+   "parameter": "yal_by",
+   "before": "34.5 mm",
+   "after": "34 mm",
+   "bore_callout": "\u00d819.000 H7 (+0.021/0) \u24ba",
+   "bore_valid": true,
+   "volume": 18569.31
+  },
+  "compare_V1_V2": {
+   "packages/ES-HD-101_A/model/ES-HD-101_A.FCStd": "DocDiff(added=[('Body', 'Steel frame', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Plane'), ('YZ_Plane', 'YZ-p",
+   "packages/ES-HD-105_A/model/ES-HD-105_A.FCStd": "DocDiff(added=[('Body', 'X bearing holder left', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Plane'), ('YZ_Pla",
+   "packages/ES-HD-107_A/model/ES-HD-107_A.FCStd": "DocDiff(added=[('Body', 'Water nozzle', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Plane'), ('YZ_Plane', 'YZ-",
+   "packages/ES-HD-108_A/model/ES-HD-108_A.FCStd": "DocDiff(added=[('Body', 'Wire guide', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Plane'), ('YZ_Plane', 'YZ-pl",
+   "packages/ES-YA-201_A/model/ES-YA-201_A.FCStd": "DocDiff(added=[('Body', 'Y bearing holder', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Plane'), ('YZ_Plane', ",
+   "packages/ES-YA-204_A/model/ES-YA-204_A.FCStd": "DocDiff(added=[('Body', 'Y bearing + motor holder (aluminium)', 'PartDesign::Body'), ('Origin', 'Origin', 'App::Origin'), ('X_Axis', 'X-axis', 'App::Line'), ('Y_Axis', 'Y-axis', 'App::Line'), ('Z_Axis', 'Z-axis', 'App::Line'), ('XY_Plane', 'XY-plane', 'App::Plane'), ('XZ_Plane', 'XZ-plane', 'App::Pl",
+   "params/EnderSpark_Params.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Params', label='Params', type='Spreadsheet::Sheet', props=[PropChange(name='Visibility', old='yes', new='no'), PropChange(name='cells', old='\u2026', new='\u2026')], geometry=False, appearance=[], renamed_from=None)], document_props=[], status='modified'",
+   "parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Y bearing + motor holder (aluminium)', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='TabSketch', label='TabSketch', type='Sketcher::SketchObject', props=[PropChange(name='Cons"
+  },
+  "rev_B": {
+   "package": "packages\\ES-YA-204_B",
+   "zip": "packages\\ES-YA-204_B.zip",
+   "files": 8,
+   "verify": "all files match",
+   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position",
+   "state": "Released",
+   "revision": "B"
+  },
+  "rev_A_reissued": {
+   "package": "packages\\reissued\\ES-YA-204_A",
+   "zip": "packages\\reissued\\ES-YA-204_A.zip",
+   "files": 8,
+   "verify": "all files match",
+   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position",
+   "state": "Obsolete",
+   "revision": "A"
+  },
+  "register": [
+   [
+    "ES-HD-101",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-105",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-107",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-108",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-YA-201",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-YA-204",
+    "A",
+    "Obsolete",
+    "V1"
+   ],
+   [
+    "ES-YA-204",
+    "B",
+    "Released",
+    "V2"
+   ]
+  ],
+  "versions": [
+   "V2",
+   "V1"
+  ]
+ },
+ "ok": true
+}

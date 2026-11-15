@@ -1,0 +1,29 @@
+Tolerance stack-up: Wire alignment X (lower vs upper guide)
+Units: mm   Direction: (1.000, 0.000, 0.000)   Contributors: 8
+
+  #  Description                        Part             + dims     - dims   +/- tol   % WC  % RSS  Source
+----------------------------------------------------------------------------------------------------------
+  1  Steel frame: datum B to lower-guid                 65.9000               0.0000    0.0    0.0  ES-HD-101 drawing, theoretically exact
+  2  Lower-guide axle hole position (PM                                       0.0500   17.0   12.0  
+  3  Axle in Ø5 H7 hole (floats)                                              0.0100    3.4    0.5  hole LMC 5.012 - axle MMC 4.992
+  4  Ceramic bearing 625: outer radius                   7.9980               0.0020    0.7    0.0  ISO 492 normal class, D 16 0/-0.008; 8 +0/-0.004 as 7.998 +/-0.002
+  5  Bearing radial clearance (C0)                                            0.0065    2.2    0.2  625 C0: 0.002-0.013
+  6  Steel / feeder frame lap: M4 in Ø4                                       0.0750   25.6   27.1  hole LMC 4.1 - screw MMC 3.95
+  7  Feeder frame: lap hole to upper-gu                            72.0000    0.1000   34.1   48.1  ES-HD-102, printed (FDM capability)
+  8  Ruby guide holder: hole to wire ax                             1.9000    0.0500   17.0   12.0  holder not in upstream; required offset
+----------------------------------------------------------------------------------------------------------
+     Totals                                             73.8980    73.9000    0.2935
+
+Nominal result (+ dims minus - dims): -0.0020   (from nominal values 0.0000)
+Requirement: >= -0.1000 and <= 0.1000
+
+Method                       +/- tol        Min        Max  Verdict
+worst case                    0.2935    -0.2955     0.2915  FAILS
+RSS                           0.1441    -0.1461     0.1421  FAILS
+adjusted RSS (1.5 x RSS)      0.2162    -0.2182     0.2142  FAILS
+MRSS (Cf 1.3149)              0.1895    -0.1915     0.1875  FAILS
+
+Statistical prediction: each tolerance taken as +/-3 sigma; sigma of the result 0.0480
+  out of spec 37547.2 ppm, Cp 0.694, Cpk 0.680
+Monte Carlo: 100000 assemblies (seed 1), mean -0.0020, sigma 0.0480, range -0.2108 to 0.2097
+  out of spec: 2021 below, 1655 above (36760.0 ppm)

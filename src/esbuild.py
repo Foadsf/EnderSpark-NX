@@ -554,8 +554,10 @@ def compare(doc, body, ref_json, tol_vol=0.02, out=None, note="", tol_bbox=0.05)
         "valid": shp.isValid(), "hole_diameters_missing": missing, "hole_diameters_extra": extra,
         "features": len(body.Group), "errors": errors, "note": note,
     }
-    res["pass"] = bool(abs(vol_dev) <= tol_vol and res["bbox_dev_mm"] <= tol_bbox and res["valid"] and len(shp.Solids) == 1
-                       and not errors)
+    res["ref_solids"] = ref.get("solids", 1)
+    # as many solids as upstream (one for a part; lettering is one solid per glyph piece)
+    res["pass"] = bool(abs(vol_dev) <= tol_vol and res["bbox_dev_mm"] <= tol_bbox and res["valid"]
+                       and len(shp.Solids) == res["ref_solids"] and not errors)
     if out:
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:

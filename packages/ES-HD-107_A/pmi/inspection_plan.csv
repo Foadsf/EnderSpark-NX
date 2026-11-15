@@ -1,0 +1,4 @@
+number,requirement,kind,segment,nominal,lower,upper,tolerance_from,upper_at_departure,uncertainty,tur,accept_lower,accept_upper,datums,feature,method,note
+1,Ø8.000 H8 (+0.022/0) Ⓔ,diameter,,8.0,8.0,8.022,ISO 286 H8,,,,,,,Water nozzle:Face46,"GO gauge (envelope) and two-point NO-GO, or CMM",envelope: perfect form at MMC
+2,concentricity | Ø0.050 | A,concentricity,,0.0,0.0,0.05,individual,,,,,,A,Water nozzle:Face46,CMM,
+3,25.000 ±0.100,distance,,25.0,24.9,25.1,individual,,,,,,,Water nozzle:Face18 | Water nozzle:Face32,"caliper, height gauge or CMM",

@@ -1,0 +1,30 @@
+Tolerance stack-up: Wire alignment X, proposal: holder doweled to the steel frame
+Units: mm   Direction: (1.000, 0.000, 0.000)   Contributors: 9
+
+  #  Description                        Part             + dims     - dims   +/- tol   % WC  % RSS  Source
+----------------------------------------------------------------------------------------------------------
+  1  Steel frame: datum B to lower-guid                 65.9000               0.0000    0.0    0.0  ES-HD-101 drawing, theoretically exact
+  2  Lower-guide axle hole position (PM                                       0.0500   42.6   67.8  
+  3  Axle in Ø5 H7 hole (floats)                                              0.0100    8.5    2.7  hole LMC 5.012 - axle MMC 4.992
+  4  Ceramic bearing 625: outer radius                   7.9980               0.0020    1.7    0.1  ISO 492 normal class, D 16 0/-0.008; 8 +0/-0.004 as 7.998 +/-0.002
+  5  Bearing radial clearance (C0)                                            0.0065    5.5    1.1  625 C0: 0.002-0.013
+  6  Steel frame: datum B to ruby-holde                            72.0000    0.0000    0.0    0.0  proposal: holder on the steel frame
+  7  Dowel hole position (laser cut + r                                       0.0250   21.3   17.0  proposal
+  8  Dowel Ø3 m6 in Ø3 H7 (fit clearanc                                       0.0040    3.4    0.4  ISO 286 3 H7/m6: -0.008..+0.008, half the max clearance
+  9  Ruby guide holder: dowel to wire a                             1.9000    0.0200   17.0   10.8  proposal: machined holder
+----------------------------------------------------------------------------------------------------------
+     Totals                                             73.8980    73.9000    0.1175
+
+Nominal result (+ dims minus - dims): -0.0020   (from nominal values 0.0000)
+Requirement: >= -0.1000 and <= 0.1000
+
+Method                       +/- tol        Min        Max  Verdict
+worst case                    0.1175    -0.1195     0.1155  FAILS
+RSS                           0.0607    -0.0627     0.0587  OK
+adjusted RSS (1.5 x RSS)      0.0911    -0.0931     0.0891  OK
+MRSS (Cf 1.2841)              0.0780    -0.0800     0.0760  OK
+
+Statistical prediction: each tolerance taken as +/-3 sigma; sigma of the result 0.0202
+  out of spec 0.9 ppm, Cp 1.647, Cpk 1.614
+Monte Carlo: 100000 assemblies (seed 1), mean -0.0020, sigma 0.0202, range -0.0933 to 0.0870
+  out of spec: 0 below, 0 above (0.0 ppm)

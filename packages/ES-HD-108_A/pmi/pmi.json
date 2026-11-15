@@ -1,0 +1,203 @@
+{
+ "standard": "ISO GPS (ISO 8015)",
+ "general_tolerances": "ISO 2768-mK",
+ "units": "mm",
+ "model_views": [
+  {
+   "name": "Front",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Top",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Back",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Bottom",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Left",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Isometric",
+   "direction": [
+    -0.57735,
+    0.57735,
+    -0.57735
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Trimetric",
+   "direction": [
+    -0.409576,
+    0.709406,
+    -0.573576
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "id": "PMI_Datum",
+   "label": "Datum A",
+   "feature": "Wire guide:Face3",
+   "feature_type": "plane",
+   "number": 0,
+   "kind": "datum",
+   "letter": "A"
+  },
+  {
+   "id": "PMI_Datum001",
+   "label": "Datum C",
+   "feature": "Wire guide:Face10",
+   "feature_type": "plane",
+   "number": 0,
+   "kind": "datum",
+   "letter": "C"
+  },
+  {
+   "id": "PMI_Dimension",
+   "label": "Diameter 2.000",
+   "feature": "Wire guide:Face28",
+   "feature_type": "hole",
+   "number": 1,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 2.0,
+   "plus": 0.0,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "H7",
+   "envelope": true
+  },
+  {
+   "id": "PMI_FCF",
+   "label": "Position",
+   "feature": "Wire guide:Face28",
+   "feature_type": "hole",
+   "number": 2,
+   "kind": "fcf",
+   "characteristic": "position",
+   "tolerance": 0.05,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "A",
+     ""
+    ],
+    [
+     "C",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "PMI_Dimension001",
+   "label": "Distance 3.200",
+   "feature": "Wire guide:Face19 | Wire guide:Face20",
+   "feature_type": "width",
+   "number": 3,
+   "internal": true,
+   "kind": "dimension",
+   "dim_type": "distance",
+   "nominal": 3.1999999999999997,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 2,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_Dimension002",
+   "label": "Distance 7.500",
+   "feature": "Wire guide:Face3 | Wire guide:Face4",
+   "feature_type": "width",
+   "number": 4,
+   "internal": false,
+   "kind": "dimension",
+   "dim_type": "distance",
+   "nominal": 7.5,
+   "plus": 0.05,
+   "minus": 0.05,
+   "basic": false,
+   "count": 1,
+   "fit": "",
+   "envelope": false
+  }
+ ]
+}

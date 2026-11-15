@@ -166,14 +166,18 @@ def step_sheetmetal():
                                ((sq * math.sqrt(2), f"{x('ym_sq')} * sqrt(2)"), "ym_s3_a0", "ym_s3_a1")):
         B.arc_slot(sk, (px, py), (r_s, re_s), w, (B.val(a0), x(a0)), (B.val(a1), x(a1)))
     tab = base_wall(doc, body, sk, "yal_t")
-    # bearing clamp tongue (left of the lobe) and its relief, then the flexure slits
+    # bearing clamp tongue (left of the lobe) and its relief, then the flexure slits. Their Y follows the bearing
+    # axis yal_by (measured at 34.5 upstream): ECO-001 moved the axis and fixed Y left a sliver cut off by the slit
+    def by(y):
+        d = y - 34.5
+        return (B.val("yal_by") + d, f"{x('yal_by')} {'+' if d >= 0 else '-'} {abs(d):.3f} mm")
     s = B.sketch(body, B.XY, "TongueSketch")
     tx = B.val("yal_tongue_x")
-    B.polygon(s, [(0, 19.908), (tx, 25.321), (tx, 37.411), (6.891, 37.411), (7.391, 38.288), (12.0, 36.0), (10.0, 30.0),
-                  (2.0, 22.0)])
-    tongue = B.pad(body, s, (B.val("yal_t"), x("yal_t")), "ClampTongue")
+    B.polygon(s, [(0, by(19.908)), (tx, by(25.321)), (tx, by(37.411)), (6.891, by(37.411)), (7.391, by(38.288)),
+                  (8.5, by(36.0)), (6.0, by(30.0)), (2.0, by(22.0))])   # outside the Ø19 bore (clearance check)
+    B.pad(body, s, (B.val("yal_t"), x("yal_t")), "ClampTongue")
     s = B.sketch(body, B.XY, "ReliefSketch")
-    B.circle(s, 12.391, 38.288, (2 * B.val("yal_notch_r"), f"2 * {x('yal_notch_r')}"))
+    B.circle(s, 12.391, by(38.288), (2 * B.val("yal_notch_r"), f"2 * {x('yal_notch_r')}"))
     B.pocket(body, s, None, "ClampRelief", through=True, midplane=True)
     s = B.sketch(body, B.XY, "SlitSketch")
     sw = B.val("yal_slit")
@@ -182,7 +186,7 @@ def step_sheetmetal():
     B.rect(s, (74.835, None), (-20.5, None), (sw, x("yal_slit")), (6.8, None))                    # motor bore -> edge
     B.rect(s, (-0.5, None), (-10.0, None), (8.5, None), (sw, x("yal_slit")))                      # screw -> edge
     B.rect(s, (-0.5, None), (10.0, None), (8.5, None), (sw, x("yal_slit")))
-    B.rect(s, (1.0, None), (34.5, None), (10.0, None), (cw, x("yal_clamp_slit")))                 # bearing clamp
+    B.rect(s, (1.0, None), by(34.5), (10.0, None), (cw, x("yal_clamp_slit")))                     # bearing clamp
     for (ax, ay), (bx, by) in (((64.80, -10.33), (61.02, -14.10)), ((86.61, -8.79), (88.60, -10.29)),
                                ((85.28, 10.16), (88.96, 13.84)), ((65.77, 11.05), (63.57, 13.69))):
         d = V(bx - ax, by - ay, 0)
@@ -462,13 +466,24 @@ def step_assemblies():
         d.save()
         return {"pairs": len(rr), "by_kind": kk, "report": fname}
     # inside each sub-assembly (its components are links in that document)
-    tank_rules = []
+    def designed(links):
+        """Pairs that interfere by design, excluded as NX's Exclude Pair does: the tank's tab/slot press fits
+        (kerf allowance) and the lead screws in their nuts (thread engagement, nut modelled at the minor
+        diameter). The fixture plate is checked (NX-Style 4068f75 computes it in seconds): it clashes."""
+        L_ = [o for o in links if o.TypeId == "App::Link"]
+        out_ = []
+        for i, a in enumerate(L_):
+            for b in L_[i + 1:]:
+                la, lb = a.Label, b.Label
+                tank = la.startswith("Water tank") and lb.startswith("Water tank")
+                nut = any({la, lb} == {s, n} for s, n in (("Y lead screw", "Y nut"),
+                                                         ("X lead screw (behind the beam)", "X nut")))
+                if tank or nut:
+                    out_.append(f"{a.Name}|{b.Name}=exclude")
+        return out_
     out["clearance_subassemblies"] = {}
     for n, (d, a) in sub_docs.items():
-        rules = ()
-        if n == "ES_AS_400_Tank":   # the fixture plate rests on the slotted floor by design; computing that pair crashed FreeCAD
-            fp = next(o for o in d.Objects if o.TypeId == "App::Link" and o.Label == "Fixture plate")
-            rules = [f"{fp.Name}|{o.Name}=exclude" for o in d.Objects if o.TypeId == "App::Link" and o.Label.startswith("Water tank")]
+        rules = designed(d.Objects)
         out["clearance_subassemblies"][n] = run_clearance(d, f"{n} clearance", f"clearance_{n}.txt", rules)
     # component level across the machine: NX-Style's clearance and claims take the open document's own
     # solids, so a linked sub-assembly is one solid; a flattened copy lists every component at its place
@@ -481,34 +496,52 @@ def step_assemblies():
                 comp[name].append(add_component(fasm, t, f"{clabel}{'' if i == 0 else ' ' + str(i + 1)}",
                                                 top.multiply(pl)))
     fdoc.recompute()
-    fp = next(o for o in comp["ES_AS_400_Tank"] if o.Label == "Fixture plate")
-    rules = [f"{fp.Name}|{o.Name}=exclude" for o in comp["ES_AS_400_Tank"] if o.Label.startswith("Water tank")]
+    rules = designed(fdoc.Objects)
     out["clearance_components"] = run_clearance(fdoc, "Component clearance", "clearance_components.txt", rules)
-    # volume claims: each module owns the box round its parts; the wire path is a keep-out
+    # volume claims (space reservations): each module owns the union of its parts' boxes (a claim's Source
+    # shape); the head owns its envelope swept over the X travel; the cutting wire is a keep-out
     import Part
 
-    def bbox_of(links):
-        bb = App.BoundBox()
+    def boxes(links, dx=0.0, grow=0.5):
+        solids = []
         for o in links:
-            bb.add(claims.global_shape(o).BoundBox)
-        return bb
-    owners = {"ES_AS_100_Head": "Head", "ES_AS_200_YAxis": "Y axis", "ES_AS_300_XDrive": "X drive",
-              "ES_AS_400_Tank": "Tank", "ES_AS_500_EBox": "Electronics", "ES_AS_900_Ender3V2Frame": "Frame"}
-    made = []
-    for name, owner in owners.items():
-        if name == "ES_AS_900_Ender3V2Frame":
-            continue                           # the printer frame is the reference, not a claimant
-        bb = bbox_of(comp[name])
-        m = 1.0
-        c = claims.create(fdoc, owner=owner, members=comp[name], size=(bb.XLength + 2 * m, bb.YLength + 2 * m,
-                                                                       bb.ZLength + 2 * m),
-                          placement=App.Placement(V(bb.XMin - m, bb.YMin - m, bb.ZMin - m), App.Rotation()),
-                          kind="Keep-in", margin=0.0)
+            bb = claims.global_shape(o).BoundBox
+            solids.append(Part.makeBox(bb.XLength + 2 * grow + 2 * dx, bb.YLength + 2 * grow, bb.ZLength + 2 * grow,
+                                       V(bb.XMin - grow - dx, bb.YMin - grow, bb.ZMin - grow)))
+        shape = solids[0]
+        for s_ in solids[1:]:
+            shape = shape.fuse(s_)
+        return shape.removeSplitter()
+    by_label = {o.Label: o for links in comp.values() for o in links}
+    rail, block = by_label["MGN12 rail"], by_label["MGN12H block"]
+    groups = {
+        "Head": (list(comp["ES_AS_100_Head"]) + [block], B.val("xtravel_half")),
+        "X drive": ([o for o in comp["ES_AS_300_XDrive"] if o not in (rail, block)], 0.0),
+        "Y axis": (comp["ES_AS_200_YAxis"], 0.0),
+        "Tank": (comp["ES_AS_400_Tank"], 0.0),
+        "Electronics": (comp["ES_AS_500_EBox"], 0.0),
+        "Frame": (list(comp["ES_AS_900_Ender3V2Frame"]) + [rail], 0.0),
+    }
+    made, shapes = [], []
+    for owner, (members, dx) in groups.items():
+        src = fdoc.addObject("Part::Feature", f"ClaimShape_{owner.replace(' ', '')}")
+        src.Shape = boxes(members, dx)
+        src.Visibility = False
+        bb = src.Shape.BoundBox
+        c = claims.create(fdoc, owner=owner, members=members, size=(bb.XLength, bb.YLength, bb.ZLength),
+                          kind="Keep-in", margin=0.0, source=src)
         made.append(c.Name)
-    # keep-out: the cutting wire between the lower guide (bearing tangent) and the nozzle exit, 4 x 6 mm
-    wire_x = -60 + 101.9 + B.val("brg625_d") / 2         # tangent of the lower ceramic bearing, machine X
-    ko = claims.create(fdoc, owner="Wire path", members=(), size=(4, 6, 50),
-                       placement=App.Placement(V(wire_x - 2, -52, 150), App.Rotation()), kind="Keep-out")
+        shapes.append(src)
+    # NX-Style counts a claim's Source as a layout part (claims.parts skips only objects consumed by a non-claim
+    # Part feature): a hidden, shapeless Part::Feature that lists the sources takes them out of the count.
+    host = fdoc.addObject("Part::Feature", "ClaimSources")
+    host.addProperty("App::PropertyLinkList", "Sources", "Claims", "Shapes the volume claims take their size from")
+    host.Sources = shapes
+    host.Visibility = False
+    # keep-out: the wire from its tangent on the lower ceramic bearing up towards the nozzle exit
+    wire_x = -60 + 101.9 + B.val("brg625_d") / 2
+    ko = claims.create(fdoc, owner="Wire path", members=(), size=(1.0, 2.0, 50),
+                       placement=App.Placement(V(wire_x + 0.1, -50.5, 150), App.Rotation()), kind="Keep-out")
     made.append(ko.Name)
     findings, bad = claims.check(fdoc)
     txt = claims.report(fdoc, findings)
@@ -569,7 +602,11 @@ def cylinder(body, d, near, tol=0.02):
 def pmi_on(name, build):
     """Tolerancing ISO GPS + ISO 2768-mK, then the part's PMI; inspection plan and checks written out."""
     from nxstyle import pmi, pmi_ui
+    B.open_master()                       # the part's expressions read the master sheet: load it first
     doc, body = open_part(name)
+    for o in doc.Objects:
+        o.touch()
+    doc.recompute()
     for o in list(pmi_ui.all_pmi(doc)):
         doc.removeObject(o.Name)
     g = pmi_ui.folder(doc)
@@ -611,7 +648,9 @@ def pmi_alu_holder(doc, body, P):
     P("Dimension", [mb], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0)
     P("Feature Control Frame", [mb], Characteristic="Position", Tolerance=0.1, ZoneDiameter=True,
       DatumReferences=["A", "B"])
-    h = cylinder(body, 5.2, (10, 10, 3))
+    # on the hole at (30, 10): the flexure slit cuts the one at (10, 10) open, and NX-Style's STEP writer cannot
+    # attach a callout to that split face ("not on an exported solid")
+    h = cylinder(body, 5.2, (B.val("ya_hole_x2"), B.val("ya_hole_y"), 3))
     P("Dimension", [h], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0, Quantity=4)
     P("Feature Control Frame", [h], Characteristic="Position", Tolerance=0.2, ZoneDiameter=True,
       MaterialCondition="MMC", DatumReferences=["A", "B"])
@@ -690,7 +729,7 @@ def pmi_steel_frame(doc, body, P):
     P("Datum Feature", [hb], Letter="B")
     P("Datum Feature", [hc], Letter="C")
     ax = cylinder(body, 5, (101.9, 5, 2))
-    P("Dimension", [ax], DimensionType="Diameter", Fit="H7", Quantity=2)
+    P("Dimension", [ax], DimensionType="Diameter", Fit="H7", Envelope=True, Quantity=2)
     P("Feature Control Frame", [ax], Characteristic="Position", Tolerance=0.1, ZoneDiameter=True,
       DatumReferences=["A", "B", "C"])
 
@@ -731,8 +770,30 @@ def wire_stackup(doc):
     with open(os.path.join(ROOT, "verification", "stackup_wire_alignment.csv"), "w", encoding="utf-8") as fh:
         for r in stackup_ui.csv_rows(s):
             fh.write(",".join(f"\"{c}\"" for c in r) + "\n")
-    return {k: getattr(s, k) for k in ("Nominal", "WorstCaseMin", "WorstCaseMax", "RSSMin", "RSSMax", "AdjustedMin",
-                                       "AdjustedMax", "MonteCarloPPM", "Verdict", "Valid") if k in s.PropertiesList}
+    keys = ("Nominal", "WorstCaseMin", "WorstCaseMax", "RSSMin", "RSSMax", "AdjustedMin", "AdjustedMax",
+            "MonteCarloPPM", "Verdict", "Valid")
+    res = {"as_designed": {k: getattr(s, k) for k in keys if k in s.PropertiesList}}
+    # proposal: the ruby holder is located on the steel frame by two Ø3 m6 dowels in reamed holes, so the
+    # printed feeder frame and the floating M4 lap leave the loop
+    rows2 = rows[:5] + [
+        {"name": "Steel frame: datum B to ruby-holder dowel hole (basic)", "nominal": 72.0, "direction": -1, "plus": 0.0,
+         "minus": 0.0, "kind": "dimension", "source": "proposal: holder on the steel frame"},
+        {"name": "Dowel hole position (laser cut + reamed, Ø0.05)", "nominal": 0.0, "direction": 1, "plus": 0.025,
+         "minus": 0.025, "kind": "position", "source": "proposal"},
+        {"name": "Dowel Ø3 m6 in Ø3 H7 (fit clearance)", "nominal": 0.0, "direction": 1, "plus": 0.004, "minus": 0.004,
+         "kind": "assembly shift", "source": "ISO 286 3 H7/m6: -0.008..+0.008, half the max clearance"},
+        {"name": "Ruby guide holder: dowel to wire axis (machined)", "nominal": 1.9, "direction": -1, "plus": 0.02,
+         "minus": 0.02, "kind": "dimension", "source": "proposal: machined holder"},
+    ]
+    s2 = stackup_ui.create(doc, "Wire alignment X, proposal: holder doweled to the steel frame")
+    s2.Direction = V(1, 0, 0)
+    stackup_ui.set_rows(s2, rows2, [])
+    s2.CheckMinimum, s2.Minimum, s2.CheckMaximum, s2.Maximum = True, -0.1, True, 0.1
+    doc.recompute()
+    with open(os.path.join(ROOT, "verification", "stackup_wire_alignment_proposal.txt"), "w", encoding="utf-8") as fh:
+        fh.write(s2.Report if "Report" in s2.PropertiesList else "")
+    res["proposal_doweled_holder"] = {k: getattr(s2, k) for k in keys if k in s2.PropertiesList}
+    return res
 
 
 def drawing(doc, body, views, scale, number, name):
@@ -763,21 +824,47 @@ def drawing(doc, body, views, scale, number, name):
         made.append(v)
     doc.recompute()
     pump(500)
+    # TechDraw delivers a view's edges from its hidden-line thread: inherit only once they are there
+    for v in made:
+        t0 = time.time()
+        while time.time() - t0 < 30 and not v.getVisibleEdges():
+            pump(250)
     inherited = 0
+    skipped = []
     for v in made:
         before = len(page.Views)
         pmi_ui.inherit(v)
         doc.recompute()
         inherited += len(page.Views) - before
+        skipped.append(str(getattr(pmi_ui, "last_inherit", ""))[:400])
     try:
         values = titleblock_ui.info(page)
         values.update({"title": body.Label, "part_number": number, "document_number": number,
                        "material": getattr(body, "ES_Material", ""), "company": "EnderSpark-NX (CERN-OHL-S-2.0)"})
-        titleblock_ui.apply(page, values, template=titleblock_ui.iso_template(page))
+        values["scale"] = f"{scale:g}:1" if scale >= 1 else f"1:{1 / scale:g}"
+        titleblock_ui.apply(page, values, template=titleblock_ui.iso_template(page))   # canonical keys (#71)
     except Exception as ex:
         log("title block", number, ex)
+    # MBD: the model and its PMI define the part; the sheet shows the controlled characteristics
+    from nxstyle import drafting_ui
+    mbd = None
+    try:
+        mbd = drafting_ui.make_note(page, ["Dimensions not shown: per 3D model and its PMI (ISO 16792).",
+                                     "Model: EnderSpark-NX " + number + ", CERN-OHL-S-2.0"], height=3.5, offset=(0, 0))
+    except Exception as ex:
+        log("mbd note", number, ex)
+    for o in page.Views:
+        if getattr(o, "NX_Pmi", "") == "tolerancing-note":
+            o.X, o.Y = 120.0, 45.0
+    for o in (mbd if isinstance(mbd, (list, tuple)) else [mbd]):
+        if o is not None and hasattr(o, "X"):
+            o.X, o.Y = 120.0, 30.0
     doc.recompute()
-    pump(800)
+    try:
+        page.ViewObject.doubleClicked()       # open the sheet: the template is drawn by its view
+    except Exception as ex:
+        log("open sheet", number, ex)
+    pump(2500)
     os.makedirs(os.path.join(ROOT, "drawings"), exist_ok=True)
     pdf = os.path.join(ROOT, "drawings", f"{name}.pdf")
     dxf = os.path.join(ROOT, "drawings", f"{name}.dxf")
@@ -791,7 +878,7 @@ def drawing(doc, body, views, scale, number, name):
     except Exception as ex:
         log("dxf", name, ex)
     doc.save()
-    return {"views": len(made), "inherited": inherited, "pdf": os.path.exists(pdf) and os.path.getsize(pdf),
+    return {"views": len(made), "inherited": inherited, "skipped": skipped, "pdf": os.path.exists(pdf) and os.path.getsize(pdf),
             "dxf": os.path.exists(dxf) and os.path.getsize(dxf)}
 
 
@@ -800,12 +887,12 @@ FRONT = (V(0, -1, 0), V(1, 0, 0))
 RIGHT = (V(1, 0, 0), V(0, 1, 0))
 
 PMI_PARTS = [  # name, part number, build, drawing views (direction, xdir, sheet position), scale
-    ("ES_YA_204_YBearingMotorHolderAlu", "ES-YA-204", pmi_alu_holder, [(*TOP, (200, 170)), (*FRONT, (200, 70))], 2.0),
+    ("ES_YA_204_YBearingMotorHolderAlu", "ES-YA-204", pmi_alu_holder, [(*TOP, (185, 175)), (*FRONT, (185, 95))], 1.5),
     ("ES_YA_201_YBearingHolder", "ES-YA-201", pmi_printed_holder, [(*TOP, (140, 160)), (*FRONT, (300, 160))], 2.5),
     ("ES_HD_105_XBearingHolderL", "ES-HD-105", pmi_xbearing, [(*TOP, (140, 170)), (*FRONT, (300, 170))], 2.5),
     ("ES_HD_107_WaterNozzle", "ES-HD-107", pmi_nozzle, [(*FRONT, (140, 160)), (*TOP, (300, 160))], 4.0),
     ("ES_HD_108_WireGuide", "ES-HD-108", pmi_wire_guide, [(*TOP, (140, 170)), (*FRONT, (300, 170))], 5.0),
-    ("ES_HD_101_SteelFrame", "ES-HD-101", pmi_steel_frame, [(*TOP, (200, 150))], 2.0),
+    ("ES_HD_101_SteelFrame", "ES-HD-101", pmi_steel_frame, [(*TOP, (175, 170))], 1.5),
 ]
 
 
@@ -844,13 +931,14 @@ DFM_PARTS = [  # part, process, material, build / pull direction (part coordinat
     ("ES_HD_107_WaterNozzle", "FDM 3D Printing", "PLA", (0, 1, 0)),
     ("ES_YA_201_YBearingHolder", "FDM 3D Printing", "PETG", (0, 0, 1)),
     ("ES_YA_203_YBearingMotorHolder", "FDM 3D Printing", "PETG", (0, 0, 1)),
-    ("ES_TK_401_FixturePlate", "FDM 3D Printing", "PLA", (0, 0, 1)),
+    ("ES_TK_402_NutTrapCoupon", "FDM 3D Printing", "PLA", (0, 0, 1)),   # one cell of the fixture plate (121 cells: too slow)
     ("ES_TK_403_CornerBrace", "FDM 3D Printing", "PLA", (0, 0, 1)),
-    ("ES_EB_501_FrontPanel", "FDM 3D Printing", "PETG", (0, 0, 1)),
     ("ES_YA_204_YBearingMotorHolderAlu", "CNC Profile Cutting", "Aluminium 6082", (0, 0, 1)),
     ("ES_HD_101_SteelFrame", "CNC Profile Cutting", "Steel S235 (laser)", (0, 0, 1)),
     ("ES_HD_108_WireGuide", "CNC Profile Cutting", "Default", (0, 0, 1)),
 ]
+DFM_SKIPPED = {"ES_EB_501_FrontPanel": "not analysed: the engraved lettering gives the solid thousands of faces and the "
+               "DFM add-on's wall/overhang analysis ran for more than 35 min without finishing (2026-11-15)"}
 
 
 def step_dfm():
@@ -890,6 +978,7 @@ def step_dfm():
             r["trace"] = traceback.format_exc()[-1200:]
         rows.append(r)
         log("DFM", name, r.get("findings"), r.get("exception", ""))
+    rows += [{"part": n, "skipped": why} for n, why in DFM_SKIPPED.items()]
     with open(os.path.join(ROOT, "verification", "dfm_results.json"), "w", encoding="utf-8") as fh:
         json.dump(rows, fh, indent=1, default=str)
     out["parts"] = rows
@@ -919,6 +1008,41 @@ def publish_release(project, rel, out_root):
     return {"package": os.path.relpath(folder, ROOT), "zip": os.path.relpath(z, ROOT) if z else None, "files": len(files),
             "verify": problems or "all files match", "step_pmi": m.get("package", {}).get("step_pmi", ""),
             "state": meta["state"], "revision": meta["revision"]}
+
+
+def eco_reexport(doc, name):
+    """After a change: the flat pattern's cutting outline and the drawing (PDF, DXF) written again from the
+    recomputed model, so the new revision's files match it."""
+    import Part
+    import importDXF
+    import TechDraw
+    import TechDrawGui
+    res = {}
+    unf = next((o for o in doc.Objects if "KFactor" in o.PropertiesList and getattr(o, "Shape", None)
+                and not o.Shape.isNull()), None)
+    outline = doc.getObject(f"{name}_FlatOutline")
+    if unf is not None and outline is not None:
+        face = max(unf.Shape.Faces, key=lambda f: f.Area)
+        outline.Shape = Part.Compound(face.Wires)
+        doc.recompute()
+        path = os.path.join(ROOT, "flat", f"{name}_flat.dxf")
+        importDXF.export([outline], path)
+        bb = unf.Shape.BoundBox
+        res["flat_dxf"] = {"bytes": os.path.getsize(path), "flat_bbox": [round(bb.XLength, 3), round(bb.YLength, 3)]}
+    else:
+        res["flat_dxf"] = f"not found (unfold {unf}, outline {outline})"
+    page = next((o for o in doc.Objects if o.TypeId == "TechDraw::DrawPage"), None)
+    if page is not None:
+        try:
+            page.ViewObject.doubleClicked()
+        except Exception:
+            pass
+        pump(2500)
+        pdf = os.path.join(ROOT, "drawings", f"{name}.pdf")
+        TechDrawGui.exportPageAsPdf(page, pdf)
+        TechDraw.writeDXFPage(page, os.path.join(ROOT, "drawings", f"{name}.dxf"))
+        res["drawing_pdf"] = os.path.getsize(pdf)
+    return res
 
 
 def step_plm():
@@ -960,6 +1084,12 @@ def step_plm():
     from nxstyle import pmi_ui
     pmi_ui.refresh_inherited(doc)
     doc.recompute()
+    # gate: the changed part must still be one valid solid before a revision is released
+    nsol = len(body.Shape.Solids)
+    out["eco_check"] = {"solids": nsol, "valid": body.Shape.isValid(), "volume": round(body.Shape.Volume, 2)}
+    if nsol != 1 or not body.Shape.isValid():
+        raise RuntimeError(f"ECO-001: the holder recomputes to {nsol} solids (valid {body.Shape.isValid()}); not released")
+    out["eco_outputs"] = eco_reexport(doc, "ES_YA_204_YBearingMotorHolderAlu")
     doc.save()
     bore = next(o for o in pmi_ui.all_pmi(doc) if o.PMIType == "Dimension" and getattr(o, "Fit", "") == "H7")
     out["eco"] = {"parameter": "yal_by", "before": str(before), "after": "34 mm", "bore_callout": bore.Callout,
@@ -1020,13 +1150,49 @@ STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank, "assemblies": step_as
          "dfm": step_dfm, "plm": step_plm, "exports": step_exports}
 
 
+def standard_unit_schema():
+    """Back to FreeCAD's Standard schema (index 0). An earlier run set MmMin in this profile to get mm tolerances on
+    the drawings; it did not help (TechDraw formats deviations itself) and NX-Style 4068f75 writes them as mm text."""
+    try:
+        App.Units.setSchema(0)
+        App.ParamGet("User parameter:BaseApp/Preferences/Units").SetInt("UserSchema", 0)
+        log("unit schema", list(App.Units.listSchemas())[0])
+    except Exception as ex:
+        log("unit schema", "could not set", ex)
+
+
+def formed_part_not_flat_pattern():
+    """Workaround until NX-Style's fix/package-formed-part-not-flat-pattern merges: package_ui.solids() counts a
+    Body used by a SheetMetal Unfold as consumed, so the package STEP, AP242 export and mass properties got the
+    flat pattern. Here the Unfold is replaced by the formed Body it unfolds."""
+    from nxstyle import package_ui
+    if getattr(package_ui.solids, "_es_formed", False):
+        return
+    orig = package_ui.solids
+
+    def solids(doc):
+        out = orig(doc)
+        if any(o.isDerivedFrom("Assembly::AssemblyObject") for o in out):
+            return out
+        unfolds = [o for o in out if "KFactor" in o.PropertiesList]
+        if not unfolds:
+            return out
+        bodies = [o for o in doc.Objects if o.TypeId == "PartDesign::Body"]
+        return bodies + [o for o in out if o not in unfolds and o not in bodies]
+    solids._es_formed = True
+    package_ui.solids = solids
+
+
 def run():
     from PySide import QtWidgets
     t0 = time.time()
     while time.time() - t0 < 30 and "nxstyle" not in sys.modules:
         pump(200)
     pump(1500)
-    for name in [s for s in os.environ.get("ES_STEPS", "").split(",") if s]:
+    standard_unit_schema()
+    formed_part_not_flat_pattern()
+    steps = [s for s in os.environ.get("ES_STEPS", "").split(",") if s]
+    for name in steps:
         res = {"step": name}
         try:
             res["result"] = STEPS[name]()

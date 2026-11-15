@@ -1,0 +1,215 @@
+{
+ "standard": "ISO GPS (ISO 8015)",
+ "general_tolerances": "ISO 2768-mK",
+ "units": "mm",
+ "model_views": [
+  {
+   "name": "Front",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Top",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Back",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Bottom",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Left",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Isometric",
+   "direction": [
+    -0.57735,
+    0.57735,
+    -0.57735
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Trimetric",
+   "direction": [
+    -0.409576,
+    0.709406,
+    -0.573576
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "id": "PMI_Datum",
+   "label": "Datum A",
+   "feature": "X bearing holder left:Face1",
+   "feature_type": "plane",
+   "number": 0,
+   "kind": "datum",
+   "letter": "A"
+  },
+  {
+   "id": "PMI_Dimension",
+   "label": "Diameter 16.000",
+   "feature": "X bearing holder left:Face19",
+   "feature_type": "hole",
+   "number": 1,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 16.0,
+   "plus": 0.0,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "H7",
+   "envelope": true
+  },
+  {
+   "id": "PMI_Datum001",
+   "label": "Datum B",
+   "feature": "X bearing holder left:Face19",
+   "feature_type": "hole",
+   "number": 0,
+   "kind": "datum",
+   "letter": "B"
+  },
+  {
+   "id": "PMI_FCF",
+   "label": "Perpendicularity",
+   "feature": "X bearing holder left:Face19",
+   "feature_type": "hole",
+   "number": 2,
+   "kind": "fcf",
+   "characteristic": "perpendicularity",
+   "tolerance": 0.03,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "A",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "PMI_Dimension001",
+   "label": "Diameter 18.000",
+   "feature": "X bearing holder left:Face6",
+   "feature_type": "hole",
+   "number": 3,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 18.0,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_Dimension002",
+   "label": "Distance 1.500",
+   "feature": "X bearing holder left:Face1 | X bearing holder left:Face16",
+   "feature_type": "other",
+   "number": 4,
+   "kind": "dimension",
+   "dim_type": "distance",
+   "nominal": 1.5000000000000062,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_FCF001",
+   "label": "Concentricity",
+   "feature": "X bearing holder left:Face17",
+   "feature_type": "hole",
+   "number": 5,
+   "kind": "fcf",
+   "characteristic": "concentricity",
+   "tolerance": 0.2,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "B",
+     ""
+    ]
+   ]
+  }
+ ]
+}

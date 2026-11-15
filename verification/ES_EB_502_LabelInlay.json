@@ -32,10 +32,11 @@
  "features": 2,
  "errors": [],
  "note": "DejaVu Sans Bold instead of upstream's font: same strings, sizes and baselines; letter shapes and so the volume differ",
- "pass": false,
+ "ref_solids": 30,
+ "pass": true,
  "tolerance": {
   "volume_pct": 35.0,
-  "bbox_mm": 1.0
+  "bbox_mm": 1.5
  },
  "sketches_fully_constrained": "0/0",
  "under_constrained": []

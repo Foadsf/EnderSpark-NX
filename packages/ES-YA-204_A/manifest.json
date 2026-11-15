@@ -1,0 +1,94 @@
+{
+ "format": "freecad-nxstyle release package 1",
+ "profile": "release",
+ "package": {
+  "part_number": "ES-YA-204",
+  "revision": "A",
+  "description": "Y bearing + motor holder, 6 mm aluminium",
+  "state": "Released",
+  "released_by": "EnderSpark-NX build",
+  "approved_by": "EnderSpark-NX build",
+  "version": "V1",
+  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "source_document": "parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd",
+  "released": "2026-11-15",
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with ± tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position",
+  "step_pmi_not_written": [
+   "Diameter 19.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "Diameter 5.200: 4X has no AP242 semantic form in OCCT; not written"
+  ],
+  "drawings": 1,
+  "standard": "ISO GPS (ISO 8015)",
+  "general_tolerances": "ISO 2768-mK",
+  "characteristics": 8,
+  "gauge_elements": 1,
+  "check_findings": 3,
+  "stackups": 0,
+  "units": "mm",
+  "digital_product_definition": "ISO 16792",
+  "created": "2026-11-15",
+  "created_with": "FreeCAD 1.1.4 with FreeCAD NX-Style"
+ },
+ "files": [
+  {
+   "path": "analysis/mass_properties.csv",
+   "bytes": 159,
+   "sha256": "c4e1e6af9785d51596badaf2d3f9ed1565468b9c751374f1f23af787a94687f8",
+   "role": "table, analysis"
+  },
+  {
+   "path": "drawings/ES-YA-204_drawing.pdf",
+   "bytes": 507924,
+   "sha256": "80771558c5b3834e1aa538c96f028af04571d2d40e685c800456c4e1d38e9cb1",
+   "role": "drawing (PDF), drawings"
+  },
+  {
+   "path": "model/ES-YA-204_A.FCStd",
+   "bytes": 176992,
+   "sha256": "cb2d8c2b62a493f9f615c0a45f9977d2accad1f47eea62e649e6bf6efe4e13ea",
+   "role": "model (FreeCAD, native), model"
+  },
+  {
+   "path": "model/ES-YA-204_A.step",
+   "bytes": 119282,
+   "sha256": "8337435ad8fb5a9d11aee9416ba229d3984cdbaa9991f9ab430ea26adde13094",
+   "role": "model (STEP), model"
+  },
+  {
+   "path": "pmi/checks.txt",
+   "bytes": 372,
+   "sha256": "9a0e1e16e13b501b2ac8c49b87f04c17dfae2d39d80a7d65825d401004e4128d",
+   "role": "report, pmi"
+  },
+  {
+   "path": "pmi/functional_gauge.csv",
+   "bytes": 154,
+   "sha256": "d59ef42d0730a5014a737109165c8687e94289f0ef46dfd7d6a190e9201d79b5",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/inspection_plan.csv",
+   "bytes": 1451,
+   "sha256": "d25bf9f516e45dc924adae1b6fcd447b7b1bc3bf9028c84d4c8b803126044d71",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/pmi.json",
+   "bytes": 4332,
+   "sha256": "b73616a3a0a9a8365fcc5a7769dea42ae8ba5ad16438ccdb8cafe510ecc3245c",
+   "role": "data, pmi"
+  }
+ ],
+ "losses": [
+  {
+   "what": "STEP: Diameter 19.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  },
+  {
+   "what": "STEP: Diameter 5.200: 4X has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  }
+ ],
+ "pmi_complete": false
+}

@@ -1,0 +1,88 @@
+{
+ "format": "freecad-nxstyle release package 1",
+ "profile": "release",
+ "package": {
+  "part_number": "ES-HD-107",
+  "revision": "A",
+  "description": "Water nozzle (printed)",
+  "state": "Released",
+  "released_by": "EnderSpark-NX build",
+  "approved_by": "EnderSpark-NX build",
+  "version": "V1",
+  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "source_document": "parts/head/ES_HD_107_WaterNozzle.FCStd",
+  "released": "2026-11-15",
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A (1 datum systems); sizes: 1 diameter, 1 thickness; locations: 0; with ± tolerances: 2; fits: H8; geometric tolerances: 1 coaxiality",
+  "step_pmi_not_written": [
+   "Note Print in PLA, 0.1 mm lay: a note has no AP242 semantic form in OCCT; not written",
+   "Diameter 8.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written"
+  ],
+  "drawings": 1,
+  "standard": "ISO GPS (ISO 8015)",
+  "general_tolerances": "ISO 2768-mK",
+  "characteristics": 3,
+  "gauge_elements": 0,
+  "check_findings": 1,
+  "stackups": 0,
+  "units": "mm",
+  "digital_product_definition": "ISO 16792",
+  "created": "2026-11-15",
+  "created_with": "FreeCAD 1.1.4 with FreeCAD NX-Style"
+ },
+ "files": [
+  {
+   "path": "analysis/mass_properties.csv",
+   "bytes": 162,
+   "sha256": "2e41f63a0f81b8da15f85d7e7f59b718e54a72851dc77b042d642debc3559747",
+   "role": "table, analysis"
+  },
+  {
+   "path": "drawings/ES-HD-107_drawing.pdf",
+   "bytes": 445882,
+   "sha256": "a79d7fe0f88f2b2b50de0fc71a74ffa9ab17998a8890e5f54f9ab8780cdfc27b",
+   "role": "drawing (PDF), drawings"
+  },
+  {
+   "path": "model/ES-HD-107_A.FCStd",
+   "bytes": 373838,
+   "sha256": "c7d325dd727d1cd6315aaea1dbb5410ef7dfced5637311fc89b2c6005800feb1",
+   "role": "model (FreeCAD, native), model"
+  },
+  {
+   "path": "model/ES-HD-107_A.step",
+   "bytes": 122208,
+   "sha256": "e974e1beaca594bb26f04fc18021f4f2639b62e90761669a16478c4bfd46c0ba",
+   "role": "model (STEP), model"
+  },
+  {
+   "path": "pmi/checks.txt",
+   "bytes": 142,
+   "sha256": "8d90e0d7154e7e121a1987f9adc635afa1d77267f665faf9c95b16f7d8407193",
+   "role": "report, pmi"
+  },
+  {
+   "path": "pmi/inspection_plan.csv",
+   "bytes": 558,
+   "sha256": "826104b8c624a62d9302614fb5a149b4dba191a0be7d3cc20f2f43e89ab0bd64",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/pmi.json",
+   "bytes": 2568,
+   "sha256": "cc5da448c53677b4697fe40d5e829f61aa63e73238b81c4bf28ad8480efde1cd",
+   "role": "data, pmi"
+  }
+ ],
+ "losses": [
+  {
+   "what": "STEP: Note Print in PLA, 0.1 mm lay: a note has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  },
+  {
+   "what": "STEP: Diameter 8.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  }
+ ],
+ "pmi_complete": false
+}

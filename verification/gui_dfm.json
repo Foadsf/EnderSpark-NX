@@ -1,0 +1,469 @@
+{
+ "step": "dfm",
+ "result": {
+  "processes": [
+   "CNC Profile Cutting",
+   "FDM 3D Printing",
+   "Plastic Injection Molding"
+  ],
+  "parts": [
+   {
+    "part": "ES_HD_102_FeederFrame",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 109.1,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 3
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 0.9,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (0.90mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 0.98,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (0.98mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 0.9,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (0.90mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     }
+    ]
+   },
+   {
+    "part": "ES_HD_103_XCarriage",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 6.0,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 2,
+     "MAX_OVERHANG_ANGLE:WARNING": 1,
+     "MAX_OVERHANG_ANGLE:ERROR": 3
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 0.9,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (0.90mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 0.9,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (0.90mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "WARNING",
+      "value": 45.0,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Overhang (45.00\u00b0): beyond 40.00\u00b0 from vertical; surface quality drops."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 60.0,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (60.00\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     }
+    ]
+   },
+   {
+    "part": "ES_HD_104_XMotorSupport",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 18.0,
+    "findings": {
+     "MAX_OVERHANG_ANGLE:ERROR": 5
+    },
+    "examples": [
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 79.2,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (79.20\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     }
+    ]
+   },
+   {
+    "part": "ES_HD_105_XBearingHolderL",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 10.5,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 3,
+     "MAX_OVERHANG_ANGLE:ERROR": 7,
+     "MAX_BRIDGE_SPAN:WARNING": 1
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.014,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.01mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.0,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.00mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.0,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.00mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 77.811,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (77.81\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 90.0,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (90.00\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     },
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 60.272,
+      "limit": 55.0,
+      "where": [],
+      "msg": "Unsupported overhang (60.27\u00b0): beyond 55.00\u00b0 from vertical; needs support or a different print orientation."
+     }
+    ]
+   },
+   {
+    "part": "ES_HD_107_WaterNozzle",
+    "process": "FDM 3D Printing",
+    "material": "PLA",
+    "seconds": 70.1,
+    "findings": {
+     "MIN_WALL_THICKNESS:ERROR": 10,
+     "MIN_WALL_THICKNESS:WARNING": 1,
+     "MAX_OVERHANG_ANGLE:ERROR": 9,
+     "MAX_OVERHANG_ANGLE:WARNING": 1,
+     "MAX_BRIDGE_SPAN:WARNING": 2
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.582,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Wall too thin (0.58mm): below 0.80mm, one extrusion line or less; the slicer may drop it."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.582,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Wall too thin (0.58mm): below 0.80mm, one extrusion line or less; the slicer may drop it."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.019,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.02mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.584,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Wall too thin (0.58mm): below 0.80mm, one extrusion line or less; the slicer may drop it."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.582,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Wall too thin (0.58mm): below 0.80mm, one extrusion line or less; the slicer may drop it."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.584,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Wall too thin (0.58mm): below 0.80mm, one extrusion line or less; the slicer may drop it."
+     }
+    ]
+   },
+   {
+    "part": "ES_YA_201_YBearingHolder",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 3.6,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 1
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.0,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.00mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     }
+    ]
+   },
+   {
+    "part": "ES_YA_203_YBearingMotorHolder",
+    "process": "FDM 3D Printing",
+    "material": "PETG",
+    "seconds": 77.2,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 1
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.0,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Thin wall (1.00mm): below 1.20mm, i.e. fewer than two perimeters of a 0.4 mm nozzle; expect a weak or incomplete wall."
+     }
+    ]
+   },
+   {
+    "part": "ES_TK_402_NutTrapCoupon",
+    "process": "FDM 3D Printing",
+    "material": "PLA",
+    "seconds": 8.1,
+    "findings": {
+     "MAX_OVERHANG_ANGLE:ERROR": 1
+    },
+    "examples": [
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 90.0,
+      "limit": 60.0,
+      "where": [],
+      "msg": "Unsupported overhang (90.00\u00b0): beyond 60.00\u00b0 from vertical; needs support or a different print orientation."
+     }
+    ]
+   },
+   {
+    "part": "ES_TK_403_CornerBrace",
+    "process": "FDM 3D Printing",
+    "material": "PLA",
+    "seconds": 2.0,
+    "findings": {
+     "MAX_OVERHANG_ANGLE:ERROR": 1
+    },
+    "examples": [
+     {
+      "rule": "MAX_OVERHANG_ANGLE",
+      "severity": "ERROR",
+      "value": 90.0,
+      "limit": 60.0,
+      "where": [],
+      "msg": "Unsupported overhang (90.00\u00b0): beyond 60.00\u00b0 from vertical; needs support or a different print orientation."
+     }
+    ]
+   },
+   {
+    "part": "ES_YA_204_YBearingMotorHolderAlu",
+    "process": "CNC Profile Cutting",
+    "material": "Aluminium 6082",
+    "seconds": 1.5,
+    "findings": {
+     "MIN_WALL_THICKNESS:ERROR": 1,
+     "SHARP_INTERNAL_CORNERS:ERROR": 2
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "ERROR",
+      "value": 0.202,
+      "limit": 1.0,
+      "where": [],
+      "msg": "Web too narrow (0.20mm): below 1.00mm; it will tear or chatter during cutting."
+     },
+     {
+      "rule": "SHARP_INTERNAL_CORNERS",
+      "severity": "ERROR",
+      "value": 69.069,
+      "limit": 0.0,
+      "where": [],
+      "msg": "Sharp internal corner (69.07\u00b0): an end mill leaves its own radius here (1.6 mm for a 3.175 mm cutter). Give the corner at least the tool radius, or add a dog-bo"
+     },
+     {
+      "rule": "SHARP_INTERNAL_CORNERS",
+      "severity": "ERROR",
+      "value": 20.278,
+      "limit": 0.0,
+      "where": [],
+      "msg": "Sharp internal corner (20.28\u00b0): an end mill leaves its own radius here (1.6 mm for a 3.175 mm cutter). Give the corner at least the tool radius, or add a dog-bo"
+     }
+    ]
+   },
+   {
+    "part": "ES_HD_101_SteelFrame",
+    "process": "CNC Profile Cutting",
+    "material": "Steel S235 (laser)",
+    "seconds": 0.3,
+    "findings": {},
+    "examples": []
+   },
+   {
+    "part": "ES_HD_108_WireGuide",
+    "process": "CNC Profile Cutting",
+    "material": "Default",
+    "seconds": 0.8,
+    "findings": {
+     "MIN_WALL_THICKNESS:WARNING": 8,
+     "MIN_WALL_THICKNESS:ERROR": 2,
+     "SHARP_INTERNAL_CORNERS:ERROR": 28
+    },
+    "examples": [
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.42,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.42mm): below 1.50mm; the web may deflect under the cutter."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.254,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.25mm): below 1.50mm; the web may deflect under the cutter."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.254,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.25mm): below 1.50mm; the web may deflect under the cutter."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.42,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.42mm): below 1.50mm; the web may deflect under the cutter."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.412,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.41mm): below 1.50mm; the web may deflect under the cutter."
+     },
+     {
+      "rule": "MIN_WALL_THICKNESS",
+      "severity": "WARNING",
+      "value": 1.42,
+      "limit": 0.8,
+      "where": [],
+      "msg": "Narrow web (1.42mm): below 1.50mm; the web may deflect under the cutter."
+     }
+    ]
+   },
+   {
+    "part": "ES_EB_501_FrontPanel",
+    "skipped": "not analysed: the engraved lettering gives the solid thousands of faces and the DFM add-on's wall/overhang analysis ran for more than 35 min without finishing (2026-11-15)"
+   }
+  ]
+ },
+ "ok": true
+}

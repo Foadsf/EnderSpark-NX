@@ -1,0 +1,16 @@
+PMI of ES_HD_101_SteelFrame: inspection plan, functional gauge, checks
+Standard: ISO GPS (ISO 8015 independency); general tolerances ISO 2768-mK
+
+ No.  Requirement                                        Lower     Upper  Datums    Method
+   1  flatness | 0.200                                   0.000     0.200            surface plate and indicator, or CMM
+   2  2X Ø4.000 +0.100/0                                 4.000     4.100            bore gauge or CMM
+      2 places
+   3  2X Ø5.000 H7 (+0.012/0) Ⓔ                          5.000     5.012            GO gauge (envelope) and two-point NO-GO, or CMM
+      2 places; envelope: perfect form at MMC
+   4  position | Ø0.100 | A | B | C                      0.000     0.100  A|B|C     CMM
+
+Checks: 1 finding(s)
+  note    PMI_Dimension: ISO 8015: the size limits do not control the form of this feature; add (E) if it must mate
+
+Datum reference frames (degrees of freedom, Drake 5.9.7: a plane arrests 3, 2 or 1 in order of precedence, an axis up to 4):
+  A | B | C arrests 6 of 6 degrees of freedom (A 3, B 2, C 1)

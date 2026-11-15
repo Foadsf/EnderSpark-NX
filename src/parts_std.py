@@ -41,7 +41,7 @@ define(G, "nema_pilot_d", 22, "NEMA 17 pilot diameter")
 define(G, "nema_pilot_h", 2, "NEMA 17 pilot height")
 define(G, "t8_d", 8, "T8 lead screw diameter (2 mm lead)")
 define(G, "t8_l_x", 300, "X lead screw length")
-define(G, "t8_l_y", 300, "Y lead screw length")
+define(G, "t8_l_y", 400, "Y lead screw length (upstream gives none: spans the bearings at both Y-rail ends, 381 mm apart)")
 define(G, "gt2_60_od", 38.2, "GT2 60T pulley outside diameter")
 define(G, "gt2_20_od", 16, "GT2 20T pulley outside diameter")
 define(G, "gt2_w", 7, "GT2 pulley tooth width (6 mm belt)")
@@ -53,6 +53,8 @@ define(G, "brg625_bore", 5, "625 bearing bore")
 define(G, "f688_flange_t", 1.1, "F688 flange thickness")
 define(G, "f688_w", 5, "F688 width")
 define(G, "f688_bore", 8, "F688 / 698 bore")
+
+define("layout", "xtravel_half", 50, "Head X travel each side of centre used for its volume claim")
 
 G = "ender"
 define(G, "en_y_rail_l", 380, "Ender-3 V2 Y rail (4040) length, nominal")
@@ -132,7 +134,7 @@ def mgn_block():
         s2 = B.sketch(body, B.XY, "RailClearance")
         B.rect(s2, (-l, None), (-B.val("mgn_rail_w") / 2 - 0.5, f"-{x('mgn_rail_w')} / 2 - 0.5 mm"), (2 * l, None),
                (B.val("mgn_rail_w") + 1, f"{x('mgn_rail_w')} + 1 mm"))
-        B.pocket(body, s2, (B.val("mgn_rail_h") - 3 + 0.0, f"{x('mgn_rail_h')} - 3 mm"), "Channel", reversed_=True)
+        B.pocket(body, s2, (B.val("mgn_rail_h"), x("mgn_rail_h")), "Channel", reversed_=True)   # the rail runs through the block
         holes(body, B.XY, [(sx * 10, sy * 10) for sx in (-1, 1) for sy in (-1, 1)], 3.0, "M3Taps", reversed_=True)
     return _simple("parts/std", "ES_PP_903_MGN12HBlock", "MGN12H block", "ES-PP-903", "MGN12H carriage block",
                    "steel", 7850, b)

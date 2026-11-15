@@ -1,0 +1,5 @@
+number,requirement,kind,segment,nominal,lower,upper,tolerance_from,upper_at_departure,uncertainty,tur,accept_lower,accept_upper,datums,feature,method,note
+1,flatness | 0.200,flatness,,0.0,0.0,0.2,individual,,,,,,,Steel frame:Face28,"surface plate and indicator, or CMM",
+2,2X Ø4.000 +0.100/0,diameter,,4.0,4.0,4.1,individual,,,,,,,Steel frame:Face17,bore gauge or CMM,2 places
+3,2X Ø5.000 H7 (+0.012/0) Ⓔ,diameter,,5.0,5.0,5.012,ISO 286 H7,,,,,,,Steel frame:Face16,"GO gauge (envelope) and two-point NO-GO, or CMM",2 places; envelope: perfect form at MMC
+4,position | Ø0.100 | A | B | C,position,,0.0,0.0,0.1,individual,,,,,,A|B|C,Steel frame:Face16,CMM,

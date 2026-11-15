@@ -1,0 +1,24 @@
+Volume claims of ES_AS_001_MachineComponents
+
+Claim                      Owner            Type          Volume mm³  Margin  Members  Status
+Claim Head                 Head             Keep-in        1,071,201       0       12  VIOLATED
+Claim X drive              X drive          Keep-in          205,271       0        5  VIOLATED
+Claim Y axis               Y axis           Keep-in          229,638       0        9  VIOLATED
+Claim Tank                 Tank             Keep-in        1,170,731       0       10  VIOLATED
+Claim Electronics          Electronics      Keep-in           24,569       0        3  OK
+Claim Frame                Frame            Keep-in        2,297,205       0        8  VIOLATED
+Claim Wire path            Wire path        Keep-out             100       0        0  VIOLATED
+
+  OVERLAP    Claim Head and Claim Frame claim the same 11419.2 mm³
+  OVERLAP    Claim Y axis and Claim Frame claim the same 2542.0 mm³
+  OVERLAP    Claim X drive and Claim Frame claim the same 533.0 mm³
+  OVERLAP    Claim Head and Claim Tank claim the same 318.8 mm³
+  OVERLAP    Claim Head and Claim Wire path claim the same 9.0 mm³
+  INTRUSION  MGN12 rail (Claim Frame) enters Claim Head: 9344.9 mm³
+  INTRUSION  Y rail 4040 (Claim Frame) enters Claim Y axis: 1168.4 mm³
+  INTRUSION  Y bearing + motor holder (aluminium) (Claim Y axis) enters Claim Frame: 746.4 mm³
+  INTRUSION  Y rear bearing holder (Claim Y axis) enters Claim Frame: 388.7 mm³
+  INTRUSION  MGN12H block (Claim Head) enters Claim Frame: 295.1 mm³
+  INTRUSION  Z upright left (Claim Frame) enters Claim X drive: 256.3 mm³
+  INTRUSION  Water tank (acrylic, laser cut) 4 (Claim Tank) enters Claim Head: 212.5 mm³
+  INTRUSION  X bearing holder left (Claim X drive) enters Claim Frame: 30.3 mm³

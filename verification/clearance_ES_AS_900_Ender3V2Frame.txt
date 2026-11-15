@@ -1,0 +1,10 @@
+Assembly clearance: ES_AS_900_Ender3V2Frame clearance
+Default clearance zone 1 mm; 0 hard, 0 containment, 6 touching, 0 soft
+
+Object 1               Object 2               Interference  Distance Penetration  Volume mm³  Status
+Y rail 4040            Base crossbar front    touching         0.000       0.000         0.0  New
+Y rail 4040            Base crossbar rear     touching         0.000       0.000         0.0  New
+Z upright left         Top bar                touching         0.000       0.000         0.0  New
+Z upright left         X beam                 touching         0.000       0.000         0.0  New
+Z upright right        Top bar                touching         0.000       0.000         0.0  New
+Z upright right        X beam                 touching         0.000       0.000         0.0  New

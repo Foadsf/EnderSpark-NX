@@ -1,0 +1,5 @@
+number,requirement,kind,segment,nominal,lower,upper,tolerance_from,upper_at_departure,uncertainty,tur,accept_lower,accept_upper,datums,feature,method,note
+1,Ø2.000 H7 (+0.010/0) Ⓔ,diameter,,2.0,2.0,2.01,ISO 286 H7,,,,,,,Wire guide:Face28,"GO gauge (envelope) and two-point NO-GO, or CMM",envelope: perfect form at MMC
+2,position | Ø0.050 | A | C,position,,0.0,0.0,0.05,individual,,,,,,A|C,Wire guide:Face28,CMM,
+3,2X 3.200 +0.100/0,distance,,3.1999999999999997,3.1999999999999997,3.3,individual,,,,,,,Wire guide:Face19 | Wire guide:Face20,"caliper, height gauge or CMM",2 places
+4,7.500 ±0.050,distance,,7.5,7.45,7.55,individual,,,,,,,Wire guide:Face3 | Wire guide:Face4,"caliper, height gauge or CMM",

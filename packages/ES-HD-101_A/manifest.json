@@ -1,0 +1,117 @@
+{
+ "format": "freecad-nxstyle release package 1",
+ "profile": "release",
+ "package": {
+  "part_number": "ES-HD-101",
+  "revision": "A",
+  "description": "Wire feeder steel frame (sheet metal)",
+  "state": "Released",
+  "released_by": "EnderSpark-NX build",
+  "approved_by": "EnderSpark-NX build",
+  "version": "V1",
+  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "source_document": "parts/head/ES_HD_101_SteelFrame.FCStd",
+  "released": "2026-11-15",
+  "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
+  "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B, C (1 datum systems); sizes: 2 diameter; locations: 0; with ± tolerances: 2; fits: H7; geometric tolerances: 1 flatness, 1 position",
+  "step_pmi_not_written": [
+   "Diameter 4.000: 2X has no AP242 semantic form in OCCT; not written",
+   "Diameter 5.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "Diameter 5.000: 2X has no AP242 semantic form in OCCT; not written"
+  ],
+  "drawings": 1,
+  "standard": "ISO GPS (ISO 8015)",
+  "general_tolerances": "ISO 2768-mK",
+  "characteristics": 4,
+  "gauge_elements": 0,
+  "check_findings": 1,
+  "stackups": 2,
+  "units": "mm",
+  "digital_product_definition": "ISO 16792",
+  "created": "2026-11-15",
+  "created_with": "FreeCAD 1.1.4 with FreeCAD NX-Style"
+ },
+ "files": [
+  {
+   "path": "analysis/Wire_alignment_X__lower_vs_upper_guide.csv",
+   "bytes": 1418,
+   "sha256": "351d90cff5976b721ff0385d72f0bb1cdcd60b1a5bffeb0f71ddcc7860adc88c",
+   "role": "table, analysis"
+  },
+  {
+   "path": "analysis/Wire_alignment_X__lower_vs_upper_guide.txt",
+   "bytes": 2326,
+   "sha256": "a05aa3626384f6a5d6ff5153340c65d009885fdeab2bce2599736e44993e45b6",
+   "role": "report, analysis"
+  },
+  {
+   "path": "analysis/Wire_alignment_X__proposal__holder_doweled_to_the_steel_frame.csv",
+   "bytes": 1538,
+   "sha256": "eacc5b61a0f10bf06692aa1cf2e799b6123c1ebd527a0db473f5794fa212133a",
+   "role": "table, analysis"
+  },
+  {
+   "path": "analysis/Wire_alignment_X__proposal__holder_doweled_to_the_steel_frame.txt",
+   "bytes": 2447,
+   "sha256": "021114bbde78c55736ca79e17685dfd1837011590059827364e40559bbaa573e",
+   "role": "report, analysis"
+  },
+  {
+   "path": "analysis/mass_properties.csv",
+   "bytes": 162,
+   "sha256": "6053b3cce310147445ab8d9e25518840f5219e2d30af90098376c8eec677c72c",
+   "role": "table, analysis"
+  },
+  {
+   "path": "drawings/ES-HD-101_drawing.pdf",
+   "bytes": 454612,
+   "sha256": "44471b00d0f224967463458a0ba013f24b0ba13bf58d342ebf99c3555546c567",
+   "role": "drawing (PDF), drawings"
+  },
+  {
+   "path": "model/ES-HD-101_A.FCStd",
+   "bytes": 57352,
+   "sha256": "4dc9baaa1faf9ce2641b05ccc3fd454fa255ac98c84629c2e4acea0488a7eadb",
+   "role": "model (FreeCAD, native), model"
+  },
+  {
+   "path": "model/ES-HD-101_A.step",
+   "bytes": 43688,
+   "sha256": "c8355dbd7abb0ccd8108f120b3e8375e6273ff02ee7709861064bc7849958016",
+   "role": "model (STEP), model"
+  },
+  {
+   "path": "pmi/checks.txt",
+   "bytes": 139,
+   "sha256": "fc5a97eed81ffb2eeb1f667a6951e04aa64dbe3f4eacc2f1864205a6ead3e211",
+   "role": "report, pmi"
+  },
+  {
+   "path": "pmi/inspection_plan.csv",
+   "bytes": 660,
+   "sha256": "f02cf135b3b90f9eb467e7133a68650c70f38d18ccc7d94f2975ba4c33132508",
+   "role": "table, pmi"
+  },
+  {
+   "path": "pmi/pmi.json",
+   "bytes": 2916,
+   "sha256": "1f2df48f48f23238ecd2b63868a1949396f549b5e816f482c5500e9b2c64030d",
+   "role": "data, pmi"
+  }
+ ],
+ "losses": [
+  {
+   "what": "STEP: Diameter 4.000: 2X has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  },
+  {
+   "what": "STEP: Diameter 5.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  },
+  {
+   "what": "STEP: Diameter 5.000: 2X has no AP242 semantic form in OCCT; not written",
+   "critical": false
+  }
+ ],
+ "pmi_complete": false
+}

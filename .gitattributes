@@ -1,0 +1,10 @@
+# Release packages are checksummed (manifest.json): keep every byte as written, no line-ending conversion
+packages/** -text
+# Generated CAD and drawing exports: byte-exact as FreeCAD wrote them
+export/** -text
+drawings/** -text
+flat/** -text
+*.FCStd binary
+*.step -text
+*.dxf -text
+*.svg -text
