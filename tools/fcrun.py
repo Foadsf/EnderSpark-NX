@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--env", action="append", default=[])
     ap.add_argument("--visible", action="store_true")
+    ap.add_argument("--wait", type=int, default=3600, help="seconds to wait for another run's lock")
     ap.add_argument("--profile", default=os.path.join(os.environ["LOCALAPPDATA"], "FreeCAD-NXStyle", "profile-enderspark"))
     ap.add_argument("script")
     a = ap.parse_args()
@@ -52,7 +53,19 @@ def main():
         env = L.build_env(paths, {"NXSTYLE_CARBON": "0", **extra})
     stats = {}
     print("fcrun:", " ".join(str(c) for c in cmd), flush=True)
-    code = L.run_on_hidden_desktop(cmd, env, timeout_s=a.timeout, max_memory_gb=a.gb, hidden=not a.visible, stats=stats)
+    import time
+    t0 = time.time()
+    while True:                       # the lock is shared with NX-Style's own harness runs: wait for it
+        try:
+            code = L.run_on_hidden_desktop(cmd, env, timeout_s=a.timeout, max_memory_gb=a.gb, hidden=not a.visible,
+                                           stats=stats)
+            break
+        except L.HarnessBusy:
+            if time.time() - t0 > a.wait:
+                print(f"fcrun: another run held the lock for {a.wait} s; giving up", flush=True)
+                sys.exit(5)
+            print("fcrun: another FreeCAD harness run is active; waiting", flush=True)
+            time.sleep(20)
     print(f"fcrun: exit {code}, peak {stats.get('peak_mb', 0)} MB of {stats.get('limit_mb', 0)} MB", flush=True)
     sys.exit(3 if code is None else (code if isinstance(code, int) and 0 <= code < 256 else 4))
 

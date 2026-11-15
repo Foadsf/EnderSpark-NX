@@ -1,5 +1,635 @@
 [
  {
+  "part": "ES_TK_401_FixturePlate",
+  "reference": "Parts/Printed parts/Tank/Plate.STEP",
+  "volume": 227474.86,
+  "ref_volume": 227474.86,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -6.0,
+   -206.0,
+   0.0
+  ],
+  "bbox_max": [
+   226.0,
+   26.0,
+   5.0
+  ],
+  "ref_bbox_min": [
+   -6.0,
+   -206.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   226.0,
+   26.0,
+   5.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 9,
+  "errors": [],
+  "note": "11x11 nut-trap grid: one two-direction Linear Pattern of the cell",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_TK_402_NutTrapCoupon",
+  "reference": "Parts/Printed parts/Tank/2020test.STEP",
+  "volume": 1655.83,
+  "ref_volume": 1655.83,
+  "volume_dev_pct": -0.0,
+  "bbox_min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bbox_max": [
+   20.0,
+   20.0,
+   5.0
+  ],
+  "ref_bbox_min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   20.0,
+   20.0,
+   5.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_TK_403_CornerBrace",
+  "reference": "Parts/Printed parts/Tank/Equerre.STEP",
+  "volume": 4057.5,
+  "ref_volume": 4057.5,
+  "volume_dev_pct": -0.0,
+  "bbox_min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bbox_max": [
+   10.0,
+   10.0,
+   110.0
+  ],
+  "ref_bbox_min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   10.0,
+   10.0,
+   110.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 4,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "2/2",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_TK_404_InnerCornerBrace",
+  "reference": "Parts/Printed parts/Tank/equereinterne.STEP",
+  "volume": 1472.0,
+  "ref_volume": 1472.0,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "bbox_max": [
+   6.0,
+   6.0,
+   92.0
+  ],
+  "ref_bbox_min": [
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   6.0,
+   6.0,
+   92.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 2,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "1/1",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_TK_405_CornerBrace60",
+  "reference": "Parts/Printed parts/Tank/equerrere60.STEP",
+  "volume": 5066.53,
+  "ref_volume": 5066.59,
+  "volume_dev_pct": -0.0,
+  "bbox_min": [
+   10.0,
+   -24.821,
+   0.0
+  ],
+  "bbox_max": [
+   23.74,
+   -8.661,
+   110.0
+  ],
+  "ref_bbox_min": [
+   10.0,
+   -24.821,
+   0.0
+  ],
+  "ref_bbox_max": [
+   23.74,
+   -8.66,
+   110.0
+  ],
+  "bbox_dev_mm": 0.001,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 4,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "2/2",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_101_SteelFrame",
+  "reference": "Parts/Sheetmetal/Steel framev5.STEP",
+  "volume": 10472.56,
+  "ref_volume": 10472.56,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "bbox_max": [
+   106.9,
+   99.0,
+   4.0
+  ],
+  "ref_bbox_min": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   106.9,
+   99.0,
+   4.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_102_FeederFrame",
+  "reference": "Parts/Printed parts/Head/plastic framev5.STEP",
+  "volume": 65654.55,
+  "ref_volume": 65654.55,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   90.0,
+   0.0
+  ],
+  "bbox_max": [
+   119.5,
+   171.5,
+   8.0
+  ],
+  "ref_bbox_min": [
+   -0.0,
+   90.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   119.5,
+   171.5,
+   8.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 18,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "9/9",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_103_XCarriage",
+  "reference": "Parts/Printed parts/Head/xcarriage for v2.STEP",
+  "volume": 9009.65,
+  "ref_volume": 9009.65,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   -0.0,
+   -34.0
+  ],
+  "bbox_max": [
+   50.0,
+   15.0,
+   7.5
+  ],
+  "ref_bbox_min": [
+   -0.0,
+   -0.0,
+   -34.0
+  ],
+  "ref_bbox_max": [
+   50.0,
+   15.0,
+   7.5
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_104_XMotorSupport",
+  "reference": "Parts/Printed parts/Head/X motor support.STEP",
+  "volume": 25443.78,
+  "ref_volume": 25443.67,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -3.0,
+   -4.0,
+   -50.0
+  ],
+  "bbox_max": [
+   45.0,
+   47.0,
+   5.0
+  ],
+  "ref_bbox_min": [
+   -3.0,
+   -4.0,
+   -50.0
+  ],
+  "ref_bbox_max": [
+   45.0,
+   47.0,
+   5.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_105_XBearingHolderL",
+  "reference": "Parts/Printed parts/Head/xbearingholder left.STEP",
+  "volume": 6510.05,
+  "ref_volume": 6509.95,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   -0.0,
+   -21.0
+  ],
+  "bbox_max": [
+   21.0,
+   40.0,
+   5.5
+  ],
+  "ref_bbox_min": [
+   0.0,
+   -0.0,
+   -21.0
+  ],
+  "ref_bbox_max": [
+   21.0,
+   40.0,
+   5.5
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 18,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "9/9",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_106_XBearingHolderR",
+  "reference": "Parts/Printed parts/Head/xbearingholder right.STEP",
+  "volume": 4119.88,
+  "ref_volume": 4119.79,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -1.0,
+   -0.0,
+   -21.0
+  ],
+  "bbox_max": [
+   20.0,
+   20.0,
+   5.5
+  ],
+  "ref_bbox_min": [
+   -1.0,
+   -0.0,
+   -21.0
+  ],
+  "ref_bbox_max": [
+   20.0,
+   20.0,
+   5.5
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 14,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "7/7",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_109_Spacer",
+  "reference": "Parts/Printed parts/Head/spacer.STEP",
+  "volume": 3534.29,
+  "ref_volume": 3534.29,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -10.0,
+   -10.0,
+   0.0
+  ],
+  "bbox_max": [
+   10.0,
+   10.0,
+   12.0
+  ],
+  "ref_bbox_min": [
+   -10.0,
+   -10.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   10.0,
+   10.0,
+   12.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 2,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "1/1",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_108_WireGuide",
+  "reference": "Parts/Printed parts/Head/wire guide brass.STEP",
+  "volume": 1570.38,
+  "ref_volume": 1575.15,
+  "volume_dev_pct": -0.3,
+  "bbox_min": [
+   -0.0,
+   -6.0,
+   -0.0
+  ],
+  "bbox_max": [
+   24.0,
+   10.0,
+   7.5
+  ],
+  "ref_bbox_min": [
+   0.0,
+   -6.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   24.0,
+   10.0,
+   7.5
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_HD_107_WaterNozzle",
+  "reference": "Parts/Printed parts/Head/water_nozzle.STEP",
+  "volume": 3000.14,
+  "ref_volume": 2901.47,
+  "volume_dev_pct": 3.4,
+  "bbox_min": [
+   -8.0,
+   0.0,
+   -15.336
+  ],
+  "bbox_max": [
+   8.0,
+   25.0,
+   8.0
+  ],
+  "ref_bbox_min": [
+   -8.0,
+   0.0,
+   -15.001
+  ],
+  "ref_bbox_max": [
+   8.0,
+   25.0,
+   8.0
+  ],
+  "bbox_dev_mm": 0.335,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 20,
+  "errors": [],
+  "note": "helical ridge modelled as 5 annular ridges of the same pitch and section (FreeCAD 1.1.4's AdditiveHelix sweeps this section out to r 11.7); rounds r0.2/r0.5 left out; the inlet transition is a ruled loft (upstream: a B-spline blend)",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 5.0,
+   "bbox_mm": 0.5
+  },
+  "sketches_fully_constrained": "9/9",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_YA_201_YBearingHolder",
+  "reference": "Parts/Printed parts/Head/y bearing holder ender 3v2.STEP",
+  "volume": 8897.26,
+  "ref_volume": 8897.26,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "bbox_max": [
+   40.0,
+   47.5,
+   6.0
+  ],
+  "ref_bbox_min": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "ref_bbox_max": [
+   40.0,
+   47.5,
+   6.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 8,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "4/4",
+  "under_constrained": []
+ },
+ {
   "part": "ES_YA_202_YBearingHolderB",
   "reference": "Parts/Printed parts/Head/y bearing holder b.STEP",
   "volume": 6503.67,
@@ -40,5 +670,239 @@
   },
   "sketches_fully_constrained": "4/4",
   "under_constrained": []
+ },
+ {
+  "part": "ES_YA_203_YBearingMotorHolder",
+  "reference": "Parts/Printed parts/Head/y bearing +motor holder ender 3v2.STEP",
+  "volume": 22097.69,
+  "ref_volume": 22097.68,
+  "volume_dev_pct": 0.0,
+  "bbox_min": [
+   -0.0,
+   -20.0,
+   -1.0
+  ],
+  "bbox_max": [
+   95.261,
+   47.5,
+   6.0
+  ],
+  "ref_bbox_min": [
+   -0.0,
+   -20.0,
+   -1.0
+  ],
+  "ref_bbox_max": [
+   95.261,
+   47.5,
+   6.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 14,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "7/7",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_EB_501_FrontPanel",
+  "reference": "Parts/Printed parts/Board/text plate.STEP",
+  "volume": 6596.29,
+  "ref_volume": 6600.04,
+  "volume_dev_pct": -0.06,
+  "bbox_min": [
+   -64.0,
+   -17.0,
+   0.0
+  ],
+  "bbox_max": [
+   11.0,
+   45.0,
+   1.9
+  ],
+  "ref_bbox_min": [
+   -64.0,
+   -17.0,
+   0.0
+  ],
+  "ref_bbox_max": [
+   11.0,
+   45.0,
+   1.9
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 9,
+  "errors": [],
+  "note": "labels in DejaVu Sans Bold (upstream font unknown); engraving volume differs accordingly",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "3/3",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_EB_502_LabelInlay",
+  "reference": "Parts/Printed parts/Board/aluminium box_text.STEP",
+  "volume": 33.23,
+  "ref_volume": 29.43,
+  "volume_dev_pct": 12.93,
+  "bbox_min": [
+   -61.097,
+   -14.126,
+   1.9
+  ],
+  "bbox_max": [
+   -3.921,
+   35.721,
+   2.1
+  ],
+  "ref_bbox_min": [
+   -60.856,
+   -14.051,
+   1.9
+  ],
+  "ref_bbox_max": [
+   -5.018,
+   36.058,
+   2.1
+  ],
+  "bbox_dev_mm": 1.097,
+  "solids": 30,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 2,
+  "errors": [],
+  "note": "DejaVu Sans Bold instead of upstream's font: same strings, sizes and baselines; letter shapes and so the volume differ",
+  "pass": false,
+  "tolerance": {
+   "volume_pct": 35.0,
+   "bbox_mm": 1.0
+  },
+  "sketches_fully_constrained": "0/0",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_EB_503_RJ45Plug",
+  "reference": "Parts/Printed parts/Board/rj45plug.STEP",
+  "volume": 1919.51,
+  "ref_volume": 1923.47,
+  "volume_dev_pct": -0.21,
+  "bbox_min": [
+   -14.0,
+   -14.0,
+   -8.0
+  ],
+  "bbox_max": [
+   14.0,
+   14.0,
+   3.0
+  ],
+  "ref_bbox_min": [
+   -14.0,
+   -14.0,
+   -8.0
+  ],
+  "ref_bbox_max": [
+   14.0,
+   14.0,
+   3.0
+  ],
+  "bbox_dev_mm": 0.0,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [],
+  "hole_diameters_extra": [],
+  "features": 12,
+  "errors": [],
+  "note": "",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 2.0,
+   "bbox_mm": 0.05
+  },
+  "sketches_fully_constrained": "6/6",
+  "under_constrained": []
+ },
+ {
+  "part": "ES_PP_901_Tr8AntiBacklashNut",
+  "reference": "Parts/Printed parts/Head/Tr8x2 nut set.STEP",
+  "volume": 1481.39,
+  "ref_volume": 1464.45,
+  "volume_dev_pct": 1.16,
+  "bbox_min": [
+   -9.0,
+   -8.986,
+   0.0
+  ],
+  "bbox_max": [
+   9.0,
+   9.0,
+   8.5
+  ],
+  "ref_bbox_min": [
+   -9.0,
+   -8.986,
+   -0.9
+  ],
+  "ref_bbox_max": [
+   9.0,
+   9.0,
+   9.0
+  ],
+  "bbox_dev_mm": 0.9,
+  "solids": 1,
+  "valid": true,
+  "hole_diameters_missing": [
+   5.5,
+   8.5
+  ],
+  "hole_diameters_extra": [],
+  "features": 12,
+  "errors": [],
+  "note": "purchased part, simplified: no thread form, square nut trap through the length",
+  "pass": true,
+  "tolerance": {
+   "volume_pct": 5.0,
+   "bbox_mm": 1.0
+  },
+  "sketches_fully_constrained": "6/6",
+  "under_constrained": []
+ },
+ {
+  "part": "std_parts",
+  "pass": true,
+  "built": [
+   "ES_PP_902_MGN12Rail",
+   "ES_PP_903_MGN12HBlock",
+   "ES_PP_904_Nema17",
+   "ES_PP_905_LeadScrewX",
+   "ES_PP_906_LeadScrewY",
+   "ES_PP_907_Bearing698",
+   "ES_PP_908_BearingF688",
+   "ES_PP_909_Bearing625Ceramic",
+   "ES_PP_910_PulleyGT2_60T",
+   "ES_PP_911_PulleyGT2_20T",
+   "ES_FR_921_Ext4040_YRail",
+   "ES_FR_922_Ext2040_Cross",
+   "ES_FR_923_Ext2040_Upright",
+   "ES_FR_924_Ext2020_Top",
+   "ES_FR_925_Ext2020_XBeam"
+  ]
  }
 ]

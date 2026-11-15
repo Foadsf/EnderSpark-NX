@@ -1,0 +1,42 @@
+{
+ "part": "ES_EB_502_LabelInlay",
+ "reference": "Parts/Printed parts/Board/aluminium box_text.STEP",
+ "volume": 33.23,
+ "ref_volume": 29.43,
+ "volume_dev_pct": 12.93,
+ "bbox_min": [
+  -61.097,
+  -14.126,
+  1.9
+ ],
+ "bbox_max": [
+  -3.921,
+  35.721,
+  2.1
+ ],
+ "ref_bbox_min": [
+  -60.856,
+  -14.051,
+  1.9
+ ],
+ "ref_bbox_max": [
+  -5.018,
+  36.058,
+  2.1
+ ],
+ "bbox_dev_mm": 1.097,
+ "solids": 30,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 2,
+ "errors": [],
+ "note": "DejaVu Sans Bold instead of upstream's font: same strings, sizes and baselines; letter shapes and so the volume differ",
+ "pass": false,
+ "tolerance": {
+  "volume_pct": 35.0,
+  "bbox_mm": 1.0
+ },
+ "sketches_fully_constrained": "0/0",
+ "under_constrained": []
+}

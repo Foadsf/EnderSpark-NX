@@ -1,0 +1,46 @@
+name: CNC Profile Cutting
+category: Subtractive Manufacturing
+description: '2.5D profile cutting of plate (aluminium plate on a hobby CNC with a 3.175 mm single-flute
+  end mill; steel plate by laser). Only an approximation: the DFM add-on has no tool-radius, tool-access
+  or hole-depth rules, so internal corners are flagged as sharp or not, and wall limits stand in for the
+  minimum web between cut-outs. The axis is the plate normal (+Z).
+
+  '
+active_rules:
+- MIN_WALL_THICKNESS
+- SHARP_INTERNAL_CORNERS
+rule_feedback:
+    MIN_WALL_THICKNESS:
+        warning_msg: 'Narrow web ({measured}): below {target}; the web may deflect under the cutter.'
+        error_msg: 'Web too narrow ({measured}): below {limit}; it will tear or chatter during cutting.'
+    SHARP_INTERNAL_CORNERS:
+        warning_msg: ''
+        error_msg: 'Sharp internal corner ({measured}): an end mill leaves its own radius here (1.6 mm for
+            a 3.175 mm cutter). Give the corner at least the tool radius, or add a dog-bone relief.'
+rule_criticality:
+    SHARP_INTERNAL_CORNERS: HIGH
+    MIN_WALL_THICKNESS: MEDIUM
+materials:
+    Default:
+        category: Default
+        is_active: true
+        rule_limits:
+            MIN_WALL_THICKNESS:
+                target: '1.5'
+                limit: '0.8'
+            SHARP_INTERNAL_CORNERS:
+                binary_severity: ERROR
+    Aluminium 6082:
+        category: Aluminium alloy
+        is_active: true
+        rule_limits:
+            MIN_WALL_THICKNESS:
+                target: '1.5'
+                limit: '1.0'
+    Steel S235 (laser):
+        category: Steel
+        is_active: true
+        rule_limits:
+            MIN_WALL_THICKNESS:
+                target: '2.0'
+                limit: '1.0'

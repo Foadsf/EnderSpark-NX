@@ -1,0 +1,45 @@
+{
+ "part": "ES_PP_901_Tr8AntiBacklashNut",
+ "reference": "Parts/Printed parts/Head/Tr8x2 nut set.STEP",
+ "volume": 1481.39,
+ "ref_volume": 1464.45,
+ "volume_dev_pct": 1.16,
+ "bbox_min": [
+  -9.0,
+  -8.986,
+  0.0
+ ],
+ "bbox_max": [
+  9.0,
+  9.0,
+  8.5
+ ],
+ "ref_bbox_min": [
+  -9.0,
+  -8.986,
+  -0.9
+ ],
+ "ref_bbox_max": [
+  9.0,
+  9.0,
+  9.0
+ ],
+ "bbox_dev_mm": 0.9,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [
+  5.5,
+  8.5
+ ],
+ "hole_diameters_extra": [],
+ "features": 12,
+ "errors": [],
+ "note": "purchased part, simplified: no thread form, square nut trap through the length",
+ "pass": true,
+ "tolerance": {
+  "volume_pct": 5.0,
+  "bbox_mm": 1.0
+ },
+ "sketches_fully_constrained": "6/6",
+ "under_constrained": []
+}

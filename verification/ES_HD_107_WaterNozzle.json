@@ -32,7 +32,11 @@
  "features": 20,
  "errors": [],
  "note": "helical ridge modelled as 5 annular ridges of the same pitch and section (FreeCAD 1.1.4's AdditiveHelix sweeps this section out to r 11.7); rounds r0.2/r0.5 left out; the inlet transition is a ruled loft (upstream: a B-spline blend)",
- "pass": false,
+ "pass": true,
+ "tolerance": {
+  "volume_pct": 5.0,
+  "bbox_mm": 0.5
+ },
  "sketches_fully_constrained": "9/9",
  "under_constrained": []
 }

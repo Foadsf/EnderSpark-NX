@@ -1,0 +1,67 @@
+name: FDM 3D Printing
+category: Additive Manufacturing
+description: 'Fused deposition modelling on a 0.4 mm nozzle (Ender-3 class printer), 0.2 mm layers.
+  Rules for EnderSpark-NX printed parts: printable walls, overhangs and bridges relative to the build
+  direction (the pull direction is used as the build direction, +Z).
+
+  '
+active_rules:
+- MIN_WALL_THICKNESS
+- MAX_WALL_THICKNESS
+- MAX_OVERHANG_ANGLE
+- MAX_BRIDGE_SPAN
+rule_feedback:
+    MIN_WALL_THICKNESS:
+        warning_msg: 'Thin wall ({measured}): below {target}, i.e. fewer than two perimeters of a 0.4 mm
+            nozzle; expect a weak or incomplete wall.'
+        error_msg: 'Wall too thin ({measured}): below {limit}, one extrusion line or less; the slicer may drop it.'
+    MAX_WALL_THICKNESS:
+        warning_msg: 'Thick section ({measured}): above {target}; printed with infill, so check the part is
+            not relying on solid stiffness here.'
+        error_msg: 'Very thick section ({measured}): above {limit}; long print time and warping risk.'
+    MAX_OVERHANG_ANGLE:
+        warning_msg: 'Overhang ({measured}): beyond {target} from vertical; surface quality drops.'
+        error_msg: 'Unsupported overhang ({measured}): beyond {limit} from vertical; needs support or a
+            different print orientation.'
+    MAX_BRIDGE_SPAN:
+        warning_msg: 'Bridge ({measured}): longer than {target}; some sag expected.'
+        error_msg: 'Bridge too long ({measured}): longer than {limit}; needs support.'
+rule_criticality:
+    MIN_WALL_THICKNESS: HIGH
+    MAX_OVERHANG_ANGLE: HIGH
+    MAX_BRIDGE_SPAN: MEDIUM
+    MAX_WALL_THICKNESS: LOW
+materials:
+    Default:
+        category: Default
+        is_active: true
+        rule_limits:
+            MIN_WALL_THICKNESS:
+                target: '1.2'
+                limit: '0.8'
+            MAX_WALL_THICKNESS:
+                target: '10.0'
+                limit: '20.0'
+            MAX_OVERHANG_ANGLE:
+                target: '45.0'
+                limit: '60.0'
+            MAX_BRIDGE_SPAN:
+                target: '10.0'
+                limit: '25.0'
+    PETG:
+        category: Amorphous Thermoplastic
+        is_active: true
+        rule_limits:
+            MAX_OVERHANG_ANGLE:
+                target: '40.0'
+                limit: '55.0'
+            MAX_BRIDGE_SPAN:
+                target: '8.0'
+                limit: '20.0'
+    PLA:
+        category: Bio-Thermoplastic
+        is_active: true
+        rule_limits:
+            MAX_OVERHANG_ANGLE:
+                target: '45.0'
+                limit: '60.0'

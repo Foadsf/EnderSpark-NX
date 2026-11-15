@@ -33,6 +33,10 @@
  "errors": [],
  "note": "",
  "pass": true,
+ "tolerance": {
+  "volume_pct": 2.0,
+  "bbox_mm": 0.05
+ },
  "sketches_fully_constrained": "9/9",
  "under_constrained": []
 }
