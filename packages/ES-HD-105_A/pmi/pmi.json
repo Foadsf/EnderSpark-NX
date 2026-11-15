@@ -111,7 +111,7 @@
  "annotations": [
   {
    "id": "PMI_Datum",
-   "label": "Datum A",
+   "label": "Datum A001",
    "feature": "X bearing holder left:Face1",
    "feature_type": "plane",
    "number": 0,
@@ -120,7 +120,7 @@
   },
   {
    "id": "PMI_Dimension",
-   "label": "Diameter 16.000",
+   "label": "Diameter 16.001",
    "feature": "X bearing holder left:Face19",
    "feature_type": "hole",
    "number": 1,
@@ -136,7 +136,7 @@
   },
   {
    "id": "PMI_Datum001",
-   "label": "Datum B",
+   "label": "Datum B001",
    "feature": "X bearing holder left:Face19",
    "feature_type": "hole",
    "number": 0,
@@ -145,7 +145,7 @@
   },
   {
    "id": "PMI_FCF",
-   "label": "Perpendicularity",
+   "label": "Perpendicularity001",
    "feature": "X bearing holder left:Face19",
    "feature_type": "hole",
    "number": 2,
@@ -163,7 +163,7 @@
   },
   {
    "id": "PMI_Dimension001",
-   "label": "Diameter 18.000",
+   "label": "Diameter 18.001",
    "feature": "X bearing holder left:Face6",
    "feature_type": "hole",
    "number": 3,
@@ -179,7 +179,7 @@
   },
   {
    "id": "PMI_Dimension002",
-   "label": "Distance 1.500",
+   "label": "Distance 1.501",
    "feature": "X bearing holder left:Face1 | X bearing holder left:Face16",
    "feature_type": "other",
    "number": 4,
@@ -195,7 +195,7 @@
   },
   {
    "id": "PMI_FCF001",
-   "label": "Concentricity",
+   "label": "Concentricity001",
    "feature": "X bearing holder left:Face17",
    "feature_type": "hole",
    "number": 5,

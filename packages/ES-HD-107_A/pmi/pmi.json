@@ -111,7 +111,7 @@
  "annotations": [
   {
    "id": "PMI_Datum",
-   "label": "Datum A",
+   "label": "Datum A001",
    "feature": "Water nozzle:Face21",
    "feature_type": "pin",
    "number": 0,
@@ -120,7 +120,7 @@
   },
   {
    "id": "PMI_Dimension",
-   "label": "Diameter 8.000",
+   "label": "Diameter 8.001",
    "feature": "Water nozzle:Face46",
    "feature_type": "hole",
    "number": 1,
@@ -136,7 +136,7 @@
   },
   {
    "id": "PMI_FCF",
-   "label": "Concentricity",
+   "label": "Concentricity001",
    "feature": "Water nozzle:Face46",
    "feature_type": "hole",
    "number": 2,
@@ -154,7 +154,7 @@
   },
   {
    "id": "PMI_Dimension001",
-   "label": "Distance 25.000",
+   "label": "Distance 25.001",
    "feature": "Water nozzle:Face18 | Water nozzle:Face32",
    "feature_type": "width",
    "number": 3,
@@ -171,7 +171,7 @@
   },
   {
    "id": "PMI_Note",
-   "label": "Note Print in PLA, 0.1 mm lay",
+   "label": "Note Print in PLA, 0.1 mm lay001",
    "feature": "Water nozzle:Face18",
    "feature_type": "plane",
    "number": 0,

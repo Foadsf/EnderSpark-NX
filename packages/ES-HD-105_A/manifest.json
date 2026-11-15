@@ -9,13 +9,13 @@
   "released_by": "EnderSpark-NX build",
   "approved_by": "EnderSpark-NX build",
   "version": "V1",
-  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "commit": "7d9c969d30133d85bf266c62452a6836bc20f86c",
   "source_document": "parts/head/ES_HD_105_XBearingHolderL.FCStd",
   "released": "2026-11-15",
   "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with ± tolerances: 3; fits: H7; geometric tolerances: 1 coaxiality, 1 perpendicularity",
   "step_pmi_not_written": [
-   "Diameter 16.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written"
+   "Diameter 16.001: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written"
   ],
   "drawings": 1,
   "standard": "ISO GPS (ISO 8015)",
@@ -38,20 +38,20 @@
   },
   {
    "path": "drawings/ES-HD-105_drawing.pdf",
-   "bytes": 437339,
-   "sha256": "e49c79032eea3ed85ecc9438fed72070b25d0db328d2f282d64409cfcfdbcc99",
+   "bytes": 436411,
+   "sha256": "641660029a9d6d312f5bb9ca6be1956332251d9185316af6e595f7ac0d66b455",
    "role": "drawing (PDF), drawings"
   },
   {
    "path": "model/ES-HD-105_A.FCStd",
-   "bytes": 171418,
-   "sha256": "f880fbea278d6bf39741fa983df448a399d2ef92e9e71b4c4c6193579eb37865",
+   "bytes": 171688,
+   "sha256": "c16c8730652fc3775932b4e2468fa2423f34dc3ed5d17b694f1b10e24a12111e",
    "role": "model (FreeCAD, native), model"
   },
   {
    "path": "model/ES-HD-105_A.step",
    "bytes": 56382,
-   "sha256": "5131d890eec524a41545d430b1b26a2534f0c2b33cafafa67daf1f01ecae635c",
+   "sha256": "39f5c67a8642562c5fc21b3e95af895af6b04144a15649db3c3ca28798b576f8",
    "role": "model (STEP), model"
   },
   {
@@ -68,14 +68,14 @@
   },
   {
    "path": "pmi/pmi.json",
-   "bytes": 3177,
-   "sha256": "eed544dec1faf623300ac517e45c9f9e832e303eb1562cf493f994b797fd9d3b",
+   "bytes": 3189,
+   "sha256": "ddb315a22c8e38a43790be59109011ff0dec9b41ed74a939e4dd369c27bcf7fb",
    "role": "data, pmi"
   }
  ],
  "losses": [
   {
-   "what": "STEP: Diameter 16.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "what": "STEP: Diameter 16.001: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
    "critical": false
   }
  ],

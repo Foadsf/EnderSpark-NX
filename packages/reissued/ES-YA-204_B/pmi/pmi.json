@@ -230,7 +230,7 @@
   },
   {
    "id": "PMI_FCF003",
-   "label": "Position004",
+   "label": "Position001",
    "feature": "Y bearing + motor holder (aluminium):Face72",
    "feature_type": "hole",
    "number": 7,
@@ -259,7 +259,7 @@
    "internal": false,
    "kind": "dimension",
    "dim_type": "distance",
-   "nominal": 6.000000000000005,
+   "nominal": 6.000000000000004,
    "plus": 0.1,
    "minus": 0.1,
    "basic": false,

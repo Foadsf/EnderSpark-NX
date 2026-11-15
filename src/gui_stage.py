@@ -136,12 +136,15 @@ def step_sheetmetal():
     doc.save()
     shot("ES_HD_101_SteelFrame.png", doc)
     out["steel_frame"] = r
-    out["alu_holder"] = build_alu_holder()
+    # ES_ALU_LEGACY=1 builds the holder as rev A was released (with the clamp relief that ECO-002 removes), so a
+    # replay of the release history starts from what was released
+    out["alu_holder"] = build_alu_holder(legacy=os.environ.get("ES_ALU_LEGACY") == "1")
     return out
 
 
-def build_alu_holder():
-    """Aluminium Y bearing + motor holder: 6 mm 6082 plate, CNC cut, flexure clamps."""
+def build_alu_holder(legacy=False):
+    """Aluminium Y bearing + motor holder: 6 mm 6082 plate, CNC cut, flexure clamps. legacy=True: as released
+    at rev A/B (Ø10 'ClampRelief' pocket, no jaw round), the state ECO-002 corrects."""
     from nxstyle import sheetmetal_ui
     sheetmetal_ui.set_preferences(B.val("yal_t"), 6.0, 0.41)
     doc, body = B.new_part("parts/yaxis", "ES_YA_204_YBearingMotorHolderAlu", "Y bearing + motor holder (aluminium)",
@@ -184,6 +187,10 @@ def build_alu_holder():
     B.polygon(s, [(0, by(19.908)), (tx, by(25.321)), (tx, by(37.411)), (6.891, by(37.411)), (7.391, by(38.288)),
                   (8.5, by(36.0)), (6.0, by(30.0)), (2.0, by(22.0))])   # outside the Ø19 bore (clearance check)
     B.pad(body, s, (B.val("yal_t"), x("yal_t")), "ClampTongue")
+    if legacy:
+        s = B.sketch(body, B.XY, "ReliefSketch")
+        B.circle(s, 12.391, by(38.288), (2 * B.val("yal_notch_r"), f"2 * {x('yal_notch_r')}"))
+        B.pocket(body, s, None, "ClampRelief", through=True, midplane=True)
     s = B.sketch(body, B.XY, "SlitSketch")
     sw = B.val("yal_slit")
     cw = B.val("yal_clamp_slit")
@@ -202,24 +209,31 @@ def build_alu_holder():
                       (bx2 + e.x - nrm.x, by2 + e.y - nrm.y), (ax - e.x - nrm.x, ay - e.y - nrm.y)])
     slits = B.pocket(body, s, None, "FlexureSlits", through=True, midplane=True)
     doc.recompute()
-    # upstream's r0.5 where the upper jaw's top edge (2.911 above the bearing axis) meets the lobe's flank: the
-    # concave vertical edge there (DFM: sharp internal corner 69.07 deg)
-    yj = B.val("yal_by") + 2.911
-    cands = [(i, e) for i, e in enumerate(slits.Shape.Edges, 1)
-             if type(e.Curve).__name__ == "Line" and abs(abs(e.tangentAt(e.FirstParameter).z) - 1) < 1e-6
-             and 6.0 < e.Vertexes[0].Point.x < 7.2 and abs(e.Vertexes[0].Point.y - yj) < 0.05]
-    if len(cands) != 1:
-        raise RuntimeError(f"alu holder: expected one jaw/lobe corner edge for the r0.5 round, found "
-                           f"{[(i, round(e.Vertexes[0].Point.x, 3)) for i, e in cands]}")
-    edge = f"Edge{cands[0][0]}"
-    rnd = body.newObject("PartDesign::Fillet", "ClampCornerRound")
-    rnd.Base = (slits, [edge])
-    rnd.Radius = 0.5
-    doc.recompute()
-    final_name = rnd.Name
-    r = B.finish(doc, body, "y_bearing_pmotor_holder_ender_3v2_alu.json", tol_vol=0.03,
-                 note="SheetMetal base wall + clamp tongue + slits + r0.5 jaw round; slit-end radii r0.5, the lips' "
-                      "r2 and upstream's convex r5 lobe rounding simplified")
+    final_name = slits.Name
+    if not legacy:
+        # upstream's r0.5 rounds on the two concave corners of the left side (DFM: sharp internal corners):
+        # the upper jaw's top edge (2.911 above the bearing axis) meeting the lobe's flank (69.07 deg), and the
+        # left edge's chamfer turning vertical at x 2 (21.44 deg; found with concave_corners, upstream at y 25.3)
+        yj = B.val("yal_by") + 2.911
+
+        def vertical_edges(xlo, xhi, ylo, yhi):
+            return [(i, e) for i, e in enumerate(slits.Shape.Edges, 1)
+                    if type(e.Curve).__name__ == "Line" and abs(abs(e.tangentAt(e.FirstParameter).z) - 1) < 1e-6
+                    and xlo < e.Vertexes[0].Point.x < xhi and ylo < e.Vertexes[0].Point.y < yhi]
+        jaw = vertical_edges(6.0, 7.2, yj - 0.05, yj + 0.05)
+        chamfer = vertical_edges(1.95, 2.05, B.val("yal_by") - 10.5, B.val("yal_by") - 8.5)
+        if len(jaw) != 1 or len(chamfer) != 1:
+            raise RuntimeError(f"alu holder: corner edges for the r0.5 rounds: jaw {[(i, round(e.Vertexes[0].Point.x, 3)) for i, e in jaw]}, "
+                               f"chamfer {[(i, round(e.Vertexes[0].Point.y, 3)) for i, e in chamfer]}")
+        rnd = body.newObject("PartDesign::Fillet", "ClampCornerRound")
+        rnd.Base = (slits, [f"Edge{jaw[0][0]}", f"Edge{chamfer[0][0]}"])
+        rnd.Radius = 0.5
+        doc.recompute()
+        final_name = rnd.Name
+    note = ("SheetMetal base wall + clamp tongue + clamp relief + slits (as released at rev A)" if legacy else
+            "SheetMetal base wall + clamp tongue + slits + r0.5 jaw round; slit-end radii r0.5, the lips' r2 and "
+            "upstream's convex r5 lobe rounding simplified")
+    r = B.finish(doc, body, "y_bearing_pmotor_holder_ender_3v2_alu.json", tol_vol=0.03, note=note)
     doc = App.getDocument("ES_YA_204_YBearingMotorHolderAlu")
     r.update(flat_pattern_dxf(doc, doc.getObject(final_name), "ES_YA_204_YBearingMotorHolderAlu"))
     doc.save()
@@ -1028,6 +1042,68 @@ def publish_release(project, rel, out_root):
             "state": meta["state"], "revision": meta["revision"]}
 
 
+def stamp(doc, revision, state="Released"):
+    """Write the revision being released onto the part's drawing sheets (title block revision, status, issue
+    date) BEFORE Strata records the version, so the released copy, and every package made from it, states its
+    own revision. Then export the working drawing (drawings/) from the stamped sheet."""
+    import datetime
+    import TechDraw
+    import TechDrawGui
+    pages = [o for o in doc.Objects if o.TypeId == "TechDraw::DrawPage"]
+    for page in pages:
+        texts = dict(page.Template.EditableTexts)
+        for field, value in (("revision_index", revision), ("document_status", state),
+                             ("date_of_issue", datetime.date.today().isoformat())):
+            if field in texts:
+                texts[field] = value
+        page.Template.EditableTexts = texts
+    doc.recompute()
+    for page in pages:
+        try:
+            page.ViewObject.doubleClicked()
+        except Exception:
+            pass
+        pump(2000)
+        TechDrawGui.exportPageAsPdf(page, os.path.join(ROOT, "drawings", f"{doc.Name}.pdf"))
+        TechDraw.writeDXFPage(page, os.path.join(ROOT, "drawings", f"{doc.Name}.dxf"))
+    doc.save()
+    return {"pages": len(pages), "revision": revision, "state": state}
+
+
+def concave_corners(shape, z=3.0, limit=150.0):
+    """Sharp concave corners of a plate's outline: at each vertex of the section at z, the share of a 0.02 mm
+    circle that lies outside the part, as an angle. A straight or tangent join leaves 180 deg, a sharp inside
+    corner less (a right-angle inside corner 90). Returns [(x, y, empty-side angle)] below limit."""
+    import Part
+    wires = shape.slice(V(0, 0, 1), z)
+    face = Part.makeFace(wires, "Part::FaceMakerBullseye")
+    out = []
+    seen = set()
+    rr = 0.05
+    for vx in face.Vertexes:
+        p = vx.Point
+        key = (round(p.x, 3), round(p.y, 3))
+        if key in seen:
+            continue
+        seen.add(key)
+        disc = Part.Face(Part.Wire(Part.makeCircle(rr, V(p.x, p.y, p.z), V(0, 0, 1))))
+        inside = face.common(disc).Area / disc.Area          # share of a small disc at the vertex inside the part
+        ang = 360.0 * (1.0 - inside)                          # the empty side as an angle
+        if 1.0 < ang < limit:
+            out.append((round(p.x, 3), round(p.y, 3), round(ang, 1)))
+    return out
+
+
+def corner_finder_control():
+    """Positive control: an L-shaped plate has exactly one 90 deg inside corner, at (10, 10)."""
+    import Part
+    pts = [V(0, 0, 0), V(20, 0, 0), V(20, 10, 0), V(10, 10, 0), V(10, 20, 0), V(0, 20, 0), V(0, 0, 0)]
+    plate = Part.Face(Part.makePolygon(pts)).extrude(V(0, 0, 6))
+    found = concave_corners(plate)
+    ok = len(found) == 1 and abs(found[0][0] - 10) < 1e-3 and abs(found[0][1] - 10) < 1e-3 and abs(found[0][2] - 90) < 2
+    return {"found": found, "ok": ok}
+
+
 def eco_reexport(doc, name):
     """After a change: the flat pattern's cutting outline and the drawing (PDF, DXF) written again from the
     recomputed model, so the new revision's files match it."""
@@ -1069,8 +1145,10 @@ def step_plm():
     proj = Project.locate(os.path.join(ROOT, "params", "EnderSpark_Params.FCStd")) or \
         Project.create(ROOT, "EnderSpark-NX build", "noreply@example.invalid")
     out["project"] = proj.root
+    if not any(v.name == "V1" for v in proj.versions()):
+        # the drawings state rev A, Released, in the copy V1 records (and so in every rev A package)
+        out["stamped_A"] = {n: stamp(open_part(n)[0], "A") for n, _, _ in RELEASES}
     proj.record()
-    vnames = [v.name for v in proj.versions()]
     v1 = next((v for v in proj.versions() if v.name == "V1"), None) or \
         proj.create_version("V1", "Parametric rebuild of EnderSpark (CERN-OHL-S-v2), verified against the upstream STEP")
     rels = {(r.part_number, r.revision): r for r in proj.releases()}
@@ -1108,6 +1186,7 @@ def step_plm():
     if nsol != 1 or not body.Shape.isValid():
         raise RuntimeError(f"ECO-001: the holder recomputes to {nsol} solids (valid {body.Shape.isValid()}); not released")
     out["eco_outputs"] = eco_reexport(doc, "ES_YA_204_YBearingMotorHolderAlu")
+    out["stamped_B"] = stamp(doc, "B")
     doc.save()
     bore = next(o for o in pmi_ui.all_pmi(doc) if o.PMIType == "Dimension" and getattr(o, "Fit", "") == "H7")
     out["eco"] = {"parameter": "yal_by", "before": str(before), "after": "34 mm", "bore_callout": bore.Callout,
@@ -1188,6 +1267,27 @@ def step_dfm_compare():
     return rows
 
 
+def step_corners():
+    """Where the aluminium holder's remaining sharp internal corners are, against upstream's STEP."""
+    import Part
+    out = {"control": corner_finder_control()}
+    if not out["control"]["ok"]:
+        raise RuntimeError(f"corner finder failed its control: {out['control']}")
+    doc, body = open_part("ES_YA_204_YBearingMotorHolderAlu")
+    # DFM reports the turn (180 - empty side): its 69.07 was the jaw corner with ~111 deg empty; look up to 179
+    out.update({"rebuild": concave_corners(body.Shape, limit=179.0),
+                "upstream": concave_corners(Part.read(UPSTREAM_ALU), limit=179.0)})
+    from OCP.gp import gp_Dir
+    from freecad.DFM.app.analysis_runner import AnalysisRunner
+    from freecad.DFM.core.registries.process_registry import ProcessRegistry
+    ProcessRegistry.get_instance().discover_processes()
+    res = AnalysisRunner().run_analysis("CNC Profile Cutting", "Aluminium 6082", body.Shape,
+                                        PULL_DIRECTION=gp_Dir(0, 0, 1), PRINT_ORIENTATION=gp_Dir(0, 0, 1))
+    out["dfm"] = [{k: str(v)[:200] for k, v in vars(c).items()} for c in res if c.severity.name == "ERROR"]
+    log("corners", out["rebuild"], "upstream", out["upstream"])
+    return out
+
+
 def step_eco002():
     """ECO-002 on ES-YA-204: the 'ClampRelief' pocket removed a Ø10 disc at (12.39, 38.29); upstream's r5 there is a
     convex rounding of the lobe (material inside it), so the pocket cut a notch into the bearing ring and left a
@@ -1227,16 +1327,22 @@ def step_eco002():
     if nsol != 1 or not body.Shape.isValid() or out["check"]["errors"]:
         raise RuntimeError(f"ECO-002: not one valid solid: {out['check']}")
     out["dfm_after"] = min_wall(body.Shape)
-    # gate: the change must remove the thin-web error
-    if (out["dfm_after"]["findings"].get("MIN_WALL_THICKNESS:ERROR", 0)
-            >= out["dfm_before"]["findings"].get("MIN_WALL_THICKNESS:ERROR", 0)):
-        raise RuntimeError(f"ECO-002: DFM thin-web error not removed: {out['dfm_after']}")
+    # gate: upstream's STEP has no DFM findings on this part, so rev C may have no thin-web and no sharp-corner error
+    left = {k: v for k, v in out["dfm_after"]["findings"].items()
+            if k in ("MIN_WALL_THICKNESS:ERROR", "SHARP_INTERNAL_CORNERS:ERROR")}
+    if left:
+        raise RuntimeError(f"ECO-002: DFM errors remain: {left}")
     # still the upstream part (shape comparison as at the rebuild; the bearing axis differs by ECO-001's 0.5 mm)
     with open(os.path.join(B.REF, "y_bearing_pmotor_holder_ender_3v2_alu.json"), encoding="utf-8") as fh:
         ref = json.load(fh)
     out["volume_vs_upstream_pct"] = round(100 * (body.Shape.Volume - ref["volume"]) / ref["volume"], 2)
     out["pmi_invalid"] = [o.Label for o in pmi_ui.all_pmi(doc) if not o.Valid]
+    # sharp concave corners left in the outline, with upstream's STEP as the control
+    out["corners_rebuild"] = concave_corners(body.Shape)
+    out["corners_upstream"] = concave_corners(up)
     proj = Project.locate(os.path.join(ROOT, "params", "EnderSpark_Params.FCStd"))
+    revs = sorted(r.revision for r in proj.releases() if r.part_number == "ES-YA-204")
+    out["stamped"] = stamp(doc, chr(ord(revs[-1]) + 1))
     proj.record()
     v2 = next(v for v in proj.versions() if v.name == "V2")
     v3 = next((v for v in proj.versions() if v.name == "V3"), None) or \
@@ -1354,7 +1460,7 @@ def step_exports():
 
 STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank, "assemblies": step_assemblies, "pmi": step_pmi,
          "dfm": step_dfm, "plm": step_plm, "exports": step_exports, "display": step_display,
-         "eco002": step_eco002, "dfm_compare": step_dfm_compare}
+         "eco002": step_eco002, "dfm_compare": step_dfm_compare, "corners": step_corners}
 
 
 def standard_unit_schema():

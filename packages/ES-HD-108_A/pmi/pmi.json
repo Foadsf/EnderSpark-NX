@@ -111,7 +111,7 @@
  "annotations": [
   {
    "id": "PMI_Datum",
-   "label": "Datum A",
+   "label": "Datum A001",
    "feature": "Wire guide:Face3",
    "feature_type": "plane",
    "number": 0,
@@ -120,7 +120,7 @@
   },
   {
    "id": "PMI_Datum001",
-   "label": "Datum C",
+   "label": "Datum C001",
    "feature": "Wire guide:Face10",
    "feature_type": "plane",
    "number": 0,
@@ -129,7 +129,7 @@
   },
   {
    "id": "PMI_Dimension",
-   "label": "Diameter 2.000",
+   "label": "Diameter 2.001",
    "feature": "Wire guide:Face28",
    "feature_type": "hole",
    "number": 1,
@@ -145,7 +145,7 @@
   },
   {
    "id": "PMI_FCF",
-   "label": "Position",
+   "label": "Position001",
    "feature": "Wire guide:Face28",
    "feature_type": "hole",
    "number": 2,
@@ -167,7 +167,7 @@
   },
   {
    "id": "PMI_Dimension001",
-   "label": "Distance 3.200",
+   "label": "Distance 3.201",
    "feature": "Wire guide:Face19 | Wire guide:Face20",
    "feature_type": "width",
    "number": 3,
@@ -184,7 +184,7 @@
   },
   {
    "id": "PMI_Dimension002",
-   "label": "Distance 7.500",
+   "label": "Distance 7.501",
    "feature": "Wire guide:Face3 | Wire guide:Face4",
    "feature_type": "width",
    "number": 4,

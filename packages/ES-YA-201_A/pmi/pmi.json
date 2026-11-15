@@ -111,7 +111,7 @@
  "annotations": [
   {
    "id": "PMI_Datum",
-   "label": "Datum A",
+   "label": "Datum A001",
    "feature": "Y bearing holder:Face4",
    "feature_type": "plane",
    "number": 0,
@@ -120,7 +120,7 @@
   },
   {
    "id": "PMI_Dimension",
-   "label": "Diameter 19.000",
+   "label": "Diameter 19.001",
    "feature": "Y bearing holder:Face12",
    "feature_type": "hole",
    "number": 1,
@@ -136,7 +136,7 @@
   },
   {
    "id": "PMI_Datum001",
-   "label": "Datum B",
+   "label": "Datum B001",
    "feature": "Y bearing holder:Face12",
    "feature_type": "hole",
    "number": 0,
@@ -145,7 +145,7 @@
   },
   {
    "id": "PMI_FCF",
-   "label": "Perpendicularity",
+   "label": "Perpendicularity001",
    "feature": "Y bearing holder:Face12",
    "feature_type": "hole",
    "number": 2,
@@ -163,7 +163,7 @@
   },
   {
    "id": "PMI_Dimension001",
-   "label": "Distance 6.000",
+   "label": "Distance 6.001",
    "feature": "Y bearing holder:Face13 | Y bearing holder:Face5",
    "feature_type": "other",
    "number": 3,
@@ -179,7 +179,7 @@
   },
   {
    "id": "PMI_Dimension002",
-   "label": "Diameter 5.200",
+   "label": "Diameter 5.201",
    "feature": "Y bearing holder:Face9",
    "feature_type": "hole",
    "number": 4,
@@ -195,7 +195,7 @@
   },
   {
    "id": "PMI_FCF001",
-   "label": "Position",
+   "label": "Position001",
    "feature": "Y bearing holder:Face9",
    "feature_type": "hole",
    "number": 5,

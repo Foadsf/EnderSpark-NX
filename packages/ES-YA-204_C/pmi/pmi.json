@@ -215,7 +215,7 @@
   {
    "id": "PMI_Dimension002",
    "label": "Diameter 5.200",
-   "feature": "Y bearing + motor holder (aluminium):Face74",
+   "feature": "Y bearing + motor holder (aluminium):Face75",
    "feature_type": "hole",
    "number": 6,
    "kind": "dimension",
@@ -231,7 +231,7 @@
   {
    "id": "PMI_FCF003",
    "label": "Position001",
-   "feature": "Y bearing + motor holder (aluminium):Face74",
+   "feature": "Y bearing + motor holder (aluminium):Face75",
    "feature_type": "hole",
    "number": 7,
    "kind": "fcf",
@@ -253,7 +253,7 @@
   {
    "id": "PMI_Dimension003",
    "label": "Distance 6.000",
-   "feature": "Y bearing + motor holder (aluminium):Face1 | Y bearing + motor holder (aluminium):Face75",
+   "feature": "Y bearing + motor holder (aluminium):Face1 | Y bearing + motor holder (aluminium):Face76",
    "feature_type": "width",
    "number": 8,
    "internal": false,

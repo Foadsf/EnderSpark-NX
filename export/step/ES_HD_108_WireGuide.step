@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-11-15T17:32:24',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-11-15T19:00:27',('Author'),(
     ''),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
 FILE_SCHEMA((
 'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF. {1 0 10303 442 1 1 4 
@@ -87,7 +87,7 @@ DATA;
 #72 = VERTEX_POINT('',#73);
 #73 = CARTESIAN_POINT('',(0.,3.,7.5));
 #74 = LINE('',#75,#76);
-#75 = CARTESIAN_POINT('',(-4.4E-16,3.,0.));
+#75 = CARTESIAN_POINT('',(-4.2E-16,3.,0.));
 #76 = VECTOR('',#77,1.);
 #77 = DIRECTION('',(0.,0.,1.));
 #78 = ORIENTED_EDGE('',*,*,#79,.T.);
@@ -221,7 +221,7 @@ DATA;
 #205 = LINE('',#206,#207);
 #206 = CARTESIAN_POINT('',(-4.4E-16,7.,0.));
 #207 = VECTOR('',#208,1.);
-#208 = DIRECTION('',(0.,-1.,0.));
+#208 = DIRECTION('',(1.E-17,-1.,0.));
 #209 = ORIENTED_EDGE('',*,*,#87,.T.);
 #210 = FACE_BOUND('',#211,.F.);
 #211 = EDGE_LOOP('',(#212,#223,#231,#240));
@@ -403,7 +403,7 @@ DATA;
 #386 = LINE('',#387,#388);
 #387 = CARTESIAN_POINT('',(-4.4E-16,7.,7.5));
 #388 = VECTOR('',#389,1.);
-#389 = DIRECTION('',(0.,-1.,0.));
+#389 = DIRECTION('',(1.E-17,-1.,0.));
 #390 = ORIENTED_EDGE('',*,*,#79,.T.);
 #391 = FACE_BOUND('',#392,.T.);
 #392 = EDGE_LOOP('',(#393,#403,#412,#420));
@@ -524,8 +524,8 @@ DATA;
 #507 = PLANE('',#508);
 #508 = AXIS2_PLACEMENT_3D('',#509,#510,#511);
 #509 = CARTESIAN_POINT('',(-4.4E-16,7.,0.));
-#510 = DIRECTION('',(1.,0.,0.));
-#511 = DIRECTION('',(0.,-1.,0.));
+#510 = DIRECTION('',(1.,1.E-17,0.));
+#511 = DIRECTION('',(1.E-17,-1.,0.));
 #512 = ADVANCED_FACE('',(#513),#524,.T.);
 #513 = FACE_BOUND('',#514,.F.);
 #514 = EDGE_LOOP('',(#515,#516,#517,#523));

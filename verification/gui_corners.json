@@ -1,0 +1,90 @@
+{
+ "step": "corners",
+ "result": {
+  "control": {
+   "found": [
+    [
+     10.0,
+     10.0,
+     90.0
+    ]
+   ],
+   "ok": true
+  },
+  "rebuild": [
+   [
+    6.764,
+    37.228,
+    178.1
+   ],
+   [
+    6.299,
+    36.911,
+    178.1
+   ],
+   [
+    2.0,
+    25.094,
+    158.6
+   ]
+  ],
+  "upstream": [
+   [
+    7.391,
+    37.911,
+    178.1
+   ],
+   [
+    6.891,
+    37.411,
+    178.1
+   ],
+   [
+    2.0,
+    25.321,
+    178.1
+   ],
+   [
+    1.967,
+    25.143,
+    178.1
+   ],
+   [
+    61.22,
+    -15.5,
+    178.8
+   ],
+   [
+    58.02,
+    -15.5,
+    178.8
+   ],
+   [
+    63.907,
+    15.213,
+    178.8
+   ],
+   [
+    93.366,
+    13.956,
+    178.8
+   ]
+  ],
+  "dfm": [
+   {
+    "rule_id": "Rulebook.SHARP_INTERNAL_CORNERS",
+    "severity": "Severity.ERROR",
+    "overview": "21.44\u00b0",
+    "message": "Sharp internal corner (21.44\u00b0): an end mill leaves its own radius here (1.6 mm for a 3.175 mm cutter). Give the corner at least the tool radius, or add a dog-bone relief.",
+    "ignore": "False",
+    "value": "21.4362",
+    "limit": "0.0",
+    "comparison": "<",
+    "unit": "\u00b0",
+    "failing_geometry": "[('Edge', 110)]",
+    "refs": "[]"
+   }
+  ]
+ },
+ "ok": true
+}

@@ -9,7 +9,7 @@
   "released_by": "EnderSpark-NX build",
   "approved_by": "EnderSpark-NX build",
   "version": "V2",
-  "commit": "d54166d18731a296aee16c54d0ca72e98526043d",
+  "commit": "1307c44683ce34f01b5122ffe90764c8f25cefe3",
   "source_document": "parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd",
   "released": "2026-11-15",
   "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
@@ -34,25 +34,25 @@
   {
    "path": "analysis/mass_properties.csv",
    "bytes": 160,
-   "sha256": "9ec83f7f12f39654235b979fc8a10f9499e74b4827ff9094c8d7f28a21ac790f",
+   "sha256": "2c73c615cdc8e727bdc45ac1611c3235e709ad3806eec2203a4667a12ab2dc4b",
    "role": "table, analysis"
   },
   {
    "path": "drawings/ES-YA-204_drawing.pdf",
-   "bytes": 503998,
-   "sha256": "2a277d9a19ea5ffc560869a86904194e2f72031617be9ed5953c33e39ac1a9b2",
+   "bytes": 505938,
+   "sha256": "238c4f5059895ea1385db928c72ae1d8e7cf05a6c2d3d3c051244f4c56e20901",
    "role": "drawing (PDF), drawings"
   },
   {
    "path": "model/ES-YA-204_B.FCStd",
-   "bytes": 175802,
-   "sha256": "aeb0d70de2c386b2f772964c0c45211f26a39ee1b65743cb5107f6ee1c27d64d",
+   "bytes": 175887,
+   "sha256": "c74b876e39ba428e2b32ee5e169349d7760e5959a269d9fd0ad3fff3b34be898",
    "role": "model (FreeCAD, native), model"
   },
   {
    "path": "model/ES-YA-204_B.step",
-   "bytes": 117813,
-   "sha256": "e13b770aa11efa1c0f283df657be92bbab8481306a2ac33861f6451a7e85ce71",
+   "bytes": 117811,
+   "sha256": "1346e51e978fc48327bcdaffe08c2ed36d71a753b8db875985a50a206c0f5651",
    "role": "model (STEP), model"
   },
   {
@@ -70,13 +70,13 @@
   {
    "path": "pmi/inspection_plan.csv",
    "bytes": 1451,
-   "sha256": "8e691b6028d5ba69b1c4d3892cfbffc3326055a53b0aed2bcfd3c34be9e1d80f",
+   "sha256": "47afd48f2885b21b233f24203e583ea79761b0f41adac9de390fefd84e6fb910",
    "role": "table, pmi"
   },
   {
    "path": "pmi/pmi.json",
    "bytes": 4332,
-   "sha256": "38afb1916db364927ad814aa998435e4f0df898cc06dac89f51e0c0bd67b8689",
+   "sha256": "668b6d6cef5cad3e04a82a7810e8c2cbd86124893286433fa9c490e93a329f0a",
    "role": "data, pmi"
   }
  ],

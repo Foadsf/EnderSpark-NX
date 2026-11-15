@@ -94,7 +94,7 @@
    "hole_diameters_extra": [],
    "features": 8,
    "errors": [],
-   "note": "SheetMetal base wall + clamp tongue + slits; slit-end radii r0.5 and the tongue's r2/r5 blends simplified",
+   "note": "SheetMetal base wall + clamp tongue + clamp relief + slits (as released at rev A)",
    "ref_solids": 1,
    "pass": true,
    "tolerance": {

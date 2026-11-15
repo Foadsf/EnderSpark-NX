@@ -9,7 +9,7 @@
   "released_by": "EnderSpark-NX build",
   "approved_by": "EnderSpark-NX build",
   "version": "V1",
-  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "commit": "7d9c969d30133d85bf266c62452a6836bc20f86c",
   "source_document": "parts/head/ES_HD_101_SteelFrame.FCStd",
   "released": "2026-11-15",
   "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
@@ -64,20 +64,20 @@
   },
   {
    "path": "drawings/ES-HD-101_drawing.pdf",
-   "bytes": 454612,
-   "sha256": "44471b00d0f224967463458a0ba013f24b0ba13bf58d342ebf99c3555546c567",
+   "bytes": 453624,
+   "sha256": "0e50c6e73e00f7e09b736b1c1f9d9df105caf302d458ed0d56026e0311b9eeac",
    "role": "drawing (PDF), drawings"
   },
   {
    "path": "model/ES-HD-101_A.FCStd",
-   "bytes": 57352,
-   "sha256": "4dc9baaa1faf9ce2641b05ccc3fd454fa255ac98c84629c2e4acea0488a7eadb",
+   "bytes": 56911,
+   "sha256": "74f2ee19a1c518711f386bcfaa0139d0b4035ce8e8ea967b43c1914ccaeecd56",
    "role": "model (FreeCAD, native), model"
   },
   {
    "path": "model/ES-HD-101_A.step",
    "bytes": 43688,
-   "sha256": "c8355dbd7abb0ccd8108f120b3e8375e6273ff02ee7709861064bc7849958016",
+   "sha256": "15c0f63a23beba5fae0a000582b9e974c061ba0e8c620f641eba821815c3afd3",
    "role": "model (STEP), model"
   },
   {

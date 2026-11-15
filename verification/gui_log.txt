@@ -1,7 +1,22 @@
 unit schema Internal
-ECO-002 {'min_wall_mm': None, 'findings': {}} {'min_wall_mm': 0.121, 'findings': {'MIN_WALL_THICKNESS:ERROR': 2, 'SHARP_INTERNAL_CORNERS:ERROR': 2}} {'min_wall_mm': None, 'findings': {'SHARP_INTERNAL_CORNERS:ERROR': 1}} {'solids': 1, 'valid': True, 'volume': 18761.3, 'errors': []}
+STEP sheetmetal True 
+PMI ES_YA_204_YBearingMotorHolderAlu 10 
+PMI ES_YA_201_YBearingHolder 7 
+PMI ES_HD_105_XBearingHolderL 7 
+PMI ES_HD_107_WaterNozzle 5 
+PMI ES_HD_108_WireGuide 6 
+PMI ES_HD_101_SteelFrame 7 
+STEP pmi True 
+release ES-YA-204 A all files match 
+release ES-YA-201 A all files match 
+release ES-HD-105 A all files match 
+release ES-HD-107 A all files match 
+release ES-HD-108 A all files match 
+release ES-HD-101 A all files match 
+STEP plm True 
+ECO-002 {'min_wall_mm': None, 'findings': {}} {'min_wall_mm': 0.121, 'findings': {'MIN_WALL_THICKNESS:ERROR': 2, 'SHARP_INTERNAL_CORNERS:ERROR': 2}} {'min_wall_mm': None, 'findings': {}} {'solids': 1, 'valid': True, 'volume': 18761.3, 'errors': []}
 STEP eco002 True 
-display before {'scene_mm': [504.2, 412.0, 460.0]}
+display before {'scene_mm': [504.1, 412.0, 460.0]}
 display ES_AS_000_Machine {'scene_mm': [497.1, 412.0, 460.0]}
 display ES_AS_100_Head {'scene_mm': [126.1, 178.0, 66.4]}
 display ES_AS_200_YAxis {'scene_mm': [102.7, 412.0, 93.1]}
@@ -11,16 +26,3 @@ display ES_AS_500_EBox {'scene_mm': [75.0, 91.0, 11.0]}
 display ES_AS_900_Ender3V2Frame {'scene_mm': [370.0, 388.5, 460.0]}
 STEP display True 
 STEP exports True 
-DFM compare ES_HD_102_FeederFrame {'findings': {'MIN_WALL_THICKNESS:WARNING': 8}, 'min_wall_mm': 0.9} {'findings': {'MIN_WALL_THICKNESS:WARNING': 3}, 'min_wall_mm': 0.9} 
-DFM compare ES_HD_103_XCarriage {'findings': {'MIN_WALL_THICKNESS:WARNING': 3, 'MAX_OVERHANG_ANGLE:WARNING': 1, 'MAX_OVERHANG_ANGLE:ERROR': 3}, 'min_wall_mm': 0.9} {'findings': {'MIN_WALL_THICKNESS:WARNING': 2, 'MAX_OVERHANG_ANGLE:WARNING': 1, 'MAX_OVERHANG_ANGLE:ERROR': 3}, 'min_wall_mm': 0.9} 
-DFM compare ES_HD_104_XMotorSupport {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 5}, 'min_wall_mm': None} {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 5}, 'min_wall_mm': None} 
-DFM compare ES_HD_105_XBearingHolderL {'findings': {'MIN_WALL_THICKNESS:WARNING': 10, 'MAX_OVERHANG_ANGLE:ERROR': 9, 'MAX_BRIDGE_SPAN:WARNING': 1}, 'min_wall_mm': 1.0} {'findings': {'MIN_WALL_THICKNESS:WARNING': 3, 'MAX_OVERHANG_ANGLE:ERROR': 7, 'MAX_BRIDGE_SPAN:WARNING': 1}, 'min_wall_mm': 1.0} 
-DFM compare ES_HD_107_WaterNozzle {'findings': {'MIN_WALL_THICKNESS:ERROR': 43, 'MIN_WALL_THICKNESS:WARNING': 17, 'MAX_OVERHANG_ANGLE:WARNING': 28, 'MAX_OVERHANG_ANGLE:ERROR': 17}, 'min_wall_mm': 0.137} {'findings': {'MIN_WALL_THICKNESS:ERROR': 10, 'MIN_WALL_THICKNESS:WARNING': 1, 'MAX_OVERHANG_ANGLE:ERROR': 9, 'MAX_OVERHANG_ANGLE:WARNING': 1, 'MAX_BRIDGE_SPAN:WARNING': 2}, 'min_wall_mm': 0.582} 
-DFM compare ES_YA_201_YBearingHolder {'findings': {'MIN_WALL_THICKNESS:WARNING': 2}, 'min_wall_mm': 1.0} {'findings': {'MIN_WALL_THICKNESS:WARNING': 1}, 'min_wall_mm': 1.0} 
-DFM compare ES_YA_203_YBearingMotorHolder {'findings': {'MIN_WALL_THICKNESS:WARNING': 1}, 'min_wall_mm': 1.0} {'findings': {'MIN_WALL_THICKNESS:WARNING': 1}, 'min_wall_mm': 1.0} 
-DFM compare ES_TK_402_NutTrapCoupon {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 1}, 'min_wall_mm': None} {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 1}, 'min_wall_mm': None} 
-DFM compare ES_TK_403_CornerBrace {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 1}, 'min_wall_mm': None} {'findings': {'MAX_OVERHANG_ANGLE:ERROR': 1}, 'min_wall_mm': None} 
-DFM compare ES_YA_204_YBearingMotorHolderAlu {'findings': {}, 'min_wall_mm': None} {'findings': {'SHARP_INTERNAL_CORNERS:ERROR': 1}, 'min_wall_mm': None} 
-DFM compare ES_HD_101_SteelFrame {'findings': {}, 'min_wall_mm': None} {'findings': {}, 'min_wall_mm': None} 
-DFM compare ES_HD_108_WireGuide {'findings': {'MIN_WALL_THICKNESS:WARNING': 5, 'MIN_WALL_THICKNESS:ERROR': 3, 'SHARP_INTERNAL_CORNERS:ERROR': 16}, 'min_wall_mm': 0.4} {'findings': {'MIN_WALL_THICKNESS:WARNING': 8, 'MIN_WALL_THICKNESS:ERROR': 2, 'SHARP_INTERNAL_CORNERS:ERROR': 28}, 'min_wall_mm': 0.369} 
-STEP dfm_compare True 

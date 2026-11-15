@@ -2,6 +2,38 @@
  "step": "plm",
  "result": {
   "project": "C:\\Users\\FoadS\\Downloads\\20261115\\EnderSpark\\EnderSpark-NX",
+  "stamped_A": {
+   "ES_YA_204_YBearingMotorHolderAlu": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   },
+   "ES_YA_201_YBearingHolder": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   },
+   "ES_HD_105_XBearingHolderL": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   },
+   "ES_HD_107_WaterNozzle": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   },
+   "ES_HD_108_WireGuide": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   },
+   "ES_HD_101_SteelFrame": {
+    "pages": 1,
+    "revision": "A",
+    "state": "Released"
+   }
+  },
   "releases_A": [
    {
     "part_number": "ES-YA-204",
@@ -77,7 +109,12 @@
      67.482
     ]
    },
-   "drawing_pdf": 510790
+   "drawing_pdf": 509803
+  },
+  "stamped_B": {
+   "pages": 1,
+   "revision": "B",
+   "state": "Released"
   },
   "eco": {
    "parameter": "yal_by",

@@ -22,9 +22,9 @@ analysis/Wire_alignment_X__lower_vs_upper_guide.txt        2326  a05aa3626384f6a
 analysis/Wire_alignment_X__proposal__holder_doweled_to_the_steel_frame.csv       1538  eacc5b61a0f10bf06692aa1cf2e799b6123c1ebd527a0db473f5794fa212133a
 analysis/Wire_alignment_X__proposal__holder_doweled_to_the_steel_frame.txt       2447  021114bbde78c55736ca79e17685dfd1837011590059827364e40559bbaa573e
 analysis/mass_properties.csv                                162  6053b3cce310147445ab8d9e25518840f5219e2d30af90098376c8eec677c72c
-drawings/ES-HD-101_drawing.pdf                           454612  44471b00d0f224967463458a0ba013f24b0ba13bf58d342ebf99c3555546c567
-model/ES-HD-101_A.FCStd                                   57352  4dc9baaa1faf9ce2641b05ccc3fd454fa255ac98c84629c2e4acea0488a7eadb
-model/ES-HD-101_A.step                                    43688  c8355dbd7abb0ccd8108f120b3e8375e6273ff02ee7709861064bc7849958016
+drawings/ES-HD-101_drawing.pdf                           453624  0e50c6e73e00f7e09b736b1c1f9d9df105caf302d458ed0d56026e0311b9eeac
+model/ES-HD-101_A.FCStd                                   56911  74f2ee19a1c518711f386bcfaa0139d0b4035ce8e8ea967b43c1914ccaeecd56
+model/ES-HD-101_A.step                                    43688  15c0f63a23beba5fae0a000582b9e974c061ba0e8c620f641eba821815c3afd3
 pmi/checks.txt                                              139  fc5a97eed81ffb2eeb1f667a6951e04aa64dbe3f4eacc2f1864205a6ead3e211
 pmi/inspection_plan.csv                                     660  f02cf135b3b90f9eb467e7133a68650c70f38d18ccc7d94f2975ba4c33132508
 pmi/pmi.json                                               2916  1f2df48f48f23238ecd2b63868a1949396f549b5e816f482c5500e9b2c64030d

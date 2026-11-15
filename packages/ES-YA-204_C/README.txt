@@ -16,13 +16,13 @@ Not carried      STEP: Diameter 19.000: ISO 14405 envelope (E) has no AP242 sema
 Not carried      STEP: Diameter 5.200: 4X has no AP242 semantic form in OCCT; not written
 
 File                                                      Bytes  SHA-256
-analysis/mass_properties.csv                                162  5477f98ba051f23d9f5c36657596ac64b9c5f1f80df1fa83b46ad983b520cf04
-drawings/ES-YA-204_drawing.pdf                           547183  69d56028e684a83e5edcdf5f68d8b7850986d5964bf0e8a50181ab3b6ce730a9
-model/ES-YA-204_C.FCStd                                  182794  7ef58742afa11c040193606562525df7a16c986eb47498d404083c39b60c4ed7
-model/ES-YA-204_C.step                                   116490  d3ac768f75d707b0484c2c469cb47f354de299090d27a30af02aa7eec9fe5679
+analysis/mass_properties.csv                                162  2e3cc7137f2995e9058d7fd1206faabceff5c6db97ca871082a9b53e42dffde6
+drawings/ES-YA-204_drawing.pdf                           549059  d7329d6f3eb552322f2ced142f35c86e25747cedd86f6411a56181a352fb12c2
+model/ES-YA-204_C.FCStd                                  184011  c30a2b0945969fb9229efbfae4db8ec5c7200e94208b9ab3c3b5ddc8da30c621
+model/ES-YA-204_C.step                                   117997  fb92b5b06e3efbfd46e3aeeab282d05b7dd41c9eef1977d4524f1e5c5a1ce074
 pmi/checks.txt                                              372  9a0e1e16e13b501b2ac8c49b87f04c17dfae2d39d80a7d65825d401004e4128d
-pmi/functional_gauge.csv                                    154  b099c98de4e5d5d92610b798749a366cd8fb93aba42f5f428c67f2bb14883242
-pmi/inspection_plan.csv                                    1452  e539d0e2d28599dea828a2bea553acda9316447c7d5bc630af191c244a27a2f7
-pmi/pmi.json                                               4333  a148e6bf5b46d1f3f875cbb26a1b9ccf7992d7a063885e3dfa8378ec424b29b8
+pmi/functional_gauge.csv                                    154  a11b2fa950a63b48d8ebd904bed9d81ef7734cf6d06e10db2e01b74065d152cd
+pmi/inspection_plan.csv                                    1452  d51c26908b0b70cfda50c6666d482738e0523568fa925317094dcbb2d83d6c2a
+pmi/pmi.json                                               4333  62e8b7d2bc9318cdc2b18aaf80a3c6b5611549081f30a5677bb7ce31eef03850
 
 Check the files against this list with: python -m nxstyle.package verify <this folder>

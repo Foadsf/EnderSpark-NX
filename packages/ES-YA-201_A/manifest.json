@@ -9,14 +9,14 @@
   "released_by": "EnderSpark-NX build",
   "approved_by": "EnderSpark-NX build",
   "version": "V1",
-  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "commit": "7d9c969d30133d85bf266c62452a6836bc20f86c",
   "source_document": "parts/yaxis/ES_YA_201_YBearingHolder.FCStd",
   "released": "2026-11-15",
   "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (2 datum systems); sizes: 2 diameter; locations: 1; with ± tolerances: 3; fits: H8; geometric tolerances: 1 perpendicularity, 1 position",
   "step_pmi_not_written": [
-   "Diameter 19.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
-   "Diameter 5.200: 2X has no AP242 semantic form in OCCT; not written"
+   "Diameter 19.001: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "Diameter 5.201: 2X has no AP242 semantic form in OCCT; not written"
   ],
   "drawings": 1,
   "standard": "ISO GPS (ISO 8015)",
@@ -39,20 +39,20 @@
   },
   {
    "path": "drawings/ES-YA-201_drawing.pdf",
-   "bytes": 443651,
-   "sha256": "a3a3517d885dddccbeefbbb4a2f92e55ddbfe8087f4bc3bd9b36b6e946bd2859",
+   "bytes": 442691,
+   "sha256": "da58413e6b178703168194c5c14460416a227269557ebb73e7eda1b02fcd0cfb",
    "role": "drawing (PDF), drawings"
   },
   {
    "path": "model/ES-YA-201_A.FCStd",
-   "bytes": 47796,
-   "sha256": "c88801413b00b20e6d2e0ce7b5be65168bba038da26bb982317f9641652c25de",
+   "bytes": 46895,
+   "sha256": "c2f222dc58fb3ea50bc09808203781e034f3b12212d83bcedd7a733347f51890",
    "role": "model (FreeCAD, native), model"
   },
   {
    "path": "model/ES-YA-201_A.step",
    "bytes": 21759,
-   "sha256": "9f05ca63997b605600e6dfce412825e7f253a5a534eba8c1df1fb8fb1d161062",
+   "sha256": "76e400c33c50e5f8693c66c3e4a4824eb7ccb0eb38900f0a5f363cfff0d91cc8",
    "role": "model (STEP), model"
   },
   {
@@ -75,18 +75,18 @@
   },
   {
    "path": "pmi/pmi.json",
-   "bytes": 3143,
-   "sha256": "0aab125b1e0b8aa8312d43ed344d2972529af61c2db5b0ed1439a8e80c979f99",
+   "bytes": 3155,
+   "sha256": "04cb1565133d22ef70b2d1d1be7438d5cf917a616808a138116e0fea932e13dd",
    "role": "data, pmi"
   }
  ],
  "losses": [
   {
-   "what": "STEP: Diameter 19.000: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
+   "what": "STEP: Diameter 19.001: ISO 14405 envelope (E) has no AP242 semantic form in OCCT; not written",
    "critical": false
   },
   {
-   "what": "STEP: Diameter 5.200: 2X has no AP242 semantic form in OCCT; not written",
+   "what": "STEP: Diameter 5.201: 2X has no AP242 semantic form in OCCT; not written",
    "critical": false
   }
  ],

@@ -16,7 +16,7 @@
   "ES_HD_105_XBearingHolderL": 50745,
   "ES_HD_106_XBearingHolderR": 42089,
   "ES_HD_107_WaterNozzle": 117754,
-  "ES_HD_108_WireGuide": 57861,
+  "ES_HD_108_WireGuide": 57877,
   "ES_HD_109_Spacer": 4845,
   "ES_PP_901_Tr8AntiBacklashNut": 44890,
   "ES_PP_902_MGN12Rail": 27620,
@@ -34,13 +34,13 @@
   "ES_TK_403_CornerBrace": 15563,
   "ES_TK_404_InnerCornerBrace": 9455,
   "ES_TK_405_CornerBrace60": 15892,
-  "ES_TK_410_WaterTank": 520543,
+  "ES_TK_410_WaterTank": 520548,
   "ES_YA_201_YBearingHolder": 16086,
   "ES_YA_202_YBearingHolderB": 14163,
   "ES_YA_203_YBearingMotorHolder": 58819,
-  "ES_YA_204_YBearingMotorHolderAlu": 108894,
-  "ES_AS_000_Machine": 5571189,
-  "ES_AS_001_MachineComponents": 5560887
+  "ES_YA_204_YBearingMotorHolderAlu": 110401,
+  "ES_AS_000_Machine": 5572868,
+  "ES_AS_001_MachineComponents": 5562580
  },
  "ok": true
 }

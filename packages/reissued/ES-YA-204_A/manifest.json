@@ -9,7 +9,7 @@
   "released_by": "EnderSpark-NX build",
   "approved_by": "EnderSpark-NX build",
   "version": "V1",
-  "commit": "d086e6ac324823dd88a2e470d07434a9ff09849a",
+  "commit": "7d9c969d30133d85bf266c62452a6836bc20f86c",
   "source_document": "parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd",
   "released": "2026-11-15",
   "step_schema": "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF",
@@ -33,26 +33,26 @@
  "files": [
   {
    "path": "analysis/mass_properties.csv",
-   "bytes": 159,
-   "sha256": "c4e1e6af9785d51596badaf2d3f9ed1565468b9c751374f1f23af787a94687f8",
+   "bytes": 162,
+   "sha256": "392b74a626c7c8400d5f454d57da9a4da0173efffd5cb69d8d3112f5adf9a80a",
    "role": "table, analysis"
   },
   {
    "path": "drawings/ES-YA-204_drawing.pdf",
-   "bytes": 505543,
-   "sha256": "b5d8be5eaeeb24c73d8864f5bade8c98d8f93fa0a2b8693a1cd120a6ccb8d7a8",
+   "bytes": 504578,
+   "sha256": "9c6dd77246ff5280e67fc49c301d8906fa0ed6ce5f93b986072c714e8b827f9c",
    "role": "drawing (PDF), drawings"
   },
   {
    "path": "model/ES-YA-204_A.FCStd",
-   "bytes": 176992,
-   "sha256": "10bd8026c35268652e8da08f4f36a12e8ba728b7993fc4a17c24fd45916b71d7",
+   "bytes": 177594,
+   "sha256": "75d224722ecc587f946e0c551263a163fb412432f456dbd0aa68d7ec98b7c63d",
    "role": "model (FreeCAD, native), model"
   },
   {
    "path": "model/ES-YA-204_A.step",
-   "bytes": 119283,
-   "sha256": "384b38f68f9b713c3290ce21ba74aadd4ce308237b91ecd7c92fbde1cc0a8f67",
+   "bytes": 119380,
+   "sha256": "69d2c373293e8aeecf118ce54c97affb4ea3bc4b8cb79a2ae21ee2d51ffa21f6",
    "role": "model (STEP), model"
   },
   {
@@ -69,14 +69,14 @@
   },
   {
    "path": "pmi/inspection_plan.csv",
-   "bytes": 1451,
-   "sha256": "d25bf9f516e45dc924adae1b6fcd447b7b1bc3bf9028c84d4c8b803126044d71",
+   "bytes": 1452,
+   "sha256": "57f96a130cb69abb3028ebea550a67c440d754b6cf601011a53a11dcce8b4cfa",
    "role": "table, pmi"
   },
   {
    "path": "pmi/pmi.json",
    "bytes": 4332,
-   "sha256": "b73616a3a0a9a8365fcc5a7769dea42ae8ba5ad16438ccdb8cafe510ecc3245c",
+   "sha256": "ad5e6e5871388f638f98530400896075c2c2453fa6f5dfcaec48b1c1fcbadd3a",
    "role": "data, pmi"
   }
  ],

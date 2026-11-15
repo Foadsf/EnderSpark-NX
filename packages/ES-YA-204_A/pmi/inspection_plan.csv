@@ -6,4 +6,4 @@ number,requirement,kind,segment,nominal,lower,upper,tolerance_from,upper_at_depa
 5,position | Ø0.100 | A | B,position,,0.0,0.0,0.1,individual,,,,,,A|B,Y bearing + motor holder (aluminium):Face28,CMM,
 6,4X Ø5.200 +0.100/0,diameter,,5.2,5.2,5.3,individual,,,,,,,Y bearing + motor holder (aluminium):Face73,bore gauge or CMM,4 places
 7,position | Ø0.200 (M) | A | B,position,,0.0,0.0,0.2,individual,0.29999999999999966,,,,,A|B,Y bearing + motor holder (aluminium):Face73,functional gauge (virtual condition) or CMM,"0.200 at MMC (5.200), up to 0.300 at LMC (5.300)"
-8,6.000 ±0.100,distance,,6.000000000000003,5.900000000000003,6.100000000000002,individual,,,,,,,Y bearing + motor holder (aluminium):Face4 | Y bearing + motor holder (aluminium):Face5,"caliper, height gauge or CMM",
+8,6.000 ±0.100,distance,,6.000000000000001,5.900000000000001,6.1000000000000005,individual,,,,,,,Y bearing + motor holder (aluminium):Face4 | Y bearing + motor holder (aluminium):Face5,"caliper, height gauge or CMM",

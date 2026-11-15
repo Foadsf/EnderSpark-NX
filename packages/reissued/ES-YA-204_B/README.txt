@@ -16,13 +16,13 @@ Not carried      STEP: Diameter 19.000: ISO 14405 envelope (E) has no AP242 sema
 Not carried      STEP: Diameter 5.200: 4X has no AP242 semantic form in OCCT; not written
 
 File                                                      Bytes  SHA-256
-analysis/mass_properties.csv                                160  9ec83f7f12f39654235b979fc8a10f9499e74b4827ff9094c8d7f28a21ac790f
-drawings/ES-YA-204_drawing.pdf                           503998  aa2aee44a142c54d364982927438397749a5efa99ce5ea8408e4fcee16eaec0d
-model/ES-YA-204_B.FCStd                                  175802  cb61ac3839b66eb6fbb7780ef782f8acd0a156b32706996bc0374dfb41c59a64
-model/ES-YA-204_B.step                                   117812  9f3eee8e0019fcd7ed2b5e9c8aa7dc72a61a809985fc209ce395654be4abf7da
+analysis/mass_properties.csv                                160  2c73c615cdc8e727bdc45ac1611c3235e709ad3806eec2203a4667a12ab2dc4b
+drawings/ES-YA-204_drawing.pdf                           503525  934ef2efef7044b7434255a3d23ba61bc8855f17ae4820dc266971b836a9b7e2
+model/ES-YA-204_B.FCStd                                  175887  679dec81e3c49ae939803f9c4a598426d4d0bceb4cc433921e132f80cf41660a
+model/ES-YA-204_B.step                                   117811  72ae087e0f5e21a58ee7c51003abfe95ef954671f8e01360251e17c9f548ed82
 pmi/checks.txt                                              372  9a0e1e16e13b501b2ac8c49b87f04c17dfae2d39d80a7d65825d401004e4128d
 pmi/functional_gauge.csv                                    154  dfaf70b996c6c2c14e0b1d69b8ed0311fb40bb2e37787c22c9322b1110cf9f6b
-pmi/inspection_plan.csv                                    1451  8e691b6028d5ba69b1c4d3892cfbffc3326055a53b0aed2bcfd3c34be9e1d80f
-pmi/pmi.json                                               4332  38afb1916db364927ad814aa998435e4f0df898cc06dac89f51e0c0bd67b8689
+pmi/inspection_plan.csv                                    1451  47afd48f2885b21b233f24203e583ea79761b0f41adac9de390fefd84e6fb910
+pmi/pmi.json                                               4332  668b6d6cef5cad3e04a82a7810e8c2cbd86124893286433fa9c490e93a329f0a
 
 Check the files against this list with: python -m nxstyle.package verify <this folder>

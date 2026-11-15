@@ -97,7 +97,7 @@ DFM add-on (bundled with NX-Style), with two process definitions added in `dfm/`
 | Feeder frame, Y holders | wall warnings (0.9–1.0 mm) | the same or fewer | upstream |
 | Nut-trap coupon, corner brace | one 90° overhang each | the same | upstream: nut-trap roof, brace web |
 | Wire guide | 3 thin walls (0.40 mm), 16 sharp corners | 2 thin walls (0.37 mm), 28 sharp corners | upstream: a turned/milled brass part, so these are tool-radius notes |
-| Aluminium holder | **no findings** | rev A/B: 2 thin-web errors (0.20 mm, 0.12 mm after ECO-001) and 2 sharp internal corners; rev C: no wall finding, 1 sharp internal corner | **the rebuild's**: fixed by ECO-002 ([`docs/ECO-002.md`](docs/ECO-002.md)); one corner still to trace |
+| Aluminium holder | **no findings** | rev A/B: 2 thin-web errors (0.20 mm, 0.12 mm after ECO-001) and 2 sharp internal corners; rev C: **no findings** | **the rebuild's**: fixed by ECO-002 ([`docs/ECO-002.md`](docs/ECO-002.md)) |
 | Steel frame | none | none | |
 
 The fixture plate was analysed through one cell (the nut-trap coupon is the identical cell): the 121-cell plate took over 20 minutes. The front panel is not analysed: its engraved lettering has thousands of faces and the analysis did not finish in 35 minutes.
@@ -116,7 +116,7 @@ The repository is a Strata project. `step_plm` in `src/gui_stage.py` does the fo
 
 Release register: ES-HD-101 A, ES-HD-105 A, ES-HD-107 A, ES-HD-108 A, ES-YA-201 A (Released, V1); ES-YA-204 A (Obsolete, V1), B (Obsolete, V2), C (Released, V3).
 
-Known defect in the packages: the drawing title blocks do not yet state the released revision (rev A sheets read "Not released", rev C reads "B"), because the sheet is filled when it is drawn, before the release exists.
+Each part's drawing is stamped with the revision being released ("Revision A/B/C, Released", issue date) before Strata records the version. The released copy, and every package made from it, therefore states its own revision. All ten package drawings were checked: the five rev A parts read A, and ES-YA-204's packages read A, B and C, including the reissued obsolete A and B. The rev A history starts from the holder as it was first released (`ES_ALU_LEGACY=1` rebuilds it with the defect that ECO-002 removes).
 
 The Strata store (`.strata/`) is local and not in git. The packages are in git, and `step_plm` rebuilds the history from scratch.
 
@@ -146,7 +146,9 @@ Reported to the NX-Style maintainer with repro steps, versions and logs:
 9. Release packages and AP242 exports of the sheet-metal parts contained the flat pattern instead of the formed part, which showed up as a "critical loss" on ES-YA-204's split hole (the maintainer found the cause; worked around in `gui_stage.py` until the fix merges).
 10. `titleblock_ui.apply()` did not take the keys that `info()` returns (fixed upstream after this build).
 
-Items 1–7 and 9–10 were fixed in NX-Style main during the build; 8 needs a fork of the DFM add-on. NX-Style versions: main 2095ec3 for the part, sheet-metal, laser-cut and DFM stages; 404ac9c for the STEP exports; 4068f75 (with the fixes) for the final PMI, drawing, Strata and assembly runs.
+11. A release package could carry a drawing whose title block names another revision, and still verify; packages now refuse that (#76). This build stamps each sheet before the version is recorded.
+
+All eleven were fixed in NX-Style main during the build; item 8 by bundling a DFM fork with a "CNC Milling (3-axis)" process and a deadline the analysis honours (#75). NX-Style versions: main 2095ec3 for the part, sheet-metal, laser-cut and first DFM stages; 4068f75 for the drawings, Strata and assembly runs at the first commit; and, for the final release replay (ECO-002, display re-save, exports), the shared checkout as it moved to d13e197 (all fixes). That run started at 18:28 and d13e197 was committed at 18:35, so the NX-Style modules it loaded at start may be from the preceding main; the DFM add-on, loaded later, was the fork.
 
 ## Deliberate deviations from upstream
 
