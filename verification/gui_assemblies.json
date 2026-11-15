@@ -3,7 +3,7 @@
  "result": {
   "subassemblies": {
    "ES_AS_100_Head": {
-    "components": 11,
+    "components": 10,
     "grounded": "GroundedJoint"
    },
    "ES_AS_200_YAxis": {
@@ -11,11 +11,11 @@
     "grounded": "GroundedJoint"
    },
    "ES_AS_300_XDrive": {
-    "components": 7,
+    "components": 10,
     "grounded": "GroundedJoint"
    },
    "ES_AS_400_Tank": {
-    "components": 10,
+    "components": 11,
     "grounded": "GroundedJoint"
    },
    "ES_AS_500_EBox": {
@@ -28,17 +28,16 @@
    }
   },
   "clearance_machine_level": {
-   "pairs": 3,
+   "pairs": 4,
    "by_kind": {
-    "touching": 3
+    "touching": 4
    }
   },
   "clearance_subassemblies": {
    "ES_AS_100_Head": {
     "pairs": 9,
     "by_kind": {
-     "touching": 8,
-     "soft": 1
+     "touching": 9
     },
     "report": "clearance_ES_AS_100_Head.txt"
    },
@@ -50,17 +49,17 @@
     "report": "clearance_ES_AS_200_YAxis.txt"
    },
    "ES_AS_300_XDrive": {
-    "pairs": 3,
+    "pairs": 7,
     "by_kind": {
-     "touching": 1,
+     "touching": 5,
      "soft": 2
     },
     "report": "clearance_ES_AS_300_XDrive.txt"
    },
    "ES_AS_400_Tank": {
-    "pairs": 17,
+    "pairs": 21,
     "by_kind": {
-     "touching": 13,
+     "touching": 17,
      "soft": 4
     },
     "report": "clearance_ES_AS_400_Tank.txt"
@@ -82,18 +81,18 @@
    }
   },
   "clearance_components": {
-   "pairs": 49,
+   "pairs": 58,
    "by_kind": {
-    "touching": 41,
-    "soft": 8
+    "touching": 51,
+    "soft": 7
    },
    "report": "clearance_components.txt"
   },
   "volume_claims": {
-   "claims": 7,
+   "claims": 6,
    "findings": {
-    "intrusion": 7,
-    "overlap": 4
+    "intrusion": 13,
+    "overlap": 6
    }
   }
  },

@@ -1,7 +1,11 @@
 Assembly clearance: ES_AS_400_Tank clearance
-Default clearance zone 1 mm; 0 hard, 0 containment, 13 touching, 4 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 17 touching, 4 soft
 
 Object 1                          Object 2                          Interference  Distance Penetration  Volume mm³  Status
+Y carriage (simplified)           Corner brace (front left)         touching         0.000       0.000         0.0  New
+Y carriage (simplified)           Corner brace (front right)        touching         0.000       0.000         0.0  New
+Y carriage (simplified)           Corner brace (back right)         touching         0.000       0.000         0.0  New
+Y carriage (simplified)           Corner brace (back left)          touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)   Fixture plate                     touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)   Corner brace (front left)         touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)   Corner brace (front right)        touching         0.000       0.000         0.0  New

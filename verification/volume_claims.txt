@@ -1,22 +1,29 @@
 Volume claims of ES_AS_001_MachineComponents
 
 Claim                      Owner            Type          Volume mm³  Margin  Members  Status
-Claim Head                 Head             Keep-in        1,071,201       0       12  VIOLATED
-Claim X drive              X drive          Keep-in          205,271       0        5  VIOLATED
-Claim Y axis               Y axis           Keep-in          229,638       0        9  VIOLATED
-Claim Tank                 Tank             Keep-in        1,200,755       0       10  OK
-Claim Electronics          Electronics      Keep-in           24,569       0        3  OK
+Claim Head                 Head             Keep-in          966,593       0       11  VIOLATED
+Claim X drive              X drive          Keep-in          305,167       0        8  VIOLATED
+Claim Y axis               Y axis           Keep-in          229,650       0        9  VIOLATED
+Claim Tank                 Tank             Keep-in        6,377,467       0       11  VIOLATED
 Claim Frame                Frame            Keep-in        2,297,205       0        8  VIOLATED
 Claim Wire path            Wire path        Keep-out             100       0        0  VIOLATED
 
+  OVERLAP    Claim Tank and Claim Frame claim the same 224721.0 mm³
+  OVERLAP    Claim Y axis and Claim Tank claim the same 23664.9 mm³
   OVERLAP    Claim Head and Claim Frame claim the same 11419.2 mm³
   OVERLAP    Claim Y axis and Claim Frame claim the same 2542.0 mm³
-  OVERLAP    Claim X drive and Claim Frame claim the same 533.0 mm³
+  OVERLAP    Claim X drive and Claim Frame claim the same 608.6 mm³
   OVERLAP    Claim Head and Claim Wire path claim the same 9.0 mm³
+  INTRUSION  Y rail 4040 (Claim Frame) enters Claim Tank: 206788.0 mm³
+  INTRUSION  Y lead screw (Claim Y axis) enters Claim Tank: 13119.3 mm³
   INTRUSION  MGN12 rail (Claim Frame) enters Claim Head: 9344.9 mm³
+  INTRUSION  Y carriage (simplified) (Claim Tank) enters Claim Frame: 4100.0 mm³
+  INTRUSION  Y nut (Claim Y axis) enters Claim Tank: 1481.4 mm³
   INTRUSION  Y rail 4040 (Claim Frame) enters Claim Y axis: 1168.4 mm³
   INTRUSION  Y bearing + motor holder (aluminium) (Claim Y axis) enters Claim Frame: 746.4 mm³
   INTRUSION  Y rear bearing holder (Claim Y axis) enters Claim Frame: 388.7 mm³
   INTRUSION  MGN12H block (Claim Head) enters Claim Frame: 295.1 mm³
   INTRUSION  Z upright left (Claim Frame) enters Claim X drive: 256.2 mm³
   INTRUSION  X bearing holder left (Claim X drive) enters Claim Frame: 30.3 mm³
+  INTRUSION  Z upright right (Claim Frame) enters Claim X drive: 15.8 mm³
+  INTRUSION  X bearing holder right (Claim X drive) enters Claim Frame: 15.0 mm³

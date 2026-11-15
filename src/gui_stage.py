@@ -462,6 +462,8 @@ def step_assemblies():
     doc, asm = new_assembly("ES_AS_000_Machine", "EnderSpark wire EDM on Ender-3 V2")
     tops = []
     for name, label, _, pl in L.SUBASSEMBLIES:
+        if pl is None:                         # a stand-alone unit (the electronics box): not in the machine
+            continue
         tops.append(add_component(asm, sub_docs[name][1], label, pl))
     ground(asm, tops[-1])                     # the printer frame is fixed
     doc.recompute()
@@ -522,6 +524,8 @@ def step_assemblies():
     fdoc, fasm = new_assembly("ES_AS_001_MachineComponents", "EnderSpark machine, flattened for analysis")
     comp = {}
     for name, label, comps, top in L.SUBASSEMBLIES:
+        if top is None:
+            continue
         comp[name] = []
         for pdoc, clabel, pl in comps:
             for i, t in enumerate(part_targets(pdoc)):
@@ -551,7 +555,6 @@ def step_assemblies():
         "X drive": ([o for o in comp["ES_AS_300_XDrive"] if o not in (rail, block)], 0.0),
         "Y axis": (comp["ES_AS_200_YAxis"], 0.0),
         "Tank": (comp["ES_AS_400_Tank"], 0.0),
-        "Electronics": (comp["ES_AS_500_EBox"], 0.0),
         "Frame": (list(comp["ES_AS_900_Ender3V2Frame"]) + [rail], 0.0),
     }
     made, shapes = [], []
@@ -571,9 +574,12 @@ def step_assemblies():
     host.Sources = shapes
     host.Visibility = False
     # keep-out: the wire from its tangent on the lower ceramic bearing up towards the nozzle exit
-    wire_x = -60 + 101.9 + B.val("brg625_d") / 2
+    # (from the head's placement: fixed coordinates stayed behind when the head moved onto the MGN12H block)
+    hb = L.HEAD_IN_MACHINE.Base
+    wire_x = hb.x + 101.9 + B.val("brg625_d") / 2
     ko = claims.create(fdoc, owner="Wire path", members=(), size=(1.0, 2.0, 50),
-                       placement=App.Placement(V(wire_x + 0.1, -50.5, 150), App.Rotation()), kind="Keep-out")
+                       placement=App.Placement(V(wire_x + 0.1, hb.y - 11.5, hb.z + 9), App.Rotation()),
+                       kind="Keep-out")
     made.append(ko.Name)
     findings, bad = claims.check(fdoc)
     txt = claims.report(fdoc, findings)
@@ -1378,6 +1384,55 @@ def scene_size(doc):
     return [round(hi[i] - lo[i], 1) for i in range(3)]
 
 
+# colours by part, after upstream's photos (V1, V2, CAD.jpg) and the materials: (r, g, b[, transparency %])
+PRINT_BLACK, PRINT_BLUE, PRINT_GREEN = (0.13, 0.13, 0.14), (0.12, 0.45, 0.85), (0.22, 0.58, 0.36)
+COLOURS = {
+    "ES_HD_101": (0.74, 0.07, 0.09),        # steel frame, red powder coat
+    "ES_HD_102": (0.80, 0.44, 0.23),        # feeder frame, copper
+    "ES_HD_103": PRINT_BLACK, "ES_HD_107": PRINT_BLACK,
+    "ES_HD_104": PRINT_BLUE, "ES_HD_105": PRINT_BLUE, "ES_HD_106": PRINT_BLUE, "ES_HD_109": PRINT_BLUE,
+    "ES_HD_108": (0.86, 0.66, 0.26),        # brass
+    "ES_YA_201": PRINT_BLUE, "ES_YA_202": PRINT_BLUE, "ES_YA_203": PRINT_BLUE,
+    "ES_YA_204": (0.80, 0.82, 0.85),        # aluminium plate
+    "ES_TK_401": PRINT_GREEN, "ES_TK_402": PRINT_GREEN, "ES_TK_403": PRINT_GREEN, "ES_TK_404": PRINT_GREEN,
+    "ES_TK_405": PRINT_GREEN,
+    "ES_TK_410": (0.62, 0.82, 0.96, 65),    # cast acrylic, transparent
+    "ES_EB_501": PRINT_BLACK, "ES_EB_502": (0.96, 0.96, 0.96), "ES_EB_503": PRINT_BLACK,
+    "ES_PP_901": (0.93, 0.90, 0.82),        # POM nut
+    "ES_PP_902": (0.62, 0.64, 0.68), "ES_PP_903": (0.62, 0.64, 0.68),     # MGN12 steel
+    "ES_PP_904": (0.16, 0.16, 0.17),        # NEMA 17
+    "ES_PP_905": (0.76, 0.77, 0.79), "ES_PP_906": (0.76, 0.77, 0.79),     # stainless lead screws
+    "ES_PP_907": (0.56, 0.58, 0.61), "ES_PP_908": (0.56, 0.58, 0.61), "ES_PP_909": (0.22, 0.22, 0.24),
+    "ES_PP_910": (0.82, 0.82, 0.84), "ES_PP_911": (0.82, 0.82, 0.84),
+    "ES_FR_921": (0.20, 0.20, 0.22), "ES_FR_922": (0.20, 0.20, 0.22), "ES_FR_923": (0.20, 0.20, 0.22),
+    "ES_FR_924": (0.20, 0.20, 0.22), "ES_FR_925": (0.20, 0.20, 0.22),   # black anodised extrusions
+    "ES_FR_926": (0.72, 0.74, 0.78),        # Y carriage (aluminium)
+}
+
+
+def colour(doc):
+    """Give the part document's solids its colour (and transparency) from COLOURS."""
+    c = COLOURS.get(doc.Name[:9])
+    if c is None:
+        return None
+    rgb, tr = c[:3], (c[3] if len(c) > 3 else 0)
+    for o in doc.Objects:
+        vo = getattr(o, "ViewObject", None)
+        if vo is None or not hasattr(o, "Shape") or o.TypeId.startswith("Sketcher"):
+            continue
+        if "ShapeAppearance" in vo.PropertiesList:          # FreeCAD 1.x: the colour is a material
+            m = App.Material()
+            m.DiffuseColor = rgb
+            m.AmbientColor = tuple(0.3 * v for v in rgb)
+            m.Transparency = tr / 100.0
+            vo.ShapeAppearance = m
+        elif "ShapeColor" in vo.PropertiesList:
+            vo.ShapeColor = rgb
+        if "Transparency" in vo.PropertiesList:
+            vo.Transparency = tr
+    return c
+
+
 def step_display():
     """Part documents saved by the headless build have no GuiDocument.xml; opened through the assembly links,
     their bodies drew nothing (only the GUI-built tank showed). Open and save each part in the GUI so it carries
@@ -1405,6 +1460,7 @@ def step_display():
                 body.ViewObject.Visibility = True
                 if body.Tip is not None:
                     body.Tip.ViewObject.Visibility = True
+            colour(doc)
             doc.save()
             with zipfile.ZipFile(path) as z:
                 now = "GuiDocument.xml" in z.namelist()

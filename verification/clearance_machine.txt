@@ -1,7 +1,8 @@
 Assembly clearance: Machine clearance
-Default clearance zone 1 mm; 0 hard, 0 containment, 3 touching, 0 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 4 touching, 0 soft
 
 Object 1                   Object 2                   Interference  Distance Penetration  Volume mm³  Status
 Wire feeder head           X axis drive               touching         0.000       0.000         0.0  New
 Y axis drive               Ender-3 V2 frame (nominal) touching         0.000       0.000         0.0  New
 X axis drive               Ender-3 V2 frame (nominal) touching         0.000       0.000         0.0  New
+Water tank                 Ender-3 V2 frame (nominal) touching         0.000       0.000         0.0  New

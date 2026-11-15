@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "part": "std_parts",
+  "pass": true,
+  "built": [
+   "ES_PP_902_MGN12Rail",
+   "ES_PP_903_MGN12HBlock",
+   "ES_PP_904_Nema17",
+   "ES_PP_905_LeadScrewX",
+   "ES_PP_906_LeadScrewY",
+   "ES_PP_907_Bearing698",
+   "ES_PP_908_BearingF688",
+   "ES_PP_909_Bearing625Ceramic",
+   "ES_PP_910_PulleyGT2_60T",
+   "ES_PP_911_PulleyGT2_20T",
+   "ES_FR_921_Ext4040_YRail",
+   "ES_FR_922_Ext2040_Cross",
+   "ES_FR_923_Ext2040_Upright",
+   "ES_FR_924_Ext2020_Top",
+   "ES_FR_925_Ext2020_XBeam"
+  ]
+ }
+]

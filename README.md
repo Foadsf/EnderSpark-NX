@@ -17,7 +17,7 @@ Upstream ships its mechanical CAD only as dumb STEP files exported from Fusion 3
 | `assy/` | Assemblies: `ES_AS_000_Machine` (top level), sub-assemblies `ES_AS_100…900`, `ES_AS_001_MachineComponents` (flattened, for component-level analysis) |
 | `drawings/` | Drawings of the documented parts, PDF and DXF, with the PMI inherited |
 | `flat/` | Flat patterns and cutting files: steel frame and aluminium holder (DXF), tank panels (DXF, SVG) |
-| `export/step/`, `export/step_ap242/` | STEP of every part and the assemblies; STEP AP242 with semantic PMI of the documented parts |
+| `export/step/`, `export/step_ap242/`, `export/urdf/` | STEP of every part and the assemblies; STEP AP242 with semantic PMI of the documented parts; URDF of the machine's joint graph with one mesh per component |
 | `packages/` | Strata release packages (checksummed manifests, zips) |
 | `bom/` | Bill of materials (`BOM.csv`, `BOM.md`) |
 | `verification/` | Per-part comparison with upstream, clearance and volume-claim reports, inspection plans, stack-up report, DFM results |
@@ -51,9 +51,33 @@ Every sketch is fully constrained (the solver reports 0 degrees of freedom), and
 
 ## Assemblies
 
-`assy/ES_AS_000_Machine.FCStd` places six sub-assemblies on the Ender-3 V2 frame: head (100), Y axis (200), X drive (300), tank (400), electronics box (500) and frame (900). Each is a FreeCAD Assembly of App::Link components with grounded joints at the positions in `src/layout.py`. `ES_AS_001_MachineComponents` is the same machine flattened to components, because NX-Style's Clearance and Volume Claims do not descend into linked sub-assemblies (reported).
+`assy/ES_AS_000_Machine.FCStd` places five sub-assemblies on the Ender-3 V2 frame: head (100), Y axis (200), X drive (300), tank (400) and frame (900). The electronics box (500) is a separate unit cabled to the machine. Upstream supplies only its front-panel parts, not the aluminium enclosure, so it has its own sub-assembly and is not placed in the machine. Each is a FreeCAD Assembly of App::Link components with grounded joints at the positions in `src/layout.py`. `ES_AS_001_MachineComponents` is the same machine flattened to components, because NX-Style's Clearance and Volume Claims do not descend into linked sub-assemblies (reported).
 
-**Layout assumptions.** Upstream gives no assembly. Positions come from the upstream photos and from the parts' own mating features (hole patterns, bearing seats, rail widths), so they are a plausible arrangement, not a surveyed one. Upstream's Ender-3 V2 frame is not supplied; the frame here uses nominal Creality extrusion lengths.
+**How the assembly is validated.** Upstream gives no assembly, so positions are set in `src/layout.py` from the parts' own mating features and upstream's photos. Nothing collides, but that alone doesn't show that every part sits on what holds it, so three more layers check it:
+
+1. **Joint graph** (`src/joints.py`): every component has one parent, a joint type (fixed, revolute, X or Y slide) and the evidence that must hold. That evidence is *contact*, or *n coaxial holes*, or a *declared* assumption with its reason.
+2. **Interface probe** (`tools/interfaces.py`, headless FreeCAD): places every part where the layout puts it and measures gaps, coaxial holes across parts, interference at home, and interference with each slide at both ends of its travel. It also finds how far each slide can move before something hits. A built-in control (a part against a shifted copy of itself) must register as an overlap, or its "no interference" is not trusted. A boolean that fails is reported as unmeasured, never as a pass. NX-Style's clearance on the same assembly is the second instrument; it caught a clash the first version of the probe missed. `tools/pair_holes.py` finds the move that lines up two parts' hole patterns.
+3. **Gate** (`tools/check_assembly.py`, `verification/assembly_check.txt`): fails on a component without a joint, a joint whose evidence does not hold, or any interference.
+
+Result: **43 components, 42 joints, 0 failures, 4 declared assumptions.** The assumptions are the Ender-3 V2 base's side profiles for the two uprights (not modelled) and the X and Y nut brackets (not in upstream's files). NX-Style's clearance on the same machine: 0 hard interferences, 51 touching, 7 under 1 mm. One pair (tank against one corner brace) cannot be measured by the probe's boolean; NX-Style's clearance measures it as touching. The head is coaxial with the MGN12H block on all four holes (the 20 × 20 square on the feeder frame's tab, photo V1), and with the steel frame on six. Free travel, and what stops it:
+
+| Axis | − direction | + direction |
+|---|---|---|
+| X (head) | 51.9 mm, wire guide reaches the tank wall | 60.3 mm, nozzle reaches the tank wall |
+| Y (carriage and tank) | 90 mm, carriage reaches the front holder | 70 mm, tank's front wall reaches the nozzle |
+
+The URDF (`export/urdf/enderspark_nx.urdf`, one mesh per component) has the same joints, with these travels as its limits, for viewing and motion checks in robotics tools.
+
+Fixes the checks forced, against the first layout:
+- The head was mounted 1 mm off an X carriage it doesn't use. It now sits on the block.
+- The right X holder was 9.5 mm from its upright, the X motor support 1 mm off, and the spacer 4 mm off.
+- The tank floated with nothing under it; the Ender-3 V2 Y carriage was missing.
+- The X drive had no motor or pulleys.
+- The 300 mm X screw did not reach its bearings; it is now 350 mm.
+
+Added as purchased or simplified parts: the X motor with its 20T and 60T GT2 pulleys (upstream's 1:3 belt reduction) and a simplified Y carriage (ES-FR-926). **Not placed:** the X carriage (ES-HD-103, an L-bracket), whose holes match nothing on the block, rail or head; no photo shows where it goes.
+
+Colours follow upstream's photos and the materials: red powder-coated steel frame, copper feeder frame, black printed head parts, blue printed axis parts, brass wire guide, transparent acrylic tank, black anodised extrusions.
 
 **Clearance** (`verification/clearance_*.txt`, 1 mm clearance zone): on the flattened machine: 0 hard interferences and 0 containments; 41 touching contacts (all designed: bearing seats, rail on beam, tank braces on panels, plate on floor, screw in bearing); and 8 soft (under 1 mm), four of them the fixture plate's 1 mm clearance to the tank walls. At upstream's 240 mm tank the same check found 4 hard interferences, the plate against the four walls (1 mm deep, 1 150–1 160 mm³ each; finding 4). Three hard interferences found by the first run were fixed in the models: the MGN12H block channel depth, the aluminium holder's clamp tongue (0.6 mm into the Ø19 bore) and the X motor support position. The tank's own panel pairs and the lead screws in their nuts are excluded with pair rules, as designed press fits. The tab joints overlap by 64.5 mm³ per panel pair, which is the tabs' press-fit allowance (measured by the NX-Style maintainer on the full tank). The fixture plate is checked. At upstream's 240 mm tank it was a **real clash** with the four walls (finding 4 below), and the tank is now 244 mm.
 
@@ -155,10 +179,11 @@ All eleven were fixed in NX-Style main during the build; item 8 by bundling a DF
 - Water tank 244 × 244 mm outside instead of 240 × 240, so the fixture plate fits (finding 4).
 - Aluminium Y holder bearing axis 34.0 mm instead of 34.5, so the Y lead screw is level (ECO-001, rev B).
 - Y lead screw 400 mm long: upstream gives no length, and it has to reach both bearings, which sit 381 mm apart.
+- X lead screw 350 mm long: upstream gives no length, and it has to reach both X holders' bearings.
 
 ## Limitations
 
-- **The assembly is not validated as a machine.** Its layout is inferred from photos, not taken from upstream CAD. Clearance shows that nothing collides, which is a weaker claim than that each part is where it belongs. A load-path check (`tools/support_graph.py`: does every part reach the frame through contacts?) finds only **19 of 43 components connected**. Disconnected: the head (1 mm off the X carriage), the tank group (the Ender-3 V2 Y carriage it rides on is not modelled), the X motor support and right X bearing holder (small gaps), the spacer, and the electronics panel (placed beside the machine). The screw/nut pairs show as loose only because they are excluded from clearance as designed press fits. Still to do: interface checks (mating holes coincide, screw/bearing/nut axes coaxial), joints on those features instead of typed positions, and the missing Y carriage.
+- **Assembly: checked, not surveyed.** Every joint is now backed by measured contact or coaxial holes, except 4 declared assumptions (see "How the assembly is validated"). Where upstream gives no evidence the arrangement is still a judgement: the X motor's side of the support, the Y carriage's shape, the base's side profiles and the X carriage, which is left out. The FreeCAD assemblies place components with grounded joints at the validated positions. The joint graph with its slides lives in `src/joints.py` and the URDF; FreeCAD-native Slider/Fixed joints on the features are not built.
 - The label inlay's font differs from upstream's.
 - On three drawings an automatically placed callout overlaps a dimension: datum A on the wire guide's Ø2 H7, and the control frames on the steel frame's and X holder's seat diameters. The PMI is complete in the model and in the STEP AP242; only the sheet layout needs a manual touch.
 - Purchased parts are simplified envelopes at catalogue dimensions.

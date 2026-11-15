@@ -1,21 +1,20 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-11-15T19:00:29',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-11-15T20:09:29',('Author'),(
     ''),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
-FILE_SCHEMA((
-'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF. {1 0 10303 442 1 1 4 
-}'));
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
 #1 = APPLICATION_PROTOCOL_DEFINITION('international standard',
-  'ap242_managed_model_based_3d_engineering',2013,#2);
-#2 = APPLICATION_CONTEXT('Managed model based 3d engineering');
+  'automotive_design',2000,#2);
+#2 = APPLICATION_CONTEXT(
+  'core data for automotive mechanical design processes');
 #3 = SHAPE_DEFINITION_REPRESENTATION(#4,#10);
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
 #6 = PRODUCT_DEFINITION_FORMATION('','',#7);
-#7 = PRODUCT('T8 lead screw 300','T8 lead screw 300','',(#8));
+#7 = PRODUCT('T8 lead screw 350','T8 lead screw 350','',(#8));
 #8 = PRODUCT_CONTEXT('',#2,'mechanical');
 #9 = PRODUCT_DEFINITION_CONTEXT('part definition',#2,'design');
 #10 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#11,#15),#68);
@@ -33,7 +32,7 @@ DATA;
 #22 = VERTEX_POINT('',#23);
 #23 = CARTESIAN_POINT('',(4.,0.,0.));
 #24 = VERTEX_POINT('',#25);
-#25 = CARTESIAN_POINT('',(4.,0.,300.));
+#25 = CARTESIAN_POINT('',(4.,0.,350.));
 #26 = LINE('',#27,#28);
 #27 = CARTESIAN_POINT('',(4.,0.,0.));
 #28 = VECTOR('',#29,1.);
@@ -42,7 +41,7 @@ DATA;
 #31 = EDGE_CURVE('',#24,#24,#32,.T.);
 #32 = CIRCLE('',#33,4.);
 #33 = AXIS2_PLACEMENT_3D('',#34,#35,#36);
-#34 = CARTESIAN_POINT('',(0.,0.,300.));
+#34 = CARTESIAN_POINT('',(0.,0.,350.));
 #35 = DIRECTION('',(0.,0.,1.));
 #36 = DIRECTION('',(1.,0.,0.));
 #37 = ORIENTED_EDGE('',*,*,#21,.F.);
@@ -73,7 +72,7 @@ DATA;
 #62 = ORIENTED_EDGE('',*,*,#31,.T.);
 #63 = PLANE('',#64);
 #64 = AXIS2_PLACEMENT_3D('',#65,#66,#67);
-#65 = CARTESIAN_POINT('',(-2.6E-16,1.E-17,300.));
+#65 = CARTESIAN_POINT('',(-2.6E-16,1.E-17,350.));
 #66 = DIRECTION('',(0.,0.,1.));
 #67 = DIRECTION('',(1.,0.,0.));
 #68 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) 

@@ -27,23 +27,39 @@ HEAD = [
     ("ES_HD_108_WireGuide", "Wire guide (bottom arm)", P(V(54.4, -0.5, 8), R())),
     ("ES_PP_909_Bearing625Ceramic", "Ceramic bearing (bottom left)", P(V(6, 5.5, 8), R())),
     ("ES_PP_909_Bearing625Ceramic", "Ceramic bearing (bottom right, lower wire guide)", P(V(101.9, 5, 8), R())),
-    ("ES_HD_109_Spacer", "Spacer (behind the bottom-left bearing)", P(V(6, 5.5, -12), R())),
+    # against the steel frame's back face (it was 4 mm off), on the bearing's axle
+    ("ES_HD_109_Spacer", "Spacer (behind the bottom-left bearing)", P(V(6, 5.5, -8), R())),
     ("ES_PP_904_Nema17", "Extruder motor", P(V(22.5, 149, 0), R())),
     ("ES_PP_904_Nema17", "Tensioner motor", P(V(98, 149, 0), R())),
-    ("ES_HD_103_XCarriage", "X carriage", P(V(35, 92, -16), rot(("x", 90)))),
 ]
-# the head sub-assembly in the machine: frame plane vertical (XZ), in front of the X beam
-HEAD_IN_MACHINE = P(V(-60, -39, 141), rot(("x", 90)))
+# The X carriage (ES_HD_103, an L-bracket) is rebuilt but not placed: its holes match nothing on the block,
+# rail or head, and no upstream photo shows it (README: parts not placed).
+# The head in the machine: frame plane vertical (XZ). The feeder frame's 20 x 20 M3 square (photo V1: the tab
+# above/below the steel frame's top bar) is coaxial with the MGN12H block's four taps, and its back face is on
+# the block's front face (tools/pair_holes.py: all four holes aligned by moving the head +0.5, +16, -2.5).
+HEAD_IN_MACHINE = P(V(-59.5, -23, 138.5), rot(("x", 90)))
 
 # ---- X axis drive (approximate: upstream gives no assembly; checked for clearance)
 XDRIVE = [
     ("ES_PP_902_MGN12Rail", "MGN12 rail", P(V(-150, -10, 250), rot(("x", 90)))),
     ("ES_PP_903_MGN12HBlock", "MGN12H block", P(V(0, -10, 250), rot(("x", 90)))),
-    ("ES_HD_104_XMotorSupport", "X motor support (on top of the X beam)", P(V(-110, 45, 264), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
+    # on the left holder's back face (was 1 mm off), 10 mm higher than first placed so the 60T pulley on the
+    # screw clears its base (it cut 4.2 mm into it). A judgement: the support's own mounting holes match nothing
+    # within reach, and upstream shows no X drive.
+    ("ES_HD_104_XMotorSupport", "X motor support (on top of the X beam)", P(V(-110, 44, 274), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
     ("ES_HD_105_XBearingHolderL", "X bearing holder left", P(V(-156, 20, 240), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
-    ("ES_HD_106_XBearingHolderR", "X bearing holder right", P(V(150, 20, 240), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
-    ("ES_PP_905_LeadScrewX", "X lead screw (behind the beam)", P(V(-150, 30, 250), rot(("y", 90)))),
+    # against the right upright's inner face (was 9.5 mm off; a move along the screw axis keeps it coaxial)
+    ("ES_HD_106_XBearingHolderR", "X bearing holder right", P(V(159.5, 20, 240), R(App.Matrix(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0)))),
+    # 350 mm, x -175..175: through both holders' bearings, ends behind the uprights' back faces
+    ("ES_PP_905_LeadScrewX", "X lead screw (behind the beam)", P(V(-175, 30, 250), rot(("y", 90)))),
     ("ES_PP_901_Tr8AntiBacklashNut", "X nut", P(V(-10, 30, 250), rot(("y", 90)))),
+    # 1:3 belt reduction (upstream README): the support's NEMA boss is parallel to the X screw, 53.8 mm off its
+    # axis. Motor flange on the boss face, body inboard, shaft and 20T pulley outboard, over the support's base;
+    # 60T on the screw in the same belt plane, under the base (the body outboard cut 264 mm3 into the support).
+    # Motor and pulleys are not in upstream's files: added as purchased parts.
+    ("ES_PP_904_Nema17", "X motor", P(V(-105, 65, 300), rot(("y", -90)))),
+    ("ES_PP_911_PulleyGT2_20T", "X pulley 20T (motor)", P(V(-112, 65, 300), rot(("y", -90)))),
+    ("ES_PP_910_PulleyGT2_60T", "X pulley 60T (lead screw)", P(V(-112, 30, 250), rot(("y", -90)))),
 ]
 
 # ---- Y axis at the front end of the 4040 rail (rail ends at Y -190 / +190)
@@ -61,6 +77,9 @@ YAXIS = [
 
 # ---- tank on the Y bed, the head's lower arm inside it
 TANK = [
+    # the tank stands on its corner braces (feet 5 mm below its floor) on the Y carriage (simplified stand-in;
+    # origin = plate top centre, under the tank centre)
+    ("ES_FR_926_YCarriage", "Y carriage (simplified)", P(V(122, 122, -5), R())),
     ("ES_TK_410_WaterTank", "Water tank (acrylic, laser cut)", P()),
     # plate (local x -6..226, y -206..26) centred in the 244 mm tank's 234 mm interior: 1 mm to each wall
     ("ES_TK_401_FixturePlate", "Fixture plate", P(V(12, 212, 5), R())),
@@ -78,7 +97,10 @@ EBOX = [
     ("ES_EB_502_LabelInlay", "Label inlay", P()),
     ("ES_EB_503_RJ45Plug", "RJ45 plug", P(V(-40, 60, 0), R())),
 ]
-EBOX_IN_MACHINE = P(V(300, -150, 80), rot(("x", 90)))
+# The electronics box is a separate unit, cabled to the machine; upstream supplies only its front-panel parts,
+# not the aluminium enclosure they mount in. It has its own sub-assembly and is not placed in the machine
+# (placed beside it, the panel hung in the air).
+EBOX_IN_MACHINE = None
 
 # ---- Ender-3 V2 frame (nominal)
 FRAME = [

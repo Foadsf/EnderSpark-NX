@@ -1,0 +1,57 @@
+Assembly check: 43 components, 42 joints, 4 declared assumptions, 0 failure(s)
+
+1. Every component has one joint and reaches a root
+2. Joint evidence
+  ok   Base crossbar front -> Y rail 4040 (fixed): contact
+  ok   Base crossbar rear -> Y rail 4040 (fixed): contact
+  ok   Top bar -> Z upright left (fixed): contact
+  ok   X beam -> Z upright left (fixed): contact
+  ok   MGN12 rail -> X beam (fixed): contact
+  ok   MGN12H block -> MGN12 rail (prismatic_x): contact
+  ok   X bearing holder left -> Z upright left (fixed): contact
+  ok   X bearing holder right -> Z upright right (fixed): contact
+  ok   X motor support (on top of the X beam) -> X bearing holder left (fixed): contact
+  ok   X motor -> X motor support (on top of the X beam) (fixed): contact
+  ok   X pulley 20T (motor) -> X motor (fixed): 1 coaxial holes
+  ok   X lead screw (behind the beam) -> X bearing holder right (revolute): 2 coaxial holes
+  ok   X pulley 60T (lead screw) -> X lead screw (behind the beam) (fixed): 1 coaxial holes
+  ok   Feeder frame -> MGN12H block (fixed): 4 coaxial holes
+  ok   Steel frame -> Feeder frame (fixed): 6 coaxial holes
+  ok   Water nozzle -> Feeder frame (fixed): contact
+  ok   Wire guide (left arm) -> Steel frame (fixed): contact
+  ok   Wire guide (bottom arm) -> Steel frame (fixed): contact
+  ok   Ceramic bearing (bottom left) -> Steel frame (revolute): 1 coaxial holes
+  ok   Ceramic bearing (bottom right, lower wire guide) -> Steel frame (revolute): 1 coaxial holes
+  ok   Spacer (behind the bottom-left bearing) -> Steel frame (fixed): contact
+  ok   Extruder motor -> Feeder frame (fixed): 4 coaxial holes
+  ok   Tensioner motor -> Feeder frame (fixed): 4 coaxial holes
+  ok   Y bearing + motor holder (aluminium) -> Y rail 4040 (fixed): 4 coaxial holes
+  ok   Y rear bearing holder -> Y rail 4040 (fixed): 2 coaxial holes
+  ok   Y front bearing 698 -> Y bearing + motor holder (aluminium) (fixed): contact
+  ok   Y rear bearing 698 -> Y rear bearing holder (fixed): 1 coaxial holes
+  ok   Y motor -> Y bearing + motor holder (aluminium) (fixed): contact
+  ok   Y pulley 20T (motor) -> Y motor (fixed): 1 coaxial holes
+  ok   Y lead screw -> Y front bearing 698 (revolute): 1 coaxial holes
+  ok   Y pulley 60T (lead screw) -> Y lead screw (fixed): 1 coaxial holes
+  ok   Y carriage (simplified) -> Y rail 4040 (prismatic_y): contact
+  ok   Corner brace (front left) -> Y carriage (simplified) (fixed): contact
+  ok   Corner brace (front right) -> Y carriage (simplified) (fixed): contact
+  ok   Corner brace (back right) -> Y carriage (simplified) (fixed): contact
+  ok   Corner brace (back left) -> Y carriage (simplified) (fixed): contact
+  ok   Water tank (acrylic, laser cut) -> Corner brace (front left) (fixed): contact
+  ok   Fixture plate -> Water tank (acrylic, laser cut) (fixed): contact
+  decl Z upright left -> Base crossbar front (fixed): Ender-3 V2 upright bolted to the base frame; the base's side profiles are not modelled
+  decl Z upright right -> Base crossbar front (fixed): Ender-3 V2 upright bolted to the base frame; the base's side profiles are not modelled
+  decl X nut -> MGN12H block (fixed): nut-to-block bracket not in upstream's files
+  decl Y nut -> Y carriage (simplified) (fixed): nut bracket of the simplified carriage; the nut's own flange holes are not modelled
+3. Interference
+  WARN unmeasured (the boolean failed): Water tank (acrylic, laser cut) <-> Corner brace (front right); see NX-Style clearance
+  ok   MGN12H block (prismatic_x) at -50 mm: no interference (12 components moved)
+       free travel -51.9 mm (stopped by Wire guide (left arm) <-> Water tank (acrylic, laser cut))
+  ok   MGN12H block (prismatic_x) at +50 mm: no interference (12 components moved)
+       free travel +60.3 mm (stopped by Water nozzle <-> Water tank (acrylic, laser cut))
+  ok   Y carriage (simplified) (prismatic_y) at -60 mm: no interference (8 components moved)
+       free travel -90.0 mm (stopped by Y carriage (simplified) <-> Y bearing + motor holder (aluminium))
+  ok   Y carriage (simplified) (prismatic_y) at +60 mm: no interference (8 components moved)
+       free travel +70.0 mm (stopped by Water tank (acrylic, laser cut) <-> Water nozzle)
+

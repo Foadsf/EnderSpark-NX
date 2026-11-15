@@ -1,0 +1,176 @@
+<?xml version="1.0"?>
+<robot name="enderspark_nx">
+  <link name="world"/>
+  <link name="feeder_frame">
+    <visual><geometry><mesh filename="meshes/feeder_frame.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="steel_frame">
+    <visual><geometry><mesh filename="meshes/steel_frame.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="water_nozzle">
+    <visual><geometry><mesh filename="meshes/water_nozzle.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="wire_guide__left_arm">
+    <visual><geometry><mesh filename="meshes/wire_guide__left_arm.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="wire_guide__bottom_arm">
+    <visual><geometry><mesh filename="meshes/wire_guide__bottom_arm.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="ceramic_bearing__bottom_left">
+    <visual><geometry><mesh filename="meshes/ceramic_bearing__bottom_left.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="ceramic_bearing__bottom_right__lower_wire_guide">
+    <visual><geometry><mesh filename="meshes/ceramic_bearing__bottom_right__lower_wire_guide.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="spacer__behind_the_bottom_left_bearing">
+    <visual><geometry><mesh filename="meshes/spacer__behind_the_bottom_left_bearing.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="extruder_motor">
+    <visual><geometry><mesh filename="meshes/extruder_motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="tensioner_motor">
+    <visual><geometry><mesh filename="meshes/tensioner_motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_bearing___motor_holder__aluminium">
+    <visual><geometry><mesh filename="meshes/y_bearing___motor_holder__aluminium.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_front_bearing_698">
+    <visual><geometry><mesh filename="meshes/y_front_bearing_698.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_motor">
+    <visual><geometry><mesh filename="meshes/y_motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_pulley_60t__lead_screw">
+    <visual><geometry><mesh filename="meshes/y_pulley_60t__lead_screw.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_pulley_20t__motor">
+    <visual><geometry><mesh filename="meshes/y_pulley_20t__motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_lead_screw">
+    <visual><geometry><mesh filename="meshes/y_lead_screw.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_nut">
+    <visual><geometry><mesh filename="meshes/y_nut.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_rear_bearing_holder">
+    <visual><geometry><mesh filename="meshes/y_rear_bearing_holder.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_rear_bearing_698">
+    <visual><geometry><mesh filename="meshes/y_rear_bearing_698.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="mgn12_rail">
+    <visual><geometry><mesh filename="meshes/mgn12_rail.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="mgn12h_block">
+    <visual><geometry><mesh filename="meshes/mgn12h_block.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_motor_support__on_top_of_the_x_beam">
+    <visual><geometry><mesh filename="meshes/x_motor_support__on_top_of_the_x_beam.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_bearing_holder_left">
+    <visual><geometry><mesh filename="meshes/x_bearing_holder_left.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_bearing_holder_right">
+    <visual><geometry><mesh filename="meshes/x_bearing_holder_right.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_lead_screw__behind_the_beam">
+    <visual><geometry><mesh filename="meshes/x_lead_screw__behind_the_beam.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_nut">
+    <visual><geometry><mesh filename="meshes/x_nut.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_motor">
+    <visual><geometry><mesh filename="meshes/x_motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_pulley_20t__motor">
+    <visual><geometry><mesh filename="meshes/x_pulley_20t__motor.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_pulley_60t__lead_screw">
+    <visual><geometry><mesh filename="meshes/x_pulley_60t__lead_screw.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_carriage__simplified">
+    <visual><geometry><mesh filename="meshes/y_carriage__simplified.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="water_tank__acrylic__laser_cut">
+    <visual><geometry><mesh filename="meshes/water_tank__acrylic__laser_cut.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="fixture_plate">
+    <visual><geometry><mesh filename="meshes/fixture_plate.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="corner_brace__front_left">
+    <visual><geometry><mesh filename="meshes/corner_brace__front_left.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="corner_brace__front_right">
+    <visual><geometry><mesh filename="meshes/corner_brace__front_right.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="corner_brace__back_right">
+    <visual><geometry><mesh filename="meshes/corner_brace__back_right.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="corner_brace__back_left">
+    <visual><geometry><mesh filename="meshes/corner_brace__back_left.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="y_rail_4040">
+    <visual><geometry><mesh filename="meshes/y_rail_4040.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="base_crossbar_front">
+    <visual><geometry><mesh filename="meshes/base_crossbar_front.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="base_crossbar_rear">
+    <visual><geometry><mesh filename="meshes/base_crossbar_rear.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="z_upright_left">
+    <visual><geometry><mesh filename="meshes/z_upright_left.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="z_upright_right">
+    <visual><geometry><mesh filename="meshes/z_upright_right.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="top_bar">
+    <visual><geometry><mesh filename="meshes/top_bar.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <link name="x_beam">
+    <visual><geometry><mesh filename="meshes/x_beam.stl" scale="0.001 0.001 0.001"/></geometry></visual>
+  </link>
+  <joint name="world__y_rail_4040" type="fixed"><parent link="world"/><child link="y_rail_4040"/></joint>  <!-- machine frame (Ender-3 V2 base) -->
+  <joint name="y_rail_4040__base_crossbar_front" type="fixed"><parent link="y_rail_4040"/><child link="base_crossbar_front"/></joint>
+  <joint name="y_rail_4040__base_crossbar_rear" type="fixed"><parent link="y_rail_4040"/><child link="base_crossbar_rear"/></joint>
+  <joint name="base_crossbar_front__z_upright_left" type="fixed"><parent link="base_crossbar_front"/><child link="z_upright_left"/></joint>
+  <joint name="base_crossbar_front__z_upright_right" type="fixed"><parent link="base_crossbar_front"/><child link="z_upright_right"/></joint>
+  <joint name="z_upright_left__top_bar" type="fixed"><parent link="z_upright_left"/><child link="top_bar"/></joint>
+  <joint name="z_upright_left__x_beam" type="fixed"><parent link="z_upright_left"/><child link="x_beam"/></joint>
+  <joint name="x_beam__mgn12_rail" type="fixed"><parent link="x_beam"/><child link="mgn12_rail"/></joint>
+  <joint name="mgn12_rail__mgn12h_block" type="prismatic"><parent link="mgn12_rail"/><child link="mgn12h_block"/><axis xyz="1 0 0"/><limit lower="-0.0519" upper="0.0603" effort="100" velocity="0.01"/></joint>
+  <joint name="z_upright_left__x_bearing_holder_left" type="fixed"><parent link="z_upright_left"/><child link="x_bearing_holder_left"/></joint>
+  <joint name="z_upright_right__x_bearing_holder_right" type="fixed"><parent link="z_upright_right"/><child link="x_bearing_holder_right"/></joint>
+  <joint name="x_bearing_holder_left__x_motor_support__on_top_of_the_x_beam" type="fixed"><parent link="x_bearing_holder_left"/><child link="x_motor_support__on_top_of_the_x_beam"/></joint>
+  <joint name="x_motor_support__on_top_of_the_x_beam__x_motor" type="fixed"><parent link="x_motor_support__on_top_of_the_x_beam"/><child link="x_motor"/></joint>
+  <joint name="x_motor__x_pulley_20t__motor" type="fixed"><parent link="x_motor"/><child link="x_pulley_20t__motor"/></joint>
+  <joint name="x_bearing_holder_right__x_lead_screw__behind_the_beam" type="continuous"><parent link="x_bearing_holder_right"/><child link="x_lead_screw__behind_the_beam"/><axis xyz="1 0 0"/></joint>
+  <joint name="x_lead_screw__behind_the_beam__x_pulley_60t__lead_screw" type="fixed"><parent link="x_lead_screw__behind_the_beam"/><child link="x_pulley_60t__lead_screw"/></joint>
+  <joint name="mgn12h_block__x_nut" type="fixed"><parent link="mgn12h_block"/><child link="x_nut"/></joint>
+  <joint name="mgn12h_block__feeder_frame" type="fixed"><parent link="mgn12h_block"/><child link="feeder_frame"/></joint>
+  <joint name="feeder_frame__steel_frame" type="fixed"><parent link="feeder_frame"/><child link="steel_frame"/></joint>
+  <joint name="feeder_frame__water_nozzle" type="fixed"><parent link="feeder_frame"/><child link="water_nozzle"/></joint>
+  <joint name="steel_frame__wire_guide__left_arm" type="fixed"><parent link="steel_frame"/><child link="wire_guide__left_arm"/></joint>
+  <joint name="steel_frame__wire_guide__bottom_arm" type="fixed"><parent link="steel_frame"/><child link="wire_guide__bottom_arm"/></joint>
+  <joint name="steel_frame__ceramic_bearing__bottom_left" type="continuous"><parent link="steel_frame"/><child link="ceramic_bearing__bottom_left"/><axis xyz="1 0 0"/></joint>
+  <joint name="steel_frame__ceramic_bearing__bottom_right__lower_wire_guide" type="continuous"><parent link="steel_frame"/><child link="ceramic_bearing__bottom_right__lower_wire_guide"/><axis xyz="1 0 0"/></joint>
+  <joint name="steel_frame__spacer__behind_the_bottom_left_bearing" type="fixed"><parent link="steel_frame"/><child link="spacer__behind_the_bottom_left_bearing"/></joint>
+  <joint name="feeder_frame__extruder_motor" type="fixed"><parent link="feeder_frame"/><child link="extruder_motor"/></joint>
+  <joint name="feeder_frame__tensioner_motor" type="fixed"><parent link="feeder_frame"/><child link="tensioner_motor"/></joint>
+  <joint name="y_rail_4040__y_bearing___motor_holder__aluminium" type="fixed"><parent link="y_rail_4040"/><child link="y_bearing___motor_holder__aluminium"/></joint>
+  <joint name="y_rail_4040__y_rear_bearing_holder" type="fixed"><parent link="y_rail_4040"/><child link="y_rear_bearing_holder"/></joint>
+  <joint name="y_bearing___motor_holder__aluminium__y_front_bearing_698" type="fixed"><parent link="y_bearing___motor_holder__aluminium"/><child link="y_front_bearing_698"/></joint>
+  <joint name="y_rear_bearing_holder__y_rear_bearing_698" type="fixed"><parent link="y_rear_bearing_holder"/><child link="y_rear_bearing_698"/></joint>
+  <joint name="y_bearing___motor_holder__aluminium__y_motor" type="fixed"><parent link="y_bearing___motor_holder__aluminium"/><child link="y_motor"/></joint>
+  <joint name="y_motor__y_pulley_20t__motor" type="fixed"><parent link="y_motor"/><child link="y_pulley_20t__motor"/></joint>
+  <joint name="y_front_bearing_698__y_lead_screw" type="continuous"><parent link="y_front_bearing_698"/><child link="y_lead_screw"/><axis xyz="1 0 0"/></joint>
+  <joint name="y_lead_screw__y_pulley_60t__lead_screw" type="fixed"><parent link="y_lead_screw"/><child link="y_pulley_60t__lead_screw"/></joint>
+  <joint name="y_rail_4040__y_carriage__simplified" type="prismatic"><parent link="y_rail_4040"/><child link="y_carriage__simplified"/><axis xyz="0 1 0"/><limit lower="-0.09" upper="0.07" effort="100" velocity="0.01"/></joint>
+  <joint name="y_carriage__simplified__y_nut" type="fixed"><parent link="y_carriage__simplified"/><child link="y_nut"/></joint>
+  <joint name="y_carriage__simplified__corner_brace__front_left" type="fixed"><parent link="y_carriage__simplified"/><child link="corner_brace__front_left"/></joint>
+  <joint name="y_carriage__simplified__corner_brace__front_right" type="fixed"><parent link="y_carriage__simplified"/><child link="corner_brace__front_right"/></joint>
+  <joint name="y_carriage__simplified__corner_brace__back_right" type="fixed"><parent link="y_carriage__simplified"/><child link="corner_brace__back_right"/></joint>
+  <joint name="y_carriage__simplified__corner_brace__back_left" type="fixed"><parent link="y_carriage__simplified"/><child link="corner_brace__back_left"/></joint>
+  <joint name="corner_brace__front_left__water_tank__acrylic__laser_cut" type="fixed"><parent link="corner_brace__front_left"/><child link="water_tank__acrylic__laser_cut"/></joint>
+  <joint name="water_tank__acrylic__laser_cut__fixture_plate" type="fixed"><parent link="water_tank__acrylic__laser_cut"/><child link="fixture_plate"/></joint>
+</robot>

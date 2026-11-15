@@ -1,16 +1,17 @@
 Assembly clearance: Component clearance
-Default clearance zone 1 mm; 0 hard, 0 containment, 41 touching, 8 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 51 touching, 7 soft
 
 Object 1                                         Object 2                                         Interference  Distance Penetration  Volume mm³  Status
 Feeder frame                                     Steel frame                                      touching         0.000       0.000         0.0  New
 Feeder frame                                     Water nozzle                                     touching         0.000       0.000         0.0  New
 Feeder frame                                     Extruder motor                                   touching         0.000       0.000         0.0  New
 Feeder frame                                     Tensioner motor                                  touching         0.000       0.000         0.0  New
+Feeder frame                                     MGN12H block                                     touching         0.000       0.000         0.0  New
 Steel frame                                      Wire guide (left arm)                            touching         0.000       0.000         0.0  New
 Steel frame                                      Wire guide (bottom arm)                          touching         0.000       0.000         0.0  New
 Steel frame                                      Ceramic bearing (bottom left)                    touching         0.000       0.000         0.0  New
 Steel frame                                      Ceramic bearing (bottom right, lower wire guide) touching         0.000       0.000         0.0  New
-X carriage                                       MGN12H block                                     touching         0.000       0.000         0.0  New
+Steel frame                                      Spacer (behind the bottom-left bearing)          touching         0.000       0.000         0.0  New
 Y bearing + motor holder (aluminium)             Y front bearing 698                              touching         0.000       0.000         0.0  New
 Y bearing + motor holder (aluminium)             Y motor                                          touching         0.000       0.000         0.0  New
 Y bearing + motor holder (aluminium)             Y rail 4040                                      touching         0.000       0.000         0.0  New
@@ -22,7 +23,17 @@ Y rear bearing holder                            Y rear bearing 698             
 Y rear bearing holder                            Y rail 4040                                      touching         0.000       0.000         0.0  New
 MGN12 rail                                       MGN12H block                                     touching         0.000       0.000         0.0  New
 MGN12 rail                                       X beam                                           touching         0.000       0.000         0.0  New
+X motor support (on top of the X beam)           X bearing holder left                            touching         0.000       0.000         0.0  New
+X motor support (on top of the X beam)           X motor                                          touching         0.000       0.000         0.0  New
 X bearing holder left                            Z upright left                                   touching         0.000       0.000         0.0  New
+X bearing holder right                           Z upright right                                  touching         0.000       0.000         0.0  New
+X lead screw (behind the beam)                   X pulley 60T (lead screw)                        touching         0.000       0.000         0.0  New
+X motor                                          X pulley 20T (motor)                             touching         0.000       0.000         0.0  New
+Y carriage (simplified)                          Corner brace (front left)                        touching         0.000       0.000         0.0  New
+Y carriage (simplified)                          Corner brace (front right)                       touching         0.000       0.000         0.0  New
+Y carriage (simplified)                          Corner brace (back right)                        touching         0.000       0.000         0.0  New
+Y carriage (simplified)                          Corner brace (back left)                         touching         0.000       0.000         0.0  New
+Y carriage (simplified)                          Y rail 4040                                      touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)                  Fixture plate                                    touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)                  Corner brace (front left)                        touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)                  Corner brace (front right)                       touching         0.000       0.000         0.0  New
@@ -36,7 +47,6 @@ Water tank (acrylic, laser cut) 4                Corner brace (front left)      
 Water tank (acrylic, laser cut) 4                Corner brace (back left)                         touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 5                Corner brace (front right)                       touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 5                Corner brace (back right)                        touching         0.000       0.000         0.0  New
-Front panel                                      Label inlay                                      touching         0.000       0.000         0.0  New
 Y rail 4040                                      Base crossbar front                              touching         0.000       0.000         0.0  New
 Y rail 4040                                      Base crossbar rear                               touching         0.000       0.000         0.0  New
 Z upright left                                   Top bar                                          touching         0.000       0.000         0.0  New
@@ -44,10 +54,9 @@ Z upright left                                   X beam                         
 Z upright right                                  Top bar                                          touching         0.000       0.000         0.0  New
 Z upright right                                  X beam                                           touching         0.000       0.000         0.0  New
 X bearing holder right                           X lead screw (behind the beam)                   soft             0.250       0.000         0.0  New
-Feeder frame                                     X carriage                                       soft             1.000       0.000         0.0  New
-X motor support (on top of the X beam)           X bearing holder left                            soft             1.000       0.000         0.0  New
+X bearing holder left                            X lead screw (behind the beam)                   soft             0.250       0.000         0.0  New
+X pulley 60T (lead screw)                        X beam                                           soft             0.900       0.000         0.0  New
 Water tank (acrylic, laser cut) 2                Fixture plate                                    soft             1.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 3                Fixture plate                                    soft             1.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 4                Fixture plate                                    soft             1.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 5                Fixture plate                                    soft             1.000       0.000         0.0  New
-Front panel                                      RJ45 plug                                        soft             1.000       0.000         0.0  New

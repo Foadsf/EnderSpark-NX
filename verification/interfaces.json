@@ -1,0 +1,1933 @@
+{
+ "pairs": [
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "gap": 0.0
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Water nozzle",
+   "gap": 0.0
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Extruder motor",
+   "gap": 0.0
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Tensioner motor",
+   "gap": 0.0
+  },
+  {
+   "a": "Feeder frame",
+   "b": "MGN12H block",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom left)",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom right, lower wire guide)",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "Spacer (behind the bottom-left bearing)",
+   "gap": 0.0
+  },
+  {
+   "a": "Steel frame",
+   "b": "MGN12H block",
+   "gap": 4.0
+  },
+  {
+   "a": "Wire guide (bottom arm)",
+   "b": "Fixture plate",
+   "gap": 2.0
+  },
+  {
+   "a": "Ceramic bearing (bottom left)",
+   "b": "Spacer (behind the bottom-left bearing)",
+   "gap": 4.0
+  },
+  {
+   "a": "Spacer (behind the bottom-left bearing)",
+   "b": "Fixture plate",
+   "gap": 4.0
+  },
+  {
+   "a": "Extruder motor",
+   "b": "MGN12H block",
+   "gap": 2.85
+  },
+  {
+   "a": "Tensioner motor",
+   "b": "MGN12H block",
+   "gap": 2.85
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y front bearing 698",
+   "gap": 0.0
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "gap": 0.0
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y pulley 60T (lead screw)",
+   "gap": 4.0
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y rail 4040",
+   "gap": 0.0
+  },
+  {
+   "a": "Y front bearing 698",
+   "b": "Y pulley 60T (lead screw)",
+   "gap": 4.0
+  },
+  {
+   "a": "Y front bearing 698",
+   "b": "Y lead screw",
+   "gap": 0.0
+  },
+  {
+   "a": "Y front bearing 698",
+   "b": "Y rail 4040",
+   "gap": 4.5
+  },
+  {
+   "a": "Y motor",
+   "b": "Y pulley 20T (motor)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y pulley 60T (lead screw)",
+   "b": "Y lead screw",
+   "gap": 0.0
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y nut",
+   "gap": 0.0
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y rear bearing holder",
+   "gap": 2.0
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y rear bearing 698",
+   "gap": 0.0
+  },
+  {
+   "a": "Y nut",
+   "b": "Y carriage (simplified)",
+   "gap": 3.014
+  },
+  {
+   "a": "Y nut",
+   "b": "Y rail 4040",
+   "gap": 5.0
+  },
+  {
+   "a": "Y rear bearing holder",
+   "b": "Y rear bearing 698",
+   "gap": 0.0
+  },
+  {
+   "a": "Y rear bearing holder",
+   "b": "Y rail 4040",
+   "gap": 0.0
+  },
+  {
+   "a": "Y rear bearing 698",
+   "b": "Y rail 4040",
+   "gap": 4.61
+  },
+  {
+   "a": "MGN12 rail",
+   "b": "MGN12H block",
+   "gap": 0.0
+  },
+  {
+   "a": "MGN12 rail",
+   "b": "X beam",
+   "gap": 0.0
+  },
+  {
+   "a": "MGN12H block",
+   "b": "X beam",
+   "gap": 3.0
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X bearing holder left",
+   "gap": 0.0
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X motor",
+   "gap": 0.0
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X pulley 20T (motor)",
+   "gap": 4.031
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X pulley 60T (lead screw)",
+   "gap": 3.725
+  },
+  {
+   "a": "X bearing holder left",
+   "b": "X lead screw (behind the beam)",
+   "gap": 0.25
+  },
+  {
+   "a": "X bearing holder left",
+   "b": "Z upright left",
+   "gap": 0.0
+  },
+  {
+   "a": "X bearing holder right",
+   "b": "X lead screw (behind the beam)",
+   "gap": 0.25
+  },
+  {
+   "a": "X bearing holder right",
+   "b": "Z upright right",
+   "gap": 0.0
+  },
+  {
+   "a": "X lead screw (behind the beam)",
+   "b": "X nut",
+   "gap": 0.0
+  },
+  {
+   "a": "X lead screw (behind the beam)",
+   "b": "X pulley 60T (lead screw)",
+   "gap": 0.0
+  },
+  {
+   "a": "X motor",
+   "b": "X pulley 20T (motor)",
+   "gap": 0.0
+  },
+  {
+   "a": "X pulley 60T (lead screw)",
+   "b": "X beam",
+   "gap": 0.9
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Water tank (acrylic, laser cut)",
+   "gap": 5.0
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Corner brace (front left)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Corner brace (front right)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Corner brace (back right)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Corner brace (back left)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y carriage (simplified)",
+   "b": "Y rail 4040",
+   "gap": 0.0
+  },
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Fixture plate",
+   "gap": 0.0
+  },
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Corner brace (front left)",
+   "gap": 0.0
+  },
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Corner brace (front right)",
+   "gap": 0.0
+  },
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Corner brace (back right)",
+   "gap": 0.0
+  },
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Corner brace (back left)",
+   "gap": 0.0
+  },
+  {
+   "a": "Y rail 4040",
+   "b": "Base crossbar front",
+   "gap": 0.0
+  },
+  {
+   "a": "Y rail 4040",
+   "b": "Base crossbar rear",
+   "gap": 0.0
+  },
+  {
+   "a": "Z upright left",
+   "b": "Top bar",
+   "gap": 0.0
+  },
+  {
+   "a": "Z upright left",
+   "b": "X beam",
+   "gap": 0.0
+  },
+  {
+   "a": "Z upright right",
+   "b": "Top bar",
+   "gap": 0.0
+  },
+  {
+   "a": "Z upright right",
+   "b": "X beam",
+   "gap": 0.0
+  }
+ ],
+ "hole_pairs": [
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 1.6,
+   "rb": 5.0,
+   "lateral": 1.118,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 1.6,
+   "rb": 1.25,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 1.6,
+   "rb": 1.25,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -33.5,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 2.0,
+   "rb": 2.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -23.5,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 1.6,
+   "rb": 1.25,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -3.0,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 2.0,
+   "rb": 2.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    17.5,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Steel frame",
+   "ra": 1.6,
+   "rb": 1.25,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    32.4,
+    -23.0,
+    233.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Extruder motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -52.5,
+    -23.0,
+    272.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Extruder motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -21.5,
+    -23.0,
+    272.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Extruder motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -52.5,
+    -23.0,
+    303.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Extruder motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -21.5,
+    -23.0,
+    303.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Tensioner motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    23.0,
+    -23.0,
+    272.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Tensioner motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    54.0,
+    -23.0,
+    272.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Tensioner motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    23.0,
+    -23.0,
+    303.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "Tensioner motor",
+   "ra": 1.75,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    54.0,
+    -23.0,
+    303.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "MGN12H block",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -10.0,
+    -23.0,
+    240.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "MGN12H block",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -10.0,
+    -23.0,
+    260.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "MGN12H block",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    10.0,
+    -23.0,
+    240.0
+   ]
+  },
+  {
+   "a": "Feeder frame",
+   "b": "MGN12H block",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    10.0,
+    -23.0,
+    260.0
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.121,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    191.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.915,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    191.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    191.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    191.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.915,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    206.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.121,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    206.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    206.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (left arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    206.75
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.915,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -0.6,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.121,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -0.6,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -0.6,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -0.6,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.121,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    14.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 3.0,
+   "lateral": 2.915,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    14.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    14.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Wire guide (bottom arm)",
+   "ra": 1.25,
+   "rb": 1.6,
+   "lateral": 1.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    14.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom left)",
+   "ra": 4.0,
+   "rb": 2.5,
+   "lateral": 2.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -55.5,
+    -27.0,
+    142.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom left)",
+   "ra": 2.5,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    144.0
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom right, lower wire guide)",
+   "ra": 5.0,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    42.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Ceramic bearing (bottom right, lower wire guide)",
+   "ra": 2.5,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    42.4,
+    -27.0,
+    143.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Spacer (behind the bottom-left bearing)",
+   "ra": 4.0,
+   "rb": 2.5,
+   "lateral": 2.5,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -55.5,
+    -27.0,
+    142.5
+   ]
+  },
+  {
+   "a": "Steel frame",
+   "b": "Spacer (behind the bottom-left bearing)",
+   "ra": 2.5,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -53.5,
+    -27.0,
+    144.0
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 4.0,
+   "rb": 1.5,
+   "lateral": 0.53,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    70.95,
+    -190.0,
+    55.83
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 4.0,
+   "rb": 1.5,
+   "lateral": 0.65,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    70.95,
+    -190.0,
+    24.0
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 1.35,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    70.42,
+    -190.0,
+    23.16
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 1.974,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    71.77,
+    -190.0,
+    53.96
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 1.855,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    69.08,
+    -190.0,
+    56.65
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.085,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    39.62,
+    -190.0,
+    24.5
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 2.787,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    42.31,
+    -190.0,
+    55.21
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 2.618,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    36.93,
+    -190.0,
+    55.21
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -10.0,
+    -190.0,
+    50.0
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -10.0,
+    -190.0,
+    30.0
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    10.0,
+    -190.0,
+    30.0
+   ]
+  },
+  {
+   "a": "Y bearing + motor holder (aluminium)",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    10.0,
+    -190.0,
+    50.0
+   ]
+  },
+  {
+   "a": "Y front bearing 698",
+   "b": "Y lead screw",
+   "ra": 4.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -190.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y motor",
+   "b": "Y pulley 20T (motor)",
+   "ra": 2.5,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    55.03,
+    -192.0,
+    40.0
+   ]
+  },
+  {
+   "a": "Y pulley 60T (lead screw)",
+   "b": "Y lead screw",
+   "ra": 4.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -200.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y nut",
+   "ra": 4.0,
+   "rb": 3.6,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -205.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y nut",
+   "ra": 4.0,
+   "rb": 6.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -205.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y rear bearing holder",
+   "ra": 4.0,
+   "rb": 6.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -205.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y lead screw",
+   "b": "Y rear bearing 698",
+   "ra": 4.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "at": [
+    0.0,
+    -205.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y rear bearing holder",
+   "b": "Y rear bearing 698",
+   "ra": 6.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -0.0,
+    191.0,
+    74.0
+   ]
+  },
+  {
+   "a": "Y rear bearing holder",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    10.0,
+    197.0,
+    50.0
+   ]
+  },
+  {
+   "a": "Y rear bearing holder",
+   "b": "Y rail 4040",
+   "ra": 2.6,
+   "rb": 2.1,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "at": [
+    -10.0,
+    197.0,
+    50.0
+   ]
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.08,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "at": [
+    -110.0,
+    80.56,
+    284.44
+   ]
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.08,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "at": [
+    -110.0,
+    80.56,
+    315.56
+   ]
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.08,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "at": [
+    -110.0,
+    49.44,
+    284.44
+   ]
+  },
+  {
+   "a": "X motor support (on top of the X beam)",
+   "b": "X motor",
+   "ra": 1.6,
+   "rb": 1.5,
+   "lateral": 0.08,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "at": [
+    -110.0,
+    49.44,
+    315.56
+   ]
+  },
+  {
+   "a": "X bearing holder left",
+   "b": "X lead screw (behind the beam)",
+   "ra": 4.25,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "at": [
+    -157.0,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X bearing holder left",
+   "b": "X lead screw (behind the beam)",
+   "ra": 6.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "at": [
+    -156.0,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X bearing holder right",
+   "b": "X lead screw (behind the beam)",
+   "ra": 4.25,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "at": [
+    158.5,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X bearing holder right",
+   "b": "X lead screw (behind the beam)",
+   "ra": 6.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "at": [
+    159.5,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X lead screw (behind the beam)",
+   "b": "X nut",
+   "ra": 4.0,
+   "rb": 3.6,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "at": [
+    -175.0,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X lead screw (behind the beam)",
+   "b": "X nut",
+   "ra": 4.0,
+   "rb": 6.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "at": [
+    -175.0,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X lead screw (behind the beam)",
+   "b": "X pulley 60T (lead screw)",
+   "ra": 4.0,
+   "rb": 4.0,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "at": [
+    -175.0,
+    30.0,
+    250.0
+   ]
+  },
+  {
+   "a": "X motor",
+   "b": "X pulley 20T (motor)",
+   "ra": 2.5,
+   "rb": 2.5,
+   "lateral": 0.0,
+   "axial_gap": 0.0,
+   "axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "at": [
+    -107.0,
+    65.0,
+    300.0
+   ]
+  }
+ ],
+ "interferences_home": [],
+ "travel": [
+  {
+   "joint": "MGN12H block",
+   "type": "prismatic_x",
+   "offset_mm": -50.0,
+   "moved": 12,
+   "interferences": [],
+   "free_travel": {
+    "free_mm": 51.9,
+    "stopped_by": [
+     {
+      "a": "Wire guide (left arm)",
+      "b": "Water tank (acrylic, laser cut)",
+      "volume": 4.78
+     }
+    ]
+   }
+  },
+  {
+   "joint": "MGN12H block",
+   "type": "prismatic_x",
+   "offset_mm": 50.0,
+   "moved": 12,
+   "interferences": [],
+   "free_travel": {
+    "free_mm": 60.3,
+    "stopped_by": [
+     {
+      "a": "Water nozzle",
+      "b": "Water tank (acrylic, laser cut)",
+      "volume": 2.95
+     }
+    ]
+   }
+  },
+  {
+   "joint": "Y carriage (simplified)",
+   "type": "prismatic_y",
+   "offset_mm": -60.0,
+   "moved": 8,
+   "interferences": [],
+   "free_travel": {
+    "free_mm": 90.0,
+    "stopped_by": [
+     {
+      "a": "Y carriage (simplified)",
+      "b": "Y bearing + motor holder (aluminium)",
+      "volume": 25.42
+     }
+    ]
+   }
+  },
+  {
+   "joint": "Y carriage (simplified)",
+   "type": "prismatic_y",
+   "offset_mm": 60.0,
+   "moved": 8,
+   "interferences": [],
+   "free_travel": {
+    "free_mm": 70.0,
+    "stopped_by": [
+     {
+      "a": "Water tank (acrylic, laser cut)",
+      "b": "Water nozzle",
+      "volume": 11.67
+     }
+    ]
+   }
+  }
+ ],
+ "interference_control_ok": true,
+ "interferences_unmeasured": [
+  {
+   "a": "Water tank (acrylic, laser cut)",
+   "b": "Corner brace (front right)"
+  }
+ ],
+ "nearest": {
+  "Feeder frame": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Steel frame": {
+   "gap": 0.0,
+   "to": "Feeder frame"
+  },
+  "Water nozzle": {
+   "gap": 0.0,
+   "to": "Feeder frame"
+  },
+  "Wire guide (left arm)": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Wire guide (bottom arm)": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Ceramic bearing (bottom left)": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Ceramic bearing (bottom right, lower wire guide)": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Spacer (behind the bottom-left bearing)": {
+   "gap": 0.0,
+   "to": "Steel frame"
+  },
+  "Extruder motor": {
+   "gap": 0.0,
+   "to": "Feeder frame"
+  },
+  "Tensioner motor": {
+   "gap": 0.0,
+   "to": "Feeder frame"
+  },
+  "Y bearing + motor holder (aluminium)": {
+   "gap": 0.0,
+   "to": "Y motor"
+  },
+  "Y front bearing 698": {
+   "gap": 0.0,
+   "to": "Y lead screw"
+  },
+  "Y motor": {
+   "gap": 0.0,
+   "to": "Y bearing + motor holder (aluminium)"
+  },
+  "Y pulley 60T (lead screw)": {
+   "gap": 0.0,
+   "to": "Y lead screw"
+  },
+  "Y pulley 20T (motor)": {
+   "gap": 0.0,
+   "to": "Y motor"
+  },
+  "Y lead screw": {
+   "gap": 0.0,
+   "to": "Y nut"
+  },
+  "Y nut": {
+   "gap": 0.0,
+   "to": "Y lead screw"
+  },
+  "Y rear bearing holder": {
+   "gap": 0.0,
+   "to": "Y rear bearing 698"
+  },
+  "Y rear bearing 698": {
+   "gap": 0.0,
+   "to": "Y rear bearing holder"
+  },
+  "MGN12 rail": {
+   "gap": 0.0,
+   "to": "MGN12H block"
+  },
+  "MGN12H block": {
+   "gap": 0.0,
+   "to": "MGN12 rail"
+  },
+  "X motor support (on top of the X beam)": {
+   "gap": 0.0,
+   "to": "X motor"
+  },
+  "X bearing holder left": {
+   "gap": 0.0,
+   "to": "X motor support (on top of the X beam)"
+  },
+  "X bearing holder right": {
+   "gap": 0.0,
+   "to": "Z upright right"
+  },
+  "X lead screw (behind the beam)": {
+   "gap": 0.0,
+   "to": "X nut"
+  },
+  "X nut": {
+   "gap": 0.0,
+   "to": "X lead screw (behind the beam)"
+  },
+  "X motor": {
+   "gap": 0.0,
+   "to": "X motor support (on top of the X beam)"
+  },
+  "X pulley 20T (motor)": {
+   "gap": 0.0,
+   "to": "X motor"
+  },
+  "X pulley 60T (lead screw)": {
+   "gap": 0.0,
+   "to": "X lead screw (behind the beam)"
+  },
+  "Y carriage (simplified)": {
+   "gap": 0.0,
+   "to": "Corner brace (front left)"
+  },
+  "Water tank (acrylic, laser cut)": {
+   "gap": 0.0,
+   "to": "Fixture plate"
+  },
+  "Fixture plate": {
+   "gap": 0.0,
+   "to": "Water tank (acrylic, laser cut)"
+  },
+  "Corner brace (front left)": {
+   "gap": 0.0,
+   "to": "Y carriage (simplified)"
+  },
+  "Corner brace (front right)": {
+   "gap": 0.0,
+   "to": "Y carriage (simplified)"
+  },
+  "Corner brace (back right)": {
+   "gap": 0.0,
+   "to": "Y carriage (simplified)"
+  },
+  "Corner brace (back left)": {
+   "gap": 0.0,
+   "to": "Y carriage (simplified)"
+  },
+  "Y rail 4040": {
+   "gap": 0.0,
+   "to": "Y bearing + motor holder (aluminium)"
+  },
+  "Base crossbar front": {
+   "gap": 0.0,
+   "to": "Y rail 4040"
+  },
+  "Base crossbar rear": {
+   "gap": 0.0,
+   "to": "Y rail 4040"
+  },
+  "Z upright left": {
+   "gap": 0.0,
+   "to": "Top bar"
+  },
+  "Z upright right": {
+   "gap": 0.0,
+   "to": "Top bar"
+  },
+  "Top bar": {
+   "gap": 0.0,
+   "to": "Z upright left"
+  },
+  "X beam": {
+   "gap": 0.0,
+   "to": "MGN12 rail"
+  }
+ }
+}

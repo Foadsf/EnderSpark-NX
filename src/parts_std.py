@@ -40,7 +40,7 @@ define(G, "nema_shaft_l", 24, "NEMA 17 shaft length")
 define(G, "nema_pilot_d", 22, "NEMA 17 pilot diameter")
 define(G, "nema_pilot_h", 2, "NEMA 17 pilot height")
 define(G, "t8_d", 8, "T8 lead screw diameter (2 mm lead)")
-define(G, "t8_l_x", 300, "X lead screw length")
+define(G, "t8_l_x", 350, "X lead screw length (upstream gives none: reaches both X holders' bearings, x -160..+165)")
 define(G, "t8_l_y", 400, "Y lead screw length (upstream gives none: spans the bearings at both Y-rail ends, 381 mm apart)")
 define(G, "gt2_60_od", 38.2, "GT2 60T pulley outside diameter")
 define(G, "gt2_20_od", 16, "GT2 20T pulley outside diameter")
@@ -63,6 +63,18 @@ define(G, "en_upright_l", 420, "Ender-3 V2 Z uprights (2040) length, nominal")
 define(G, "en_top_l", 350, "Ender-3 V2 top bar (2020) length, nominal")
 define(G, "en_xbeam_l", 330, "Ender-3 V2 X beam (2020) length, nominal")
 define(G, "en_slot_bore", 4.2, "Extrusion centre bore (M5 tap)")
+# Y carriage: not in upstream's files (the Ender-3 V2's own bed carriage carries the tank). A simplified stand-in
+# so the tank has a load path: plate under the tank's corner-brace feet, runners on the 4040 rail's sides, and a
+# bracket to the Y nut. Origin: plate top centre.
+define(G, "yc_plate", 260, "Y carriage plate side (covers the tank's corner-brace feet)")
+define(G, "yc_t", 4, "Y carriage plate thickness")
+define(G, "yc_run_x", 20, "Y carriage runner inner face from the rail centre (4040 half width)")
+define(G, "yc_run_w", 10, "Y carriage runner thickness")
+define(G, "yc_run_l", 200, "Y carriage runner length (Y)")
+define(G, "yc_run_h", 71, "Y carriage runner depth below the plate (down the rail's sides)")
+define(G, "yc_br_y", -20, "Y nut bracket centre Y (the Y nut's position when the carriage is centred)")
+define(G, "yc_br_w", 20, "Y nut bracket width and length")
+define(G, "yc_br_h", 25, "Y nut bracket depth below the plate")
 
 
 def tr8_nut():
@@ -206,6 +218,32 @@ def extrusion(name, pn, label, w, h, alias):
     return _simple("parts/frame", name, label, pn, label + " (nominal length)", "aluminium 6063-T5", 2700, b)
 
 
+def y_carriage():
+    """Simplified Y carriage (stand-in for the Ender-3 V2 bed carriage, which upstream does not supply)."""
+    doc, body = B.new_part("parts/frame", "ES_FR_926_YCarriage", "Y carriage (simplified)",
+                           {"PartNumber": "ES-FR-926", "Description": "Y carriage, simplified stand-in for the Ender-3 V2 "
+                            "bed carriage: plate, rail runners, Y nut bracket", "Make": "buy",
+                            "Model": "simplified envelope for assembly, load path and clearance"})
+    B.material(body, "aluminium", 2700, "purchased (Ender-3 V2)")
+    p, t = B.val("yc_plate"), B.val("yc_t")
+    s = B.sketch(body, B.XY, "PlateSketch")
+    B.rect(s, (-p / 2, f"-{x('yc_plate')} / 2"), (-p / 2, f"-{x('yc_plate')} / 2"), (p, x("yc_plate")), (p, x("yc_plate")))
+    B.pad(body, s, (t, x("yc_t")), "Plate", reversed_=True)
+    s = B.sketch(body, B.XY, "RunnerSketch", offset=V(0, 0, -t))
+    ri, rw, rl = B.val("yc_run_x"), B.val("yc_run_w"), B.val("yc_run_l")
+    for sx in (-1, 1):
+        x0 = ri if sx > 0 else -ri - rw
+        e0 = x("yc_run_x") if sx > 0 else f"-{x('yc_run_x')} - {x('yc_run_w')}"
+        B.rect(s, (x0, e0), (-rl / 2, f"-{x('yc_run_l')} / 2"), (rw, x("yc_run_w")), (rl, x("yc_run_l")))
+    B.pad(body, s, (B.val("yc_run_h"), x("yc_run_h")), "Runners", reversed_=True)
+    s = B.sketch(body, B.XY, "BracketSketch", offset=V(0, 0, -t))
+    bw, by_ = B.val("yc_br_w"), B.val("yc_br_y")
+    B.rect(s, (-bw / 2, f"-{x('yc_br_w')} / 2"), (by_ - bw / 2, f"{x('yc_br_y')} - {x('yc_br_w')} / 2"),
+           (bw, x("yc_br_w")), (bw, x("yc_br_w")))
+    B.pad(body, s, (B.val("yc_br_h"), x("yc_br_h")), "NutBracket", reversed_=True)
+    return B.finish(doc, body, None)
+
+
 def std_parts():
     out = [mgn_rail(), mgn_block(), nema17(),
            leadscrew("ES_PP_905_LeadScrewX", "ES-PP-905", "t8_l_x"),
@@ -225,4 +263,4 @@ def std_parts():
     return {"part": "std_parts", "pass": all("exception" not in r for r in out), "built": [r["part"] for r in out]}
 
 
-BUILD = [tr8_nut, std_parts]
+BUILD = [tr8_nut, std_parts, y_carriage]

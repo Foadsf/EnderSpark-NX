@@ -1,28 +1,19 @@
 unit schema Internal
-STEP sheetmetal True 
-PMI ES_YA_204_YBearingMotorHolderAlu 10 
-PMI ES_YA_201_YBearingHolder 7 
-PMI ES_HD_105_XBearingHolderL 7 
-PMI ES_HD_107_WaterNozzle 5 
-PMI ES_HD_108_WireGuide 6 
-PMI ES_HD_101_SteelFrame 7 
-STEP pmi True 
-release ES-YA-204 A all files match 
-release ES-YA-201 A all files match 
-release ES-HD-105 A all files match 
-release ES-HD-107 A all files match 
-release ES-HD-108 A all files match 
-release ES-HD-101 A all files match 
-STEP plm True 
-ECO-002 {'min_wall_mm': None, 'findings': {}} {'min_wall_mm': 0.121, 'findings': {'MIN_WALL_THICKNESS:ERROR': 2, 'SHARP_INTERNAL_CORNERS:ERROR': 2}} {'min_wall_mm': None, 'findings': {}} {'solids': 1, 'valid': True, 'volume': 18761.3, 'errors': []}
-STEP eco002 True 
-display before {'scene_mm': [504.1, 412.0, 460.0]}
-display ES_AS_000_Machine {'scene_mm': [497.1, 412.0, 460.0]}
+clearance ES_AS_100_Head clearance rules []
+clearance ES_AS_200_YAxis clearance rules ['Link005|Link006=exclude']
+clearance ES_AS_300_XDrive clearance rules ['Link005|Link006=exclude']
+clearance ES_AS_400_Tank clearance rules ['Link001|Link002=exclude', 'Link001|Link003=exclude', 'Link001|Link004=exclude', 'Link001|Link005=exclude', 'Link002|Link003=exclude', 'Link002|Link004=exclude', 'Link002|Link005=exclude', 'Link003|Link004=exclude', 'Link003|Link005=exclude', 'Link004|Link005=exclude']
+clearance ES_AS_500_EBox clearance rules []
+clearance ES_AS_900_Ender3V2Frame clearance rules []
+clearance Component clearance rules ['Link015|Link016=exclude', 'Link024|Link025=exclude', 'Link030|Link031=exclude', 'Link030|Link032=exclude', 'Link030|Link033=exclude', 'Link030|Link034=exclude', 'Link031|Link032=exclude', 'Link031|Link033=exclude', 'Link031|Link034=exclude', 'Link032|Link033=exclude', 'Link032|Link034=exclude', 'Link033|Link034=exclude']
+STEP assemblies True 
+display before {'scene_mm': [370.0, 412.0, 460.0]}
+display ES_AS_000_Machine {'scene_mm': [370.0, 412.0, 460.0]}
 display ES_AS_100_Head {'scene_mm': [126.1, 178.0, 66.4]}
 display ES_AS_200_YAxis {'scene_mm': [102.7, 412.0, 93.1]}
-display ES_AS_300_XDrive {'scene_mm': [332.5, 113.0, 311.0]}
-display ES_AS_400_Tank {'scene_mm': [251.7, 250.6, 110.0]}
+display ES_AS_300_XDrive {'scene_mm': [352.0, 112.0, 321.2]}
+display ES_AS_400_Tank {'scene_mm': [260.0, 260.0, 185.0]}
 display ES_AS_500_EBox {'scene_mm': [75.0, 91.0, 11.0]}
-display ES_AS_900_Ender3V2Frame {'scene_mm': [370.0, 388.5, 460.0]}
+display ES_AS_900_Ender3V2Frame {'scene_mm': [370.0, 388.6, 460.0]}
 STEP display True 
 STEP exports True 

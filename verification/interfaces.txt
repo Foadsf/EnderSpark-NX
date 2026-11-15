@@ -1,0 +1,132 @@
+Interface probe of the machine assembly (layout.py placements, export/step shapes)
+
+Nearest neighbour of each component (gap mm):
+      0.000  Feeder frame  ->  Steel frame
+      0.000  Steel frame  ->  Feeder frame
+      0.000  Water nozzle  ->  Feeder frame
+      0.000  Wire guide (left arm)  ->  Steel frame
+      0.000  Wire guide (bottom arm)  ->  Steel frame
+      0.000  Ceramic bearing (bottom left)  ->  Steel frame
+      0.000  Ceramic bearing (bottom right, lower wire guide)  ->  Steel frame
+      0.000  Spacer (behind the bottom-left bearing)  ->  Steel frame
+      0.000  Extruder motor  ->  Feeder frame
+      0.000  Tensioner motor  ->  Feeder frame
+      0.000  Y bearing + motor holder (aluminium)  ->  Y motor
+      0.000  Y front bearing 698  ->  Y lead screw
+      0.000  Y motor  ->  Y bearing + motor holder (aluminium)
+      0.000  Y pulley 60T (lead screw)  ->  Y lead screw
+      0.000  Y pulley 20T (motor)  ->  Y motor
+      0.000  Y lead screw  ->  Y nut
+      0.000  Y nut  ->  Y lead screw
+      0.000  Y rear bearing holder  ->  Y rear bearing 698
+      0.000  Y rear bearing 698  ->  Y rear bearing holder
+      0.000  MGN12 rail  ->  MGN12H block
+      0.000  MGN12H block  ->  MGN12 rail
+      0.000  X motor support (on top of the X beam)  ->  X motor
+      0.000  X bearing holder left  ->  X motor support (on top of the X beam)
+      0.000  X bearing holder right  ->  Z upright right
+      0.000  X lead screw (behind the beam)  ->  X nut
+      0.000  X nut  ->  X lead screw (behind the beam)
+      0.000  X motor  ->  X motor support (on top of the X beam)
+      0.000  X pulley 20T (motor)  ->  X motor
+      0.000  X pulley 60T (lead screw)  ->  X lead screw (behind the beam)
+      0.000  Y carriage (simplified)  ->  Corner brace (front left)
+      0.000  Water tank (acrylic, laser cut)  ->  Fixture plate
+      0.000  Fixture plate  ->  Water tank (acrylic, laser cut)
+      0.000  Corner brace (front left)  ->  Y carriage (simplified)
+      0.000  Corner brace (front right)  ->  Y carriage (simplified)
+      0.000  Corner brace (back right)  ->  Y carriage (simplified)
+      0.000  Corner brace (back left)  ->  Y carriage (simplified)
+      0.000  Y rail 4040  ->  Y bearing + motor holder (aluminium)
+      0.000  Base crossbar front  ->  Y rail 4040
+      0.000  Base crossbar rear  ->  Y rail 4040
+      0.000  Z upright left  ->  Top bar
+      0.000  Z upright right  ->  Top bar
+      0.000  Top bar  ->  Z upright left
+      0.000  X beam  ->  MGN12 rail
+
+Near-coaxial holes across components (lateral misalignment, axial gap, radii):
+  lat  2.915  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 191.75]
+  lat  2.915  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 206.75]
+  lat  2.915  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (bottom arm)  at [-0.6, -27.0, 143.5]
+  lat  2.915  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (bottom arm)  at [14.4, -27.0, 143.5]
+  lat  2.787  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [42.31, -190.0, 55.21]
+  lat  2.618  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [36.93, -190.0, 55.21]
+  lat  2.500  gap  0.000  r 4.0/2.5  Steel frame  <->  Ceramic bearing (bottom left)  at [-55.5, -27.0, 142.5]
+  lat  2.500  gap  0.000  r 4.0/2.5  Steel frame  <->  Spacer (behind the bottom-left bearing)  at [-55.5, -27.0, 142.5]
+  lat  2.121  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 191.75]
+  lat  2.121  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 206.75]
+  lat  2.121  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (bottom arm)  at [-0.6, -27.0, 143.5]
+  lat  2.121  gap  0.000  r 1.25/3.0  Steel frame  <->  Wire guide (bottom arm)  at [14.4, -27.0, 143.5]
+  lat  1.974  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [71.77, -190.0, 53.96]
+  lat  1.855  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [69.08, -190.0, 56.65]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 191.75]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 191.75]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 206.75]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (left arm)  at [-53.5, -27.0, 206.75]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (bottom arm)  at [-0.6, -27.0, 143.5]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (bottom arm)  at [-0.6, -27.0, 143.5]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (bottom arm)  at [14.4, -27.0, 143.5]
+  lat  1.500  gap  0.000  r 1.25/1.6  Steel frame  <->  Wire guide (bottom arm)  at [14.4, -27.0, 143.5]
+  lat  1.350  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [70.42, -190.0, 23.16]
+  lat  1.118  gap  0.000  r 1.6/5.0  Feeder frame  <->  Steel frame  at [-53.5, -23.0, 233.0]
+  lat  0.650  gap  0.000  r 4.0/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [70.95, -190.0, 24.0]
+  lat  0.530  gap  0.000  r 4.0/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [70.95, -190.0, 55.83]
+  lat  0.085  gap  0.000  r 1.6/1.5  Y bearing + motor holder (aluminium)  <->  Y motor  at [39.62, -190.0, 24.5]
+  lat  0.080  gap  0.000  r 1.6/1.5  X motor support (on top of the X beam)  <->  X motor  at [-110.0, 80.56, 284.44]
+  lat  0.080  gap  0.000  r 1.6/1.5  X motor support (on top of the X beam)  <->  X motor  at [-110.0, 80.56, 315.56]
+  lat  0.080  gap  0.000  r 1.6/1.5  X motor support (on top of the X beam)  <->  X motor  at [-110.0, 49.44, 284.44]
+  lat  0.080  gap  0.000  r 1.6/1.5  X motor support (on top of the X beam)  <->  X motor  at [-110.0, 49.44, 315.56]
+  lat  0.000  gap  0.000  r 1.6/1.25  Feeder frame  <->  Steel frame  at [-53.5, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 1.6/1.25  Feeder frame  <->  Steel frame  at [-33.5, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 2.0/2.0  Feeder frame  <->  Steel frame  at [-23.5, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 1.6/1.25  Feeder frame  <->  Steel frame  at [-3.0, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 2.0/2.0  Feeder frame  <->  Steel frame  at [17.5, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 1.6/1.25  Feeder frame  <->  Steel frame  at [32.4, -23.0, 233.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Extruder motor  at [-52.5, -23.0, 272.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Extruder motor  at [-21.5, -23.0, 272.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Extruder motor  at [-52.5, -23.0, 303.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Extruder motor  at [-21.5, -23.0, 303.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Tensioner motor  at [23.0, -23.0, 272.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Tensioner motor  at [54.0, -23.0, 272.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Tensioner motor  at [23.0, -23.0, 303.0]
+  lat  0.000  gap  0.000  r 1.75/1.5  Feeder frame  <->  Tensioner motor  at [54.0, -23.0, 303.0]
+  lat  0.000  gap  0.000  r 1.6/1.5  Feeder frame  <->  MGN12H block  at [-10.0, -23.0, 240.0]
+  lat  0.000  gap  0.000  r 1.6/1.5  Feeder frame  <->  MGN12H block  at [-10.0, -23.0, 260.0]
+  lat  0.000  gap  0.000  r 1.6/1.5  Feeder frame  <->  MGN12H block  at [10.0, -23.0, 240.0]
+  lat  0.000  gap  0.000  r 1.6/1.5  Feeder frame  <->  MGN12H block  at [10.0, -23.0, 260.0]
+  lat  0.000  gap  0.000  r 2.5/2.5  Steel frame  <->  Ceramic bearing (bottom left)  at [-53.5, -27.0, 144.0]
+  lat  0.000  gap  0.000  r 5.0/2.5  Steel frame  <->  Ceramic bearing (bottom right, lower wire guide)  at [42.4, -27.0, 143.5]
+  lat  0.000  gap  0.000  r 2.5/2.5  Steel frame  <->  Ceramic bearing (bottom right, lower wire guide)  at [42.4, -27.0, 143.5]
+  lat  0.000  gap  0.000  r 2.5/2.5  Steel frame  <->  Spacer (behind the bottom-left bearing)  at [-53.5, -27.0, 144.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y bearing + motor holder (aluminium)  <->  Y rail 4040  at [-10.0, -190.0, 50.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y bearing + motor holder (aluminium)  <->  Y rail 4040  at [-10.0, -190.0, 30.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y bearing + motor holder (aluminium)  <->  Y rail 4040  at [10.0, -190.0, 30.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y bearing + motor holder (aluminium)  <->  Y rail 4040  at [10.0, -190.0, 50.0]
+  lat  0.000  gap  0.000  r 4.0/4.0  Y front bearing 698  <->  Y lead screw  at [0.0, -190.0, 74.0]
+  lat  0.000  gap  0.000  r 2.5/2.5  Y motor  <->  Y pulley 20T (motor)  at [55.03, -192.0, 40.0]
+  lat  0.000  gap  0.000  r 4.0/4.0  Y pulley 60T (lead screw)  <->  Y lead screw  at [0.0, -200.0, 74.0]
+  lat  0.000  gap  0.000  r 4.0/3.6  Y lead screw  <->  Y nut  at [0.0, -205.0, 74.0]
+  lat  0.000  gap  0.000  r 4.0/6.0  Y lead screw  <->  Y nut  at [0.0, -205.0, 74.0]
+  lat  0.000  gap  0.000  r 4.0/6.0  Y lead screw  <->  Y rear bearing holder  at [0.0, -205.0, 74.0]
+  lat  0.000  gap  0.000  r 4.0/4.0  Y lead screw  <->  Y rear bearing 698  at [0.0, -205.0, 74.0]
+  lat  0.000  gap  0.000  r 6.0/4.0  Y rear bearing holder  <->  Y rear bearing 698  at [-0.0, 191.0, 74.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y rear bearing holder  <->  Y rail 4040  at [10.0, 197.0, 50.0]
+  lat  0.000  gap  0.000  r 2.6/2.1  Y rear bearing holder  <->  Y rail 4040  at [-10.0, 197.0, 50.0]
+  lat  0.000  gap  0.000  r 4.25/4.0  X bearing holder left  <->  X lead screw (behind the beam)  at [-157.0, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 6.0/4.0  X bearing holder left  <->  X lead screw (behind the beam)  at [-156.0, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 4.25/4.0  X bearing holder right  <->  X lead screw (behind the beam)  at [158.5, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 6.0/4.0  X bearing holder right  <->  X lead screw (behind the beam)  at [159.5, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 4.0/3.6  X lead screw (behind the beam)  <->  X nut  at [-175.0, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 4.0/6.0  X lead screw (behind the beam)  <->  X nut  at [-175.0, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 4.0/4.0  X lead screw (behind the beam)  <->  X pulley 60T (lead screw)  at [-175.0, 30.0, 250.0]
+  lat  0.000  gap  0.000  r 2.5/2.5  X motor  <->  X pulley 20T (motor)  at [-107.0, 65.0, 300.0]
+
+Interferences at the modelled position (designed screw/nut overlaps excluded):
+  none
+
+Interferences at the ends of travel:
+  MGN12H block (prismatic_x) -50 mm, 12 components moved: none   | free travel 51.9 mm, stopped by Wire guide (left arm) <-> Water tank (acrylic, laser cut)
+  MGN12H block (prismatic_x) +50 mm, 12 components moved: none   | free travel 60.3 mm, stopped by Water nozzle <-> Water tank (acrylic, laser cut)
+  Y carriage (simplified) (prismatic_y) -60 mm, 8 components moved: none   | free travel 90.0 mm, stopped by Y carriage (simplified) <-> Y bearing + motor holder (aluminium)
+  Y carriage (simplified) (prismatic_y) +60 mm, 8 components moved: none   | free travel 70.0 mm, stopped by Water tank (acrylic, laser cut) <-> Water nozzle
