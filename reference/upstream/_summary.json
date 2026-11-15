@@ -1,0 +1,577 @@
+[
+ {
+  "file": "Parts/Printed parts/Board/aluminium box_text.STEP",
+  "solids": 30,
+  "volume": 29.43,
+  "bbox": {
+   "min": [
+    -60.856,
+    -14.051,
+    1.9
+   ],
+   "max": [
+    -5.018,
+    36.058,
+    2.1
+   ],
+   "size": [
+    55.838,
+    50.109,
+    0.2
+   ]
+  },
+  "faces": 477,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Board/rj45plug.STEP",
+  "solids": 1,
+  "volume": 1923.47,
+  "bbox": {
+   "min": [
+    -14.0,
+    -14.0,
+    -8.0
+   ],
+   "max": [
+    14.0,
+    14.0,
+    3.0
+   ],
+   "size": [
+    28.0,
+    28.0,
+    11.0
+   ]
+  },
+  "faces": 31,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Board/text plate.STEP",
+  "solids": 1,
+  "volume": 6600.04,
+  "bbox": {
+   "min": [
+    -64.0,
+    -17.0,
+    0.0
+   ],
+   "max": [
+    11.0,
+    45.0,
+    1.9
+   ],
+   "size": [
+    75.0,
+    62.0,
+    1.9
+   ]
+  },
+  "faces": 491,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/Tr8x2 nut set.STEP",
+  "solids": 1,
+  "volume": 1464.45,
+  "bbox": {
+   "min": [
+    -9.0,
+    -8.986,
+    -0.9
+   ],
+   "max": [
+    9.0,
+    9.0,
+    9.0
+   ],
+   "size": [
+    18.0,
+    17.986,
+    9.9
+   ]
+  },
+  "faces": 58,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/X motor support.STEP",
+  "solids": 1,
+  "volume": 25443.67,
+  "bbox": {
+   "min": [
+    -3.0,
+    -4.0,
+    -50.0
+   ],
+   "max": [
+    45.0,
+    47.0,
+    5.0
+   ],
+   "size": [
+    48.0,
+    51.0,
+    55.0
+   ]
+  },
+  "faces": 29,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/plastic framev5.STEP",
+  "solids": 1,
+  "volume": 65654.55,
+  "bbox": {
+   "min": [
+    -0.0,
+    90.0,
+    0.0
+   ],
+   "max": [
+    119.5,
+    171.5,
+    8.0
+   ],
+   "size": [
+    119.5,
+    81.5,
+    8.0
+   ]
+  },
+  "faces": 98,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/spacer.STEP",
+  "solids": 1,
+  "volume": 3534.29,
+  "bbox": {
+   "min": [
+    -10.0,
+    -10.0,
+    0.0
+   ],
+   "max": [
+    10.0,
+    10.0,
+    12.0
+   ],
+   "size": [
+    20.0,
+    20.0,
+    12.0
+   ]
+  },
+  "faces": 6,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/water_nozzle.STEP",
+  "solids": 1,
+  "volume": 2901.47,
+  "bbox": {
+   "min": [
+    -8.0,
+    0.0,
+    -15.001
+   ],
+   "max": [
+    8.0,
+    25.0,
+    8.0
+   ],
+   "size": [
+    16.0,
+    25.0,
+    23.001
+   ]
+  },
+  "faces": 131,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/wire guide brass.STEP",
+  "solids": 1,
+  "volume": 1575.15,
+  "bbox": {
+   "min": [
+    0.0,
+    -6.0,
+    0.0
+   ],
+   "max": [
+    24.0,
+    10.0,
+    7.5
+   ],
+   "size": [
+    24.0,
+    16.0,
+    7.5
+   ]
+  },
+  "faces": 36,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/xbearingholder left.STEP",
+  "solids": 1,
+  "volume": 6509.95,
+  "bbox": {
+   "min": [
+    0.0,
+    -0.0,
+    -21.0
+   ],
+   "max": [
+    21.0,
+    40.0,
+    5.5
+   ],
+   "size": [
+    21.0,
+    40.0,
+    26.5
+   ]
+  },
+  "faces": 31,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/xbearingholder right.STEP",
+  "solids": 1,
+  "volume": 4119.79,
+  "bbox": {
+   "min": [
+    -1.0,
+    -0.0,
+    -21.0
+   ],
+   "max": [
+    20.0,
+    20.0,
+    5.5
+   ],
+   "size": [
+    21.0,
+    20.0,
+    26.5
+   ]
+  },
+  "faces": 24,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/xcarriage for v2.STEP",
+  "solids": 1,
+  "volume": 9009.65,
+  "bbox": {
+   "min": [
+    -0.0,
+    -0.0,
+    -34.0
+   ],
+   "max": [
+    50.0,
+    15.0,
+    7.5
+   ],
+   "size": [
+    50.0,
+    15.0,
+    41.5
+   ]
+  },
+  "faces": 19,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/y bearing +motor holder ender 3v2.STEP",
+  "solids": 1,
+  "volume": 22097.68,
+  "bbox": {
+   "min": [
+    -0.0,
+    -20.0,
+    -1.0
+   ],
+   "max": [
+    95.261,
+    47.5,
+    6.0
+   ],
+   "size": [
+    95.261,
+    67.5,
+    7.0
+   ]
+  },
+  "faces": 56,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/y bearing holder b.STEP",
+  "solids": 1,
+  "volume": 6503.77,
+  "bbox": {
+   "min": [
+    -0.0,
+    -0.005,
+    -2.0
+   ],
+   "max": [
+    34.5,
+    40.5,
+    6.0
+   ],
+   "size": [
+    34.5,
+    40.505,
+    8.0
+   ]
+  },
+  "faces": 17,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/y bearing holder ender 3v2.STEP",
+  "solids": 1,
+  "volume": 8897.26,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "max": [
+    40.0,
+    47.5,
+    6.0
+   ],
+   "size": [
+    40.0,
+    47.5,
+    7.0
+   ]
+  },
+  "faces": 17,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Head/y bearing holder ender 3v2_alu.STEP",
+  "solids": 1,
+  "volume": 22097.68,
+  "bbox": {
+   "min": [
+    -0.0,
+    -20.0,
+    -1.0
+   ],
+   "max": [
+    95.261,
+    47.5,
+    6.0
+   ],
+   "size": [
+    95.261,
+    67.5,
+    7.0
+   ]
+  },
+  "faces": 56,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Tank/2020test.STEP",
+  "solids": 1,
+  "volume": 1655.83,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    20.0,
+    20.0,
+    5.0
+   ],
+   "size": [
+    20.0,
+    20.0,
+    5.0
+   ]
+  },
+  "faces": 18,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Tank/Equerre.STEP",
+  "solids": 1,
+  "volume": 4057.5,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    10.0,
+    10.0,
+    110.0
+   ],
+   "size": [
+    10.0,
+    10.0,
+    110.0
+   ]
+  },
+  "faces": 13,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Tank/Plate.STEP",
+  "solids": 1,
+  "volume": 227474.86,
+  "bbox": {
+   "min": [
+    -6.0,
+    -206.0,
+    0.0
+   ],
+   "max": [
+    226.0,
+    26.0,
+    5.0
+   ],
+   "size": [
+    232.0,
+    232.0,
+    5.0
+   ]
+  },
+  "faces": 1458,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Tank/equereinterne.STEP",
+  "solids": 1,
+  "volume": 1472.0,
+  "bbox": {
+   "min": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "max": [
+    6.0,
+    6.0,
+    92.0
+   ],
+   "size": [
+    6.0,
+    6.0,
+    92.0
+   ]
+  },
+  "faces": 8,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Printed parts/Tank/equerrere60.STEP",
+  "solids": 1,
+  "volume": 5066.59,
+  "bbox": {
+   "min": [
+    10.0,
+    -24.821,
+    0.0
+   ],
+   "max": [
+    23.74,
+    -8.66,
+    110.0
+   ],
+   "size": [
+    13.74,
+    16.16,
+    110.0
+   ]
+  },
+  "faces": 12,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Sheetmetal/Steel framev5.STEP",
+  "solids": 1,
+  "volume": 10472.56,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    106.9,
+    99.0,
+    4.0
+   ],
+   "size": [
+    106.9,
+    99.0,
+    4.0
+   ]
+  },
+  "faces": 42,
+  "valid": true,
+  "error": null
+ },
+ {
+  "file": "Parts/Sheetmetal/y bearing +motor holder ender 3v2_alu.STEP",
+  "solids": 1,
+  "volume": 18815.45,
+  "bbox": {
+   "min": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "max": [
+    94.95,
+    48.0,
+    6.0
+   ],
+   "size": [
+    94.95,
+    68.0,
+    6.0
+   ]
+  },
+  "faces": 145,
+  "valid": true,
+  "error": null
+ }
+]

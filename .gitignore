@@ -1,0 +1,6 @@
+*.FCStd1
+*.FCBak
+__pycache__/
+*.pyc
+/tmp/
+

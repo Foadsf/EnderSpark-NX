@@ -1,0 +1,38 @@
+{
+ "part": "ES_TK_404_InnerCornerBrace",
+ "reference": "Parts/Printed parts/Tank/equereinterne.STEP",
+ "volume": 1472.0,
+ "ref_volume": 1472.0,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -0.0,
+  0.0,
+  0.0
+ ],
+ "bbox_max": [
+  6.0,
+  6.0,
+  92.0
+ ],
+ "ref_bbox_min": [
+  0.0,
+  -0.0,
+  0.0
+ ],
+ "ref_bbox_max": [
+  6.0,
+  6.0,
+  92.0
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 2,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "1/1",
+ "under_constrained": []
+}

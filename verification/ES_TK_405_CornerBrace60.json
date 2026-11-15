@@ -1,0 +1,38 @@
+{
+ "part": "ES_TK_405_CornerBrace60",
+ "reference": "Parts/Printed parts/Tank/equerrere60.STEP",
+ "volume": 5066.53,
+ "ref_volume": 5066.59,
+ "volume_dev_pct": -0.0,
+ "bbox_min": [
+  10.0,
+  -24.821,
+  0.0
+ ],
+ "bbox_max": [
+  23.74,
+  -8.661,
+  110.0
+ ],
+ "ref_bbox_min": [
+  10.0,
+  -24.821,
+  0.0
+ ],
+ "ref_bbox_max": [
+  23.74,
+  -8.66,
+  110.0
+ ],
+ "bbox_dev_mm": 0.001,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 4,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "2/2",
+ "under_constrained": []
+}

@@ -1,0 +1,66 @@
+{
+ "file": "Parts/Printed parts/Tank/equerrere60.STEP",
+ "solids": 1,
+ "shells": 1,
+ "faces": 12,
+ "volume": 5066.59,
+ "area": 5510.21,
+ "bbox": {
+  "min": [
+   10.0,
+   -24.821,
+   0.0
+  ],
+  "max": [
+   23.74,
+   -8.66,
+   110.0
+  ],
+  "size": [
+   13.74,
+   16.16,
+   110.0
+  ]
+ },
+ "valid": true,
+ "com": [
+  15.911,
+  -17.702,
+  56.291
+ ],
+ "per_solid": [
+  {
+   "volume": 5066.59,
+   "bbox_size": [
+    13.74,
+    16.16,
+    110.0
+   ],
+   "bbox_min": [
+    10.0,
+    -24.821,
+    0.0
+   ]
+  }
+ ],
+ "cylinders": [],
+ "planes": {
+  "Z": [
+   [
+    0.0,
+    44.9
+   ],
+   [
+    105.0,
+    24.9
+   ],
+   [
+    110.0,
+    69.8
+   ]
+  ]
+ },
+ "other_surfaces": {
+  "Plane(oblique)": 9
+ }
+}
