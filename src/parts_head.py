@@ -585,5 +585,6 @@ def water_nozzle():
                          "transition is a ruled loft (upstream: a B-spline blend)")
 
 
-BUILD = [steel_frame_plain, feeder_frame, xcarriage, xmotor_support, xbearing_left, xbearing_right, spacer, wire_guide,
+BUILD = [feeder_frame,   # the steel frame is built as sheet metal in gui_stage.py (step sheetmetal)
+         xcarriage, xmotor_support, xbearing_left, xbearing_right, spacer, wire_guide,
          water_nozzle]

@@ -63,6 +63,18 @@ define(G, "ym_s3_a0", 42.5, "Arc slot 3 (diagonal screw) start angle", unit="deg
 define(G, "ym_s3_a1", 47.5, "Arc slot 3 end angle", unit="deg")
 
 
+G = "yaxis_alu"
+define(G, "yal_t", 6, "Aluminium Y holder plate thickness (6082 plate, CNC cut)")
+define(G, "yal_x1", 94.95, "Aluminium Y holder right edge")
+define(G, "yal_by", 34.5, "Aluminium Y holder bearing axis Y")
+define(G, "yal_mx", 75.035, "Aluminium Y holder motor axis X")
+define(G, "yal_notch_x", 40.067, "Aluminium Y holder: lobe flank meets the top edge")
+define(G, "yal_slit", 0.4, "Aluminium Y holder flexure slit width")
+define(G, "yal_clamp_slit", 1.0, "Aluminium Y holder bearing clamp slit width")
+define(G, "yal_tongue_x", 2, "Aluminium Y holder bearing clamp tongue face X")
+define(G, "yal_notch_r", 5, "Aluminium Y holder clamp relief radius")
+
+
 def bearing_seat(body, bx, by, top, top_e, name="Bearing"):
     """698 seat from the top face, 6 deep; relief Ø12 through below it."""
     s = B.sketch(body, B.XY, f"{name}SeatSketch", offset=V(0, 0, top))
@@ -153,13 +165,13 @@ def y_holder_b():
     return B.finish(doc, body, "y_bearing_holder_b.json")
 
 
-def motor_window(sk):
+def motor_window(sk, mx_alias="ym_mx"):
     """The window between the frame screws and the motor: straight left, top and bottom edges with r4
     corners, its right side following the r22 ring round the motor (r4 blends tangent to the ring)."""
     C = Sketcher.Constraint
     r = B.val("ym_r")
     x0, y0, y1 = B.val("ym_win_x0"), B.val("ym_win_y0"), B.val("ym_win_y1")
-    m = V(B.val("ym_mx"), B.val("ym_my"), 0)
+    m = V(B.val(mx_alias), B.val("ym_my"), 0)
     R = B.val("ym_ring_r")
     # blend centres: on y0 + r / y1 - r, at distance R + r from the motor axis, left of it
     cb = V(m.x - math.sqrt((R + r) ** 2 - (y0 + r - m.y) ** 2), y0 + r, 0)
@@ -192,7 +204,7 @@ def motor_window(sk):
     for arc in (b_bl, b_tl, c_tl, c_bl):
         B._con(sk, C("Radius", arc, r), x("ym_r"))
     B._con(sk, C("Radius", ring, R), x("ym_ring_r"))
-    B.fix_point(sk, ring, 3, (m.x, x("ym_mx")), (m.y, x("ym_my")))
+    B.fix_point(sk, ring, 3, (m.x, x(mx_alias)), (m.y, x("ym_my")))
     B._con(sk, C("DistanceX", -1, 1, left, 1, x0), x("ym_win_x0"))
     B._con(sk, C("DistanceY", -1, 1, bot, 1, y0), x("ym_win_y0"))
     B._con(sk, C("DistanceY", -1, 1, top, 1, y1), x("ym_win_y1"))

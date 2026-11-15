@@ -1,0 +1,121 @@
+{
+ "step": "sheetmetal",
+ "result": {
+  "steel_frame": {
+   "part": "ES_HD_101_SteelFrame",
+   "reference": "Parts/Sheetmetal/Steel framev5.STEP",
+   "volume": 10472.56,
+   "ref_volume": 10472.56,
+   "volume_dev_pct": 0.0,
+   "bbox_min": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "bbox_max": [
+    106.864,
+    99.0,
+    4.0
+   ],
+   "ref_bbox_min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ref_bbox_max": [
+    106.9,
+    99.0,
+    4.0
+   ],
+   "bbox_dev_mm": 0.036,
+   "solids": 1,
+   "valid": true,
+   "hole_diameters_missing": [],
+   "hole_diameters_extra": [],
+   "features": 2,
+   "errors": [],
+   "note": "SheetMetal base wall (NX Tab) from one sketch with the holes",
+   "pass": true,
+   "tolerance": {
+    "volume_pct": 2.0,
+    "bbox_mm": 0.05
+   },
+   "sketches_fully_constrained": "1/1",
+   "under_constrained": [],
+   "flat_pattern": "Body_Unfold",
+   "flat_area_mm2": 2618.14,
+   "flat_bbox": [
+    106.864,
+    99.0,
+    4.0
+   ],
+   "unfold_props": {
+    "GenerateSketch": "False",
+    "KFactor": "0.41",
+    "KFactorStandard": "ansi"
+   },
+   "dxf": "flat\\ES_HD_101_SteelFrame_flat.dxf",
+   "dxf_bytes": 10555
+  },
+  "alu_holder": {
+   "part": "ES_YA_204_YBearingMotorHolderAlu",
+   "reference": "Parts/Sheetmetal/y bearing +motor holder ender 3v2_alu.STEP",
+   "volume": 18675.92,
+   "ref_volume": 18815.45,
+   "volume_dev_pct": -0.74,
+   "bbox_min": [
+    -0.0,
+    -20.0,
+    0.0
+   ],
+   "bbox_max": [
+    94.95,
+    48.0,
+    6.0
+   ],
+   "ref_bbox_min": [
+    0.0,
+    -20.0,
+    0.0
+   ],
+   "ref_bbox_max": [
+    94.95,
+    48.0,
+    6.0
+   ],
+   "bbox_dev_mm": 0.0,
+   "solids": 1,
+   "valid": true,
+   "hole_diameters_missing": [
+    1.0,
+    4.0
+   ],
+   "hole_diameters_extra": [],
+   "features": 8,
+   "errors": [],
+   "note": "SheetMetal base wall + clamp tongue + slits; slit-end radii r0.5 and the tongue's r2/r5 blends simplified",
+   "pass": true,
+   "tolerance": {
+    "volume_pct": 3.0,
+    "bbox_mm": 0.05
+   },
+   "sketches_fully_constrained": "4/4",
+   "under_constrained": [],
+   "flat_pattern": "Body_Unfold",
+   "flat_area_mm2": 3112.65,
+   "flat_bbox": [
+    94.95,
+    68.0,
+    6.0
+   ],
+   "unfold_props": {
+    "GenerateSketch": "False",
+    "KFactor": "0.41",
+    "KFactorStandard": "ansi"
+   },
+   "dxf": "flat\\ES_YA_204_YBearingMotorHolderAlu_flat.dxf",
+   "dxf_bytes": 24080
+  }
+ },
+ "ok": true
+}

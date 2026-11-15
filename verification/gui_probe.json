@@ -1,0 +1,22 @@
+{
+ "python": "3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:00:26) [MSC v.1944 64 bit (AMD64)]",
+ "freecad": [
+  "1",
+  "1",
+  "4",
+  "20260928 (Git shallow)"
+ ],
+ "nxstyle": "ok",
+ "nxstyle.pmi_ui": "ok",
+ "nxstyle.stackup_ui": "ok",
+ "nxstyle.clearance": "ok",
+ "nxstyle.claims": "ok",
+ "nxstyle.sheetmetal_ui": "ok",
+ "nxstyle.package_ui": "ok",
+ "SheetMetalTools": "ok",
+ "strata.project": "ok",
+ "Draft": "ok",
+ "app": "?",
+ "workbench": "PartDesignWorkbench",
+ "seconds": 1.9
+}

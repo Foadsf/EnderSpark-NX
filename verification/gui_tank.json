@@ -1,0 +1,90 @@
+{
+ "step": "tank",
+ "result": {
+  "parts_added": 5,
+  "thickness_found": [
+   5.0
+  ],
+  "joints": 8,
+  "joint_type": "Tab",
+  "generated": 5,
+  "solids_ok": true,
+  "volume_before": 734500.0,
+  "volume_after": 734824.4,
+  "overlap_mm3": 467.31,
+  "joint_attrs": {
+   "obj_class": "TabProperties",
+   "freecad_obj_name": "Front",
+   "face_name": "Face5",
+   "tab_type": "Tab",
+   "freecad_object": "None",
+   "freecad_face": "None",
+   "transform_matrix": "None",
+   "tab_name": "Front.Face5",
+   "description": "Front.Face5 (Tab)",
+   "thickness": "5.0",
+   "y_length": "240.0",
+   "tabs_number": "1",
+   "tabs_width": "10",
+   "tabs_shift": "0.0",
+   "interval_ratio": "1.0",
+   "half_tab_ratio": "1.0",
+   "screw_diameter": "3.0",
+   "screw_length": "15.0",
+   "screw_length_tol": "0.5",
+   "dog_bone": "True",
+   "tab_dog_bone": "False",
+   "y_invert": "False",
+   "group_id": "1",
+   "link_name": ""
+  },
+  "per_part": [
+   {
+    "name": "Panel_Bottom_tab",
+    "valid": true,
+    "solids": 1,
+    "shells": 1,
+    "volume": 284045.6,
+    "source_volume": 288000.0
+   },
+   {
+    "name": "Panel_Front_tab",
+    "valid": true,
+    "solids": 1,
+    "shells": 1,
+    "volume": 113056.2,
+    "source_volume": 114000.0
+   },
+   {
+    "name": "Panel_Back_tab",
+    "valid": true,
+    "solids": 1,
+    "shells": 1,
+    "volume": 113797.6,
+    "source_volume": 114000.0
+   },
+   {
+    "name": "Panel_Left_tab",
+    "valid": true,
+    "solids": 1,
+    "shells": 1,
+    "volume": 112350.0,
+    "source_volume": 109250.0
+   },
+   {
+    "name": "Panel_Right_tab",
+    "valid": true,
+    "solids": 1,
+    "shells": 1,
+    "volume": 111575.0,
+    "source_volume": 109250.0
+   }
+  ],
+  "flat_views": 5,
+  "dxf": "flat\\ES_TK_410_WaterTank_panels.dxf",
+  "svg": "flat\\ES_TK_410_WaterTank_panels.svg",
+  "dxf_bytes": 73104,
+  "pass": true
+ },
+ "ok": true
+}

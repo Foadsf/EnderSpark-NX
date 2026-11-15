@@ -10,7 +10,7 @@
   0.0
  ],
  "bbox_max": [
-  106.9,
+  106.864,
   99.0,
   4.0
  ],
@@ -24,19 +24,19 @@
   99.0,
   4.0
  ],
- "bbox_dev_mm": 0.0,
+ "bbox_dev_mm": 0.036,
  "solids": 1,
  "valid": true,
  "hole_diameters_missing": [],
  "hole_diameters_extra": [],
- "features": 8,
+ "features": 2,
  "errors": [],
- "note": "",
+ "note": "SheetMetal base wall (NX Tab) from one sketch with the holes",
  "pass": true,
  "tolerance": {
   "volume_pct": 2.0,
   "bbox_mm": 0.05
  },
- "sketches_fully_constrained": "4/4",
+ "sketches_fully_constrained": "1/1",
  "under_constrained": []
 }
