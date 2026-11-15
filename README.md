@@ -158,7 +158,7 @@ All eleven were fixed in NX-Style main during the build; item 8 by bundling a DF
 
 ## Limitations
 
-- The assembly layout is inferred from photos (see above), not taken from upstream CAD.
+- **The assembly is not validated as a machine.** Its layout is inferred from photos, not taken from upstream CAD. Clearance shows that nothing collides, which is a weaker claim than that each part is where it belongs. A load-path check (`tools/support_graph.py`: does every part reach the frame through contacts?) finds only **19 of 43 components connected**. Disconnected: the head (1 mm off the X carriage), the tank group (the Ender-3 V2 Y carriage it rides on is not modelled), the X motor support and right X bearing holder (small gaps), the spacer, and the electronics panel (placed beside the machine). The screw/nut pairs show as loose only because they are excluded from clearance as designed press fits. Still to do: interface checks (mating holes coincide, screw/bearing/nut axes coaxial), joints on those features instead of typed positions, and the missing Y carriage.
 - The label inlay's font differs from upstream's.
 - On three drawings an automatically placed callout overlaps a dimension: datum A on the wire guide's Ø2 H7, and the control frames on the steel frame's and X holder's seat diameters. The PMI is complete in the model and in the STEP AP242; only the sheet layout needs a manual touch.
 - Purchased parts are simplified envelopes at catalogue dimensions.
