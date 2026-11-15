@@ -1,0 +1,220 @@
+{
+ "step": "display",
+ "result": {
+  "parts": {
+   "ES_EB_501_FrontPanel": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_EB_502_LabelInlay": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_EB_503_RJ45Plug": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_FR_921_Ext4040_YRail": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_FR_922_Ext2040_Cross": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_FR_923_Ext2040_Upright": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_FR_924_Ext2020_Top": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_FR_925_Ext2020_XBeam": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_101_SteelFrame": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_102_FeederFrame": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_103_XCarriage": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_104_XMotorSupport": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_105_XBearingHolderL": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_106_XBearingHolderR": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_107_WaterNozzle": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_108_WireGuide": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_HD_109_Spacer": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_901_Tr8AntiBacklashNut": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_902_MGN12Rail": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_903_MGN12HBlock": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_904_Nema17": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_905_LeadScrewX": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_906_LeadScrewY": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_907_Bearing698": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_908_BearingF688": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_909_Bearing625Ceramic": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_910_PulleyGT2_60T": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_PP_911_PulleyGT2_20T": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_401_FixturePlate": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_402_NutTrapCoupon": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_403_CornerBrace": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_404_InnerCornerBrace": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_405_CornerBrace60": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_410_WaterTank": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_TK_410_WaterTank_Flat": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_YA_201_YBearingHolder": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_YA_202_YBearingHolderB": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_YA_203_YBearingMotorHolder": {
+    "gui_before": true,
+    "gui_after": true
+   },
+   "ES_YA_204_YBearingMotorHolderAlu": {
+    "gui_before": true,
+    "gui_after": true
+   }
+  },
+  "before": {
+   "scene_mm": [
+    504.2,
+    412.0,
+    460.0
+   ]
+  },
+  "ES_AS_000_Machine": {
+   "scene_mm": [
+    497.1,
+    412.0,
+    460.0
+   ]
+  },
+  "ES_AS_100_Head": {
+   "scene_mm": [
+    126.1,
+    178.0,
+    66.4
+   ]
+  },
+  "ES_AS_200_YAxis": {
+   "scene_mm": [
+    102.7,
+    412.0,
+    93.1
+   ]
+  },
+  "ES_AS_300_XDrive": {
+   "scene_mm": [
+    332.5,
+    113.0,
+    311.0
+   ]
+  },
+  "ES_AS_400_Tank": {
+   "scene_mm": [
+    251.7,
+    250.6,
+    110.0
+   ]
+  },
+  "ES_AS_500_EBox": {
+   "scene_mm": [
+    75.0,
+    91.0,
+    11.0
+   ]
+  },
+  "ES_AS_900_Ender3V2Frame": {
+   "scene_mm": [
+    370.0,
+    388.5,
+    460.0
+   ]
+  }
+ },
+ "ok": true
+}

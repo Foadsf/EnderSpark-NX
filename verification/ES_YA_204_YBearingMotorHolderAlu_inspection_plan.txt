@@ -24,4 +24,4 @@ Checks: 3 finding(s)
 
 Datum reference frames (degrees of freedom, Drake 5.9.7: a plane arrests 3, 2 or 1 in order of precedence, an axis up to 4):
   A arrests 3 of 6 degrees of freedom (A 3); free: translation along X; translation along Y; rotation about Z
-  A | B arrests 5 of 6 degrees of freedom (A 3, B 2); free: rotation about Z through (20, 34.5, 0)
+  A | B arrests 5 of 6 degrees of freedom (A 3, B 2); free: rotation about Z through (20, 34, 0)

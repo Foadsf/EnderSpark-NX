@@ -1,0 +1,271 @@
+{
+ "standard": "ISO GPS (ISO 8015)",
+ "general_tolerances": "ISO 2768-mK",
+ "units": "mm",
+ "model_views": [
+  {
+   "name": "Front",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Top",
+   "direction": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right",
+   "direction": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Back",
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Bottom",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "up": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Left",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Isometric",
+   "direction": [
+    -0.57735,
+    0.57735,
+    -0.57735
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Trimetric",
+   "direction": [
+    -0.409576,
+    0.709406,
+    -0.573576
+   ],
+   "up": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "id": "PMI_Datum",
+   "label": "Datum A",
+   "feature": "Y bearing + motor holder (aluminium):Face1",
+   "feature_type": "plane",
+   "number": 0,
+   "kind": "datum",
+   "letter": "A"
+  },
+  {
+   "id": "PMI_Dimension",
+   "label": "Diameter 19.000",
+   "feature": "Y bearing + motor holder (aluminium):Face11",
+   "feature_type": "hole",
+   "number": 1,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 19.0,
+   "plus": 0.0,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "H7",
+   "envelope": true
+  },
+  {
+   "id": "PMI_Datum001",
+   "label": "Datum B",
+   "feature": "Y bearing + motor holder (aluminium):Face11",
+   "feature_type": "hole",
+   "number": 0,
+   "kind": "datum",
+   "letter": "B"
+  },
+  {
+   "id": "PMI_FCF",
+   "label": "Perpendicularity",
+   "feature": "Y bearing + motor holder (aluminium):Face11",
+   "feature_type": "hole",
+   "number": 2,
+   "kind": "fcf",
+   "characteristic": "perpendicularity",
+   "tolerance": 0.02,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "A",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "PMI_FCF001",
+   "label": "Flatness",
+   "feature": "Y bearing + motor holder (aluminium):Face1",
+   "feature_type": "plane",
+   "number": 3,
+   "kind": "fcf",
+   "characteristic": "flatness",
+   "tolerance": 0.05,
+   "diameter": false,
+   "modifier": "",
+   "datums": []
+  },
+  {
+   "id": "PMI_Dimension001",
+   "label": "Diameter 28.000",
+   "feature": "Y bearing + motor holder (aluminium):Face21",
+   "feature_type": "hole",
+   "number": 4,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 28.0,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 1,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_FCF002",
+   "label": "Position",
+   "feature": "Y bearing + motor holder (aluminium):Face21",
+   "feature_type": "hole",
+   "number": 5,
+   "kind": "fcf",
+   "characteristic": "position",
+   "tolerance": 0.1,
+   "diameter": true,
+   "modifier": "",
+   "datums": [
+    [
+     "A",
+     ""
+    ],
+    [
+     "B",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "PMI_Dimension002",
+   "label": "Diameter 5.200",
+   "feature": "Y bearing + motor holder (aluminium):Face74",
+   "feature_type": "hole",
+   "number": 6,
+   "kind": "dimension",
+   "dim_type": "diameter",
+   "nominal": 5.2,
+   "plus": 0.1,
+   "minus": 0.0,
+   "basic": false,
+   "count": 4,
+   "fit": "",
+   "envelope": false
+  },
+  {
+   "id": "PMI_FCF003",
+   "label": "Position001",
+   "feature": "Y bearing + motor holder (aluminium):Face74",
+   "feature_type": "hole",
+   "number": 7,
+   "kind": "fcf",
+   "characteristic": "position",
+   "tolerance": 0.2,
+   "diameter": true,
+   "modifier": "MMC",
+   "datums": [
+    [
+     "A",
+     ""
+    ],
+    [
+     "B",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "PMI_Dimension003",
+   "label": "Distance 6.000",
+   "feature": "Y bearing + motor holder (aluminium):Face1 | Y bearing + motor holder (aluminium):Face75",
+   "feature_type": "width",
+   "number": 8,
+   "internal": false,
+   "kind": "dimension",
+   "dim_type": "distance",
+   "nominal": 6.000000000000004,
+   "plus": 0.1,
+   "minus": 0.1,
+   "basic": false,
+   "count": 1,
+   "fit": "",
+   "envelope": false
+  }
+ ]
+}

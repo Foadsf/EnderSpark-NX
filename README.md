@@ -86,19 +86,19 @@ The two largest contributors as designed are the printed feeder frame's hole pos
 
 ## Design for manufacture
 
-DFM add-on (bundled with NX-Style), with two process definitions added in `dfm/`: FDM printing (0.8 mm minimum wall, 55–60° overhang) and CNC profile cutting. Results are in `verification/dfm_results.json`.
+DFM add-on (bundled with NX-Style), with two process definitions added in `dfm/`: FDM printing (0.8 mm minimum wall, 55–60° overhang) and CNC profile cutting. Every part is checked twice with the same rules: on upstream's STEP and on the rebuild, which share coordinates. That separates upstream's design from the rebuild's modelling (`verification/dfm_compare.json`; the rebuild alone in `verification/dfm_results.json`).
 
-| Part | Findings |
-|---|---|
-| Water nozzle | walls down to 0.58 mm (10 errors), overhangs in the tip-up orientation: needs supports or a 0.4 mm nozzle profile |
-| X motor support | overhangs of 79° (5 errors) in the chosen orientation |
-| X bearing holder L | overhangs (7 errors), one bridge, 1.0 mm walls |
-| X carriage | overhangs (3 errors), 0.9 mm walls |
-| Feeder frame, Y holders | wall warnings only (0.9–1.0 mm) |
-| Nut-trap coupon, corner brace | one 90° overhang each (nut-trap roof, brace web) |
-| Aluminium holder | 0.2 mm web between the clamp slit and the bore edge; internal corners without radius (a laser or waterjet leaves a kerf radius) |
-| Wire guide | 28 sharp internal corners and 2 thin walls if machined: it is a turned/milled brass part, so treat these as tool-radius notes |
-| Steel frame | none |
+| Part | Upstream STEP | Rebuild | Whose |
+|---|---|---|---|
+| Water nozzle | 43 wall errors (down to 0.14 mm), 17 overhang errors | 10 wall errors (0.58 mm), 9 overhang errors | upstream's design; the rebuild is thicker (it rounds less) |
+| X motor support | 5 overhang errors (79°) | the same | upstream: print orientation |
+| X bearing holder L | 9 overhang errors, 1 bridge | 7 overhang errors, 1 bridge | upstream |
+| X carriage | 3 overhang errors, 0.9 mm walls | the same | upstream |
+| Feeder frame, Y holders | wall warnings (0.9–1.0 mm) | the same or fewer | upstream |
+| Nut-trap coupon, corner brace | one 90° overhang each | the same | upstream: nut-trap roof, brace web |
+| Wire guide | 3 thin walls (0.40 mm), 16 sharp corners | 2 thin walls (0.37 mm), 28 sharp corners | upstream: a turned/milled brass part, so these are tool-radius notes |
+| Aluminium holder | **no findings** | rev A/B: 2 thin-web errors (0.20 mm, 0.12 mm after ECO-001) and 2 sharp internal corners; rev C: no wall finding, 1 sharp internal corner | **the rebuild's**: fixed by ECO-002 ([`docs/ECO-002.md`](docs/ECO-002.md)); one corner still to trace |
+| Steel frame | none | none | |
 
 The fixture plate was analysed through one cell (the nut-trap coupon is the identical cell): the 121-cell plate took over 20 minutes. The front panel is not analysed: its engraved lettering has thousands of faces and the analysis did not finish in 35 minutes.
 
@@ -112,7 +112,11 @@ The repository is a Strata project. `step_plm` in `src/gui_stage.py` does the fo
 4. **ECO-001** ([`docs/ECO-001.md`](docs/ECO-001.md)): changes `yal_by` on the master sheet from 34.5 to 34.0 mm. The aluminium holder, its PMI and its drawing follow through the expressions. A gate requires the changed part to recompute to one valid solid, and then the flat-pattern DXF and the drawing are re-exported.
 5. **V2 and rev B:** makes version V2, compares V1 with V2 (the master sheet cell and the holder's geometry changed), releases ES-YA-204 rev B on V2, sets rev A to *Obsolete*, and publishes rev B (`packages/ES-YA-204_B`) and the obsolete rev A again (`packages/reissued/ES-YA-204_A`).
 
-Release register: ES-HD-101 A, ES-HD-105 A, ES-HD-107 A, ES-HD-108 A, ES-YA-201 A (Released, V1); ES-YA-204 A (Obsolete, V1); ES-YA-204 B (Released, V2).
+6. **ECO-002 and rev C** ([`docs/ECO-002.md`](docs/ECO-002.md)): rebuilds the aluminium holder's bearing clamp from corrected source, removing a 0.20 mm web that DFM flagged and upstream does not have. The gates are one valid solid and fewer DFM thin-web errors. Then V3, ES-YA-204 rev C, rev B set to *Obsolete* and reissued.
+
+Release register: ES-HD-101 A, ES-HD-105 A, ES-HD-107 A, ES-HD-108 A, ES-YA-201 A (Released, V1); ES-YA-204 A (Obsolete, V1), B (Obsolete, V2), C (Released, V3).
+
+Known defect in the packages: the drawing title blocks do not yet state the released revision (rev A sheets read "Not released", rev C reads "B"), because the sheet is filled when it is drawn, before the release exists.
 
 The Strata store (`.strata/`) is local and not in git. The packages are in git, and `step_plm` rebuilds the history from scratch.
 

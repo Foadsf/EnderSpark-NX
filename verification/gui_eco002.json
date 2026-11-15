@@ -1,0 +1,174 @@
+{
+ "step": "eco002",
+ "result": {
+  "dfm_upstream": {
+   "min_wall_mm": null,
+   "findings": {}
+  },
+  "dfm_before": {
+   "min_wall_mm": 0.121,
+   "findings": {
+    "MIN_WALL_THICKNESS:ERROR": 2,
+    "SHARP_INTERNAL_CORNERS:ERROR": 2
+   }
+  },
+  "rebuild": {
+   "volume": 18761.3,
+   "volume_dev_pct": -0.29,
+   "solids": 1,
+   "pass": false
+  },
+  "pmi": {
+   "pmi": 10,
+   "invalid": []
+  },
+  "drawing": {
+   "views": 2,
+   "inherited": 9,
+   "skipped": [
+    "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view ()'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Flatness', 'its face is not seen edge-on in this view')]}",
+    "{'View': [('Distance 6.000', 'no matching edge in this view'), ('Datum A', 'its face is not seen edge-on in this view ()'), ('Datum B', 'its face is not seen edge-on in this view (cylinder axis at 1.000 to the view direction)'), ('Flatness', 'its face is not seen edge-on in this view')], 'View001': [('Diameter 19.000', 'already on this sheet'), ('Diameter 28.000', 'already on this sheet'), ('Diame"
+   ],
+   "pdf": 552390,
+   "dxf": 35859
+  },
+  "check": {
+   "solids": 1,
+   "valid": true,
+   "volume": 18761.3,
+   "errors": []
+  },
+  "dfm_after": {
+   "min_wall_mm": null,
+   "findings": {
+    "SHARP_INTERNAL_CORNERS:ERROR": 1
+   }
+  },
+  "volume_vs_upstream_pct": -0.29,
+  "pmi_invalid": [],
+  "compare_V2_V3": {
+   "assy/ES_AS_000_Machine.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='EnderSpark wire EDM on Ender-3 V2', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='7a9ec598-c9fc-4af9-8234-4d0c22f8737a', new='8e50680f-e130-4031-b456-8e6642dcfb39')], geometry=False, appearance=[], rename",
+   "assy/ES_AS_001_MachineComponents.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='EnderSpark machine, flattened for analysis', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='32a45c35-97c4-4395-b853-f71d6f1f2b2d', new='2d3c1df2-0795-49ff-8b8e-769f4afb91a2')], geometry=False, appearance=[",
+   "assy/ES_AS_100_Head.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='Wire feeder head', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='6039bebe-cd0f-4791-aefe-7632ef976af6', new='e5c896fe-a1e3-4aab-a987-786f275e09c1')], geometry=False, appearance=[], renamed_from=None)], do",
+   "assy/ES_AS_200_YAxis.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='Y axis drive', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='659428b7-8fd1-4e43-9ce6-75a10ec45e42', new='ba250b99-62c9-4645-acab-6f54684744b8')], geometry=False, appearance=[], renamed_from=None), ObjChan",
+   "assy/ES_AS_300_XDrive.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='X axis drive', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='c8e44586-d4b3-409e-a6f4-da752c81a491', new='e4be35d0-6d8f-4e49-9427-2da1c7a99f60')], geometry=False, appearance=[], renamed_from=None), ObjChan",
+   "assy/ES_AS_400_Tank.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='Water tank', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='74a89719-2b77-40c3-8c5e-c2f127820d0d', new='4372e4c2-aaa7-4963-ba0f-4d7fa86f5652')], geometry=False, appearance=[], renamed_from=None), ObjChange",
+   "assy/ES_AS_500_EBox.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='Electronics box panel', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='6c5d7ebd-7025-48ea-aef0-05f8e6f44263', new='ddba4e3a-bbfb-4860-8b83-f71d5e5bf8bb')], geometry=False, appearance=[], renamed_from=None)",
+   "assy/ES_AS_900_Ender3V2Frame.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Assembly', label='Ender-3 V2 frame (nominal)', type='Assembly::AssemblyObject', props=[PropChange(name='Uid', old='2ad654d2-6319-4f15-b694-cd661d175cbc', new='e092a1af-9f4f-4bb9-8200-4454be78e0b6')], geometry=False, appearance=[], renamed_from=",
+   "params/EnderSpark_Params.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Params', label='Params', type='Spreadsheet::Sheet', props=[PropChange(name='Visibility', old='no', new='yes'), PropChange(name='cells', old='\u2026', new='\u2026')], geometry=False, appearance=[], renamed_from=None)], document_props=[], status='modified'",
+   "parts/ebox/ES_EB_501_FrontPanel.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Front panel', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', new='",
+   "parts/ebox/ES_EB_502_LabelInlay.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Label inlay', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='ShapeString', label='Label On time', type='Part::Part2DObjectPython', props=[PropChange(name='ExpressionEngine', ol",
+   "parts/ebox/ES_EB_503_RJ45Plug.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='RJ45 plug', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[], geometry=True, appearance=[], renamed_from=None),",
+   "parts/frame/ES_FR_921_Ext4040_YRail.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Extrusion 4040, Y rail', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old",
+   "parts/frame/ES_FR_922_Ext2040_Cross.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Extrusion 2040, base crossbar', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngin",
+   "parts/frame/ES_FR_923_Ext2040_Upright.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Extrusion 2040, Z upright', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', ",
+   "parts/frame/ES_FR_924_Ext2020_Top.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Extrusion 2020, top bar', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', ol",
+   "parts/frame/ES_FR_925_Ext2020_XBeam.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Extrusion 2020, X beam', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old",
+   "parts/head/ES_HD_101_SteelFrame.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Steel frame', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='TabSketch', label='TabSketch', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', n",
+   "parts/head/ES_HD_102_FeederFrame.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Feeder frame', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', new=",
+   "parts/head/ES_HD_103_XCarriage.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='X carriage', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='SideProfile', label='SideProfile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026'",
+   "parts/head/ES_HD_104_XMotorSupport.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='X motor support', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='SideProfile', label='SideProfile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', ol",
+   "parts/head/ES_HD_105_XBearingHolderL.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='X bearing holder left', type='PartDesign::Body', props=[PropChange(name='Visibility', old='no', new='yes')], geometry=True, appearance=['Visibility'], renamed_from=None), ObjChange(name='WebProfile', label='WebProfile', type='Sket",
+   "parts/head/ES_HD_106_XBearingHolderR.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='X bearing holder right', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='WebProfile', label='WebProfile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine",
+   "parts/head/ES_HD_107_WaterNozzle.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Water nozzle', type='PartDesign::Body', props=[PropChange(name='Visibility', old='no', new='yes')], geometry=True, appearance=['Visibility'], renamed_from=None), ObjChange(name='OuterSection', label='OuterSection', type='Sketcher:",
+   "parts/head/ES_HD_108_WireGuide.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Wire guide', type='PartDesign::Body', props=[PropChange(name='Visibility', old='no', new='yes')], geometry=True, appearance=['Visibility'], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObjec",
+   "parts/head/ES_HD_109_Spacer.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Spacer', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', new='\u2026')],",
+   "parts/std/ES_PP_901_Tr8AntiBacklashNut.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Tr8x2 anti-backlash nut', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', ol",
+   "parts/std/ES_PP_902_MGN12Rail.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='MGN12 rail 300', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', ne",
+   "parts/std/ES_PP_903_MGN12HBlock.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='MGN12H block', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', new=",
+   "parts/std/ES_PP_904_Nema17.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='NEMA 17 stepper', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Body001', label='Body001', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026', n",
+   "parts/std/ES_PP_905_LeadScrewX.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='T8 lead screw 300', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026',",
+   "parts/std/ES_PP_906_LeadScrewY.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='T8 lead screw 400', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026',",
+   "parts/std/ES_PP_907_Bearing698.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Bearing 698 (8x19x6)', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='",
+   "parts/std/ES_PP_908_BearingF688.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Flanged bearing F688 (8x16x5)', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngin",
+   "parts/std/ES_PP_909_Bearing625Ceramic.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Hybrid ceramic bearing 625 (5x16x5)', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Section', label='Section', type='Sketcher::SketchObject', props=[PropChange(name='Expressio",
+   "parts/std/ES_PP_910_PulleyGT2_60T.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='GT2 pulley 60T, 8 mm bore', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Teeth', label='Teeth', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old=",
+   "parts/std/ES_PP_911_PulleyGT2_20T.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='GT2 pulley 20T, 5 mm bore', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Teeth', label='Teeth', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old=",
+   "parts/tank/ES_TK_401_FixturePlate.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Fixture plate', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='PlateSketch', label='PlateSketch', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old=",
+   "parts/tank/ES_TK_402_NutTrapCoupon.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Nut-trap coupon', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='CouponSketch', label='CouponSketch', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', ",
+   "parts/tank/ES_TK_403_CornerBrace.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Corner brace', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Brace', label='Brace', type='PartDesign::Pad', props=[PropChange(name='ExpressionEngine', old='\u2026', new='\u2026')], geom",
+   "parts/tank/ES_TK_404_InnerCornerBrace.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Inner corner brace', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Profile', label='Profile', type='Sketcher::SketchObject', props=[], geometry=True, appearance=[], renamed_fr",
+   "parts/tank/ES_TK_405_CornerBrace60.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Corner brace 15/10', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Brace', label='Brace', type='PartDesign::Pad', props=[PropChange(name='ExpressionEngine', old='\u2026', new='\u2026')]",
+   "parts/tank/ES_TK_410_WaterTank.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Bottom', label='Panel Bottom', type='Part::Box', props=[PropChange(name='ExpressionEngine', old='\u2026', new='\u2026'), PropChange(name='Length', old='240 mm', new='244 mm'), PropChange(name='Width', old='240 mm', new='244 mm')], geometry=True, appearan",
+   "parts/tank/ES_TK_410_WaterTank_Flat.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='test', label='test', type='Part::Feature', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='test001', label='test001', type='Part::Feature', props=[PropChange(name='Placement', old='(250, 1.8e-15, 35) \u222090 \u00b0', new='(25",
+   "parts/yaxis/ES_YA_201_YBearingHolder.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Y bearing holder', type='PartDesign::Body', props=[PropChange(name='Visibility', old='no', new='yes')], geometry=True, appearance=['Visibility'], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::Sketc",
+   "parts/yaxis/ES_YA_202_YBearingHolderB.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Y bearing holder B', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObject', props=[PropChange(name='ExpressionEngine', old='\u2026'",
+   "parts/yaxis/ES_YA_203_YBearingMotorHolder.FCStd": "DocDiff(added=[], removed=[], modified=[ObjChange(name='Body', label='Y bearing + motor holder (printed)', type='PartDesign::Body', props=[], geometry=True, appearance=[], renamed_from=None), ObjChange(name='Outline', label='Outline', type='Sketcher::SketchObject', props=[PropChange(name='Expression",
+   "parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd": "DocDiff(added=[('ClampCornerRound', 'ClampCornerRound', 'PartDesign::Fillet')], removed=[('ReliefSketch', 'ReliefSketch', 'Sketcher::SketchObject'), ('ClampRelief', 'ClampRelief', 'PartDesign::Pocket')], modified=[ObjChange(name='Body', label='Y bearing + motor holder (aluminium)', type='PartDesign:"
+  },
+  "rev_C": {
+   "package": "packages\\ES-YA-204_C",
+   "zip": "packages\\ES-YA-204_C.zip",
+   "files": 8,
+   "verify": "all files match",
+   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position",
+   "state": "Released",
+   "revision": "C"
+  },
+  "rev_B_reissued": {
+   "package": "packages\\reissued\\ES-YA-204_B",
+   "zip": "packages\\reissued\\ES-YA-204_B.zip",
+   "files": 8,
+   "verify": "all files match",
+   "step_pmi": "schema AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF; datums A, B (3 datum systems); sizes: 3 diameter, 1 thickness; locations: 0; with \u00b1 tolerances: 4; fits: H7; geometric tolerances: 1 flatness, 1 perpendicularity, 2 position",
+   "state": "Obsolete",
+   "revision": "B"
+  },
+  "register": [
+   [
+    "ES-HD-101",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-105",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-107",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-HD-108",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-YA-201",
+    "A",
+    "Released",
+    "V1"
+   ],
+   [
+    "ES-YA-204",
+    "A",
+    "Obsolete",
+    "V1"
+   ],
+   [
+    "ES-YA-204",
+    "B",
+    "Obsolete",
+    "V2"
+   ],
+   [
+    "ES-YA-204",
+    "C",
+    "Released",
+    "V3"
+   ]
+  ],
+  "versions": [
+   "V3",
+   "V2",
+   "V1"
+  ]
+ },
+ "ok": true
+}

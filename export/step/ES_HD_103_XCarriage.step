@@ -1,15 +1,16 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-11-15T16:06:28',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-11-15T17:31:41',('Author'),(
     ''),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
-FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+FILE_SCHEMA((
+'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF. {1 0 10303 442 1 1 4 
+}'));
 ENDSEC;
 DATA;
 #1 = APPLICATION_PROTOCOL_DEFINITION('international standard',
-  'automotive_design',2000,#2);
-#2 = APPLICATION_CONTEXT(
-  'core data for automotive mechanical design processes');
+  'ap242_managed_model_based_3d_engineering',2013,#2);
+#2 = APPLICATION_CONTEXT('Managed model based 3d engineering');
 #3 = SHAPE_DEFINITION_REPRESENTATION(#4,#10);
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
@@ -297,7 +298,7 @@ DATA;
 #285 = AXIS2_PLACEMENT_3D('',#286,#287,#288);
 #286 = CARTESIAN_POINT('',(40.,-1.099E-14,-7.));
 #287 = DIRECTION('',(1.1E-16,-1.,1.1E-16));
-#288 = DIRECTION('',(1.,1.1E-16,-4.84E-32));
+#288 = DIRECTION('',(1.,1.1E-16,0.));
 #289 = ADVANCED_FACE('',(#290),#308,.F.);
 #290 = FACE_BOUND('',#291,.F.);
 #291 = EDGE_LOOP('',(#292,#293,#300,#307));
@@ -322,7 +323,7 @@ DATA;
 #309 = AXIS2_PLACEMENT_3D('',#310,#311,#312);
 #310 = CARTESIAN_POINT('',(40.,-4.33E-15,-27.));
 #311 = DIRECTION('',(1.1E-16,-1.,1.1E-16));
-#312 = DIRECTION('',(1.,1.1E-16,-4.84E-32));
+#312 = DIRECTION('',(1.,1.1E-16,0.));
 #313 = ADVANCED_FACE('',(#314,#330,#333),#336,.T.);
 #314 = FACE_BOUND('',#315,.T.);
 #315 = EDGE_LOOP('',(#316,#317,#323,#324));

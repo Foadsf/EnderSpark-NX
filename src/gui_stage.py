@@ -136,7 +136,13 @@ def step_sheetmetal():
     doc.save()
     shot("ES_HD_101_SteelFrame.png", doc)
     out["steel_frame"] = r
-    # ---- aluminium Y bearing + motor holder: 6 mm 6082 plate, CNC cut, flexure clamps
+    out["alu_holder"] = build_alu_holder()
+    return out
+
+
+def build_alu_holder():
+    """Aluminium Y bearing + motor holder: 6 mm 6082 plate, CNC cut, flexure clamps."""
+    from nxstyle import sheetmetal_ui
     sheetmetal_ui.set_preferences(B.val("yal_t"), 6.0, 0.41)
     doc, body = B.new_part("parts/yaxis", "ES_YA_204_YBearingMotorHolderAlu", "Y bearing + motor holder (aluminium)",
                            {"PartNumber": "ES-YA-204", "Description": "Y bearing and motor holder, 6 mm aluminium plate "
@@ -166,8 +172,10 @@ def step_sheetmetal():
                                ((sq * math.sqrt(2), f"{x('ym_sq')} * sqrt(2)"), "ym_s3_a0", "ym_s3_a1")):
         B.arc_slot(sk, (px, py), (r_s, re_s), w, (B.val(a0), x(a0)), (B.val(a1), x(a1)))
     tab = base_wall(doc, body, sk, "yal_t")
-    # bearing clamp tongue (left of the lobe) and its relief, then the flexure slits. Their Y follows the bearing
-    # axis yal_by (measured at 34.5 upstream): ECO-001 moved the axis and fixed Y left a sliver cut off by the slit
+    # bearing clamp tongue (left of the lobe), then the flexure slits. Their Y follows the bearing axis yal_by
+    # (measured at 34.5 upstream): ECO-001 moved the axis and fixed Y left a sliver cut off by the slit.
+    # ECO-002: no 'ClampRelief' pocket. Upstream's r5 at (12.391, 38.288) is a convex rounding of the lobe (material
+    # inside it); pocketing the Ø10 disc cut a notch into the bearing ring and left a 0.20 mm web (DFM error).
     def by(y):
         d = y - 34.5
         return (B.val("yal_by") + d, f"{x('yal_by')} {'+' if d >= 0 else '-'} {abs(d):.3f} mm")
@@ -176,9 +184,6 @@ def step_sheetmetal():
     B.polygon(s, [(0, by(19.908)), (tx, by(25.321)), (tx, by(37.411)), (6.891, by(37.411)), (7.391, by(38.288)),
                   (8.5, by(36.0)), (6.0, by(30.0)), (2.0, by(22.0))])   # outside the Ø19 bore (clearance check)
     B.pad(body, s, (B.val("yal_t"), x("yal_t")), "ClampTongue")
-    s = B.sketch(body, B.XY, "ReliefSketch")
-    B.circle(s, 12.391, by(38.288), (2 * B.val("yal_notch_r"), f"2 * {x('yal_notch_r')}"))
-    B.pocket(body, s, None, "ClampRelief", through=True, midplane=True)
     s = B.sketch(body, B.XY, "SlitSketch")
     sw = B.val("yal_slit")
     cw = B.val("yal_clamp_slit")
@@ -187,26 +192,39 @@ def step_sheetmetal():
     B.rect(s, (-0.5, None), (-10.0, None), (8.5, None), (sw, x("yal_slit")))                      # screw -> edge
     B.rect(s, (-0.5, None), (10.0, None), (8.5, None), (sw, x("yal_slit")))
     B.rect(s, (1.0, None), by(34.5), (10.0, None), (cw, x("yal_clamp_slit")))                     # bearing clamp
-    for (ax, ay), (bx, by) in (((64.80, -10.33), (61.02, -14.10)), ((86.61, -8.79), (88.60, -10.29)),
-                               ((85.28, 10.16), (88.96, 13.84)), ((65.77, 11.05), (63.57, 13.69))):
-        d = V(bx - ax, by - ay, 0)
-        L = d.Length
+    for (ax, ay), (bx2, by2) in (((64.80, -10.33), (61.02, -14.10)), ((86.61, -8.79), (88.60, -10.29)),
+                                 ((85.28, 10.16), (88.96, 13.84)), ((65.77, 11.05), (63.57, 13.69))):
+        d = V(bx2 - ax, by2 - ay, 0)
         d.normalize()
         nrm = V(-d.y, d.x, 0) * (sw / 2)
         e = d * 0.6
-        B.polygon(s, [(ax - e.x + nrm.x, ay - e.y + nrm.y), (bx + e.x + nrm.x, by + e.y + nrm.y),
-                      (bx + e.x - nrm.x, by + e.y - nrm.y), (ax - e.x - nrm.x, ay - e.y - nrm.y)])
+        B.polygon(s, [(ax - e.x + nrm.x, ay - e.y + nrm.y), (bx2 + e.x + nrm.x, by2 + e.y + nrm.y),
+                      (bx2 + e.x - nrm.x, by2 + e.y - nrm.y), (ax - e.x - nrm.x, ay - e.y - nrm.y)])
     slits = B.pocket(body, s, None, "FlexureSlits", through=True, midplane=True)
-    slits_name = slits.Name
+    doc.recompute()
+    # upstream's r0.5 where the upper jaw's top edge (2.911 above the bearing axis) meets the lobe's flank: the
+    # concave vertical edge there (DFM: sharp internal corner 69.07 deg)
+    yj = B.val("yal_by") + 2.911
+    cands = [(i, e) for i, e in enumerate(slits.Shape.Edges, 1)
+             if type(e.Curve).__name__ == "Line" and abs(abs(e.tangentAt(e.FirstParameter).z) - 1) < 1e-6
+             and 6.0 < e.Vertexes[0].Point.x < 7.2 and abs(e.Vertexes[0].Point.y - yj) < 0.05]
+    if len(cands) != 1:
+        raise RuntimeError(f"alu holder: expected one jaw/lobe corner edge for the r0.5 round, found "
+                           f"{[(i, round(e.Vertexes[0].Point.x, 3)) for i, e in cands]}")
+    edge = f"Edge{cands[0][0]}"
+    rnd = body.newObject("PartDesign::Fillet", "ClampCornerRound")
+    rnd.Base = (slits, [edge])
+    rnd.Radius = 0.5
+    doc.recompute()
+    final_name = rnd.Name
     r = B.finish(doc, body, "y_bearing_pmotor_holder_ender_3v2_alu.json", tol_vol=0.03,
-                 note="SheetMetal base wall + clamp tongue + slits; slit-end radii r0.5 and the tongue's r2/r5 blends "
-                      "simplified")
+                 note="SheetMetal base wall + clamp tongue + slits + r0.5 jaw round; slit-end radii r0.5, the lips' "
+                      "r2 and upstream's convex r5 lobe rounding simplified")
     doc = App.getDocument("ES_YA_204_YBearingMotorHolderAlu")
-    r.update(flat_pattern_dxf(doc, doc.getObject(slits_name), "ES_YA_204_YBearingMotorHolderAlu"))
+    r.update(flat_pattern_dxf(doc, doc.getObject(final_name), "ES_YA_204_YBearingMotorHolderAlu"))
     doc.save()
     shot("ES_YA_204_YBearingMotorHolderAlu.png", doc)
-    out["alu_holder"] = r
-    return out
+    return r
 
 
 # ------------------------------------------------------------------ laser-cut tank
@@ -1112,7 +1130,195 @@ def step_plm():
     return out
 
 
+UPSTREAM_ALU = os.path.join(os.path.dirname(ROOT), "EnderSpark", "Parts", "Sheetmetal",
+                            "y bearing +motor holder ender 3v2_alu.STEP")
+
+
+def min_wall(shape, process="CNC Profile Cutting", material="Aluminium 6082"):
+    """DFM add-on run on a shape: the thinnest wall/web it reports, and the error/warning counts."""
+    from OCP.gp import gp_Dir
+    from freecad.DFM.app.analysis_runner import AnalysisRunner
+    from freecad.DFM.core.registries.process_registry import ProcessRegistry
+    ProcessRegistry.get_instance().discover_processes()    # the user processes from dfm/ (copied by step dfm)
+    res = AnalysisRunner().run_analysis(process, material, shape, PULL_DIRECTION=gp_Dir(0, 0, 1),
+                                        PRINT_ORIENTATION=gp_Dir(0, 0, 1))
+    walls = [c.value for c in res if c.rule_id.name == "MIN_WALL_THICKNESS" and isinstance(c.value, (int, float))]
+    counts = {}
+    for c in res:
+        k = f"{c.rule_id.name}:{c.severity.name}"
+        counts[k] = counts.get(k, 0) + 1
+    return {"min_wall_mm": round(min(walls), 3) if walls else None, "findings": counts}
+
+
+def step_dfm_compare():
+    """The same DFM rules on upstream's STEP and on the rebuilt part (same coordinates: the rebuild matches the
+    STEP's bounding box), so each finding is traced to upstream's design or to the rebuild."""
+    import Part
+    from OCP.gp import gp_Dir
+    from freecad.DFM.app.analysis_runner import AnalysisRunner
+    from freecad.DFM.core.registries.process_registry import ProcessRegistry
+    ProcessRegistry.get_instance().discover_processes()
+    up_root = os.path.join(os.path.dirname(ROOT), "EnderSpark")
+    rows = []
+
+    def run_on(shape, proc, mat, pull):
+        res = AnalysisRunner().run_analysis(proc, mat, shape, PULL_DIRECTION=gp_Dir(*pull), PRINT_ORIENTATION=gp_Dir(*pull))
+        counts, walls = {}, []
+        for c in res:
+            if c.severity.name in ("ERROR", "WARNING"):
+                k = f"{c.rule_id.name}:{c.severity.name}"
+                counts[k] = counts.get(k, 0) + 1
+            if c.rule_id.name == "MIN_WALL_THICKNESS" and isinstance(c.value, (int, float)):
+                walls.append(c.value)
+        return {"findings": counts, "min_wall_mm": round(min(walls), 3) if walls else None}
+    for name, proc, mat, pull in DFM_PARTS:
+        r = {"part": name}
+        try:
+            with open(os.path.join(ROOT, "verification", name + ".json"), encoding="utf-8") as fh:
+                ref = json.load(fh)["reference"]
+            r["upstream"] = run_on(Part.read(os.path.join(up_root, *ref.split("/"))), proc, mat, pull)
+            doc, body = open_part(name)
+            r["rebuild"] = run_on(body.Shape, proc, mat, pull)
+        except Exception as ex:
+            r["exception"] = f"{type(ex).__name__}: {ex}"
+        rows.append(r)
+        log("DFM compare", name, r.get("upstream"), r.get("rebuild"), r.get("exception", ""))
+    with open(os.path.join(ROOT, "verification", "dfm_compare.json"), "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, indent=1)
+    return rows
+
+
+def step_eco002():
+    """ECO-002 on ES-YA-204: the 'ClampRelief' pocket removed a Ø10 disc at (12.39, 38.29); upstream's r5 there is a
+    convex rounding of the lobe (material inside it), so the pocket cut a notch into the bearing ring and left a
+    0.20 mm web (DFM: MIN_WALL_THICKNESS error). The same DFM check on upstream's STEP separates the cause."""
+    import Part
+    from strata.project import Project
+    from nxstyle import pmi_ui
+    name = "ES_YA_204_YBearingMotorHolderAlu"
+    out = {}
+    up = Part.read(UPSTREAM_ALU)
+    out["dfm_upstream"] = min_wall(up)
+    B.open_master()
+    doc, body = open_part(name)
+    out["dfm_before"] = min_wall(body.Shape)
+    if not out["dfm_before"]["findings"].get("MIN_WALL_THICKNESS:ERROR"):
+        out["skipped"] = "the released holder has no thin-web error: nothing to change"
+        return out
+    # rebuild from the corrected source (build_alu_holder: no relief pocket, r0.5 jaw round), at the current
+    # master values (ECO-001's bearing axis), then its PMI and drawing as in step pmi
+    vpath = os.path.join(ROOT, "verification", name + ".json")
+    rev_a_check = open(vpath, encoding="utf-8").read()          # the upstream comparison stays the rev A one
+    App.closeDocument(doc.Name)
+    out["rebuild"] = {k: v for k, v in build_alu_holder().items() if k in ("volume", "volume_dev_pct", "solids", "pass")}
+    os.replace(vpath, os.path.join(ROOT, "verification", name + "_revC.json"))
+    with open(vpath, "w", encoding="utf-8") as fh:
+        fh.write(rev_a_check)
+    _, number, build, views, scale = next(p for p in PMI_PARTS if p[0] == name)
+    doc, body, r = pmi_on(name, build)
+    out["pmi"] = {"pmi": r["pmi"], "invalid": r["invalid"]}
+    sp = os.path.join(ROOT, "export", "step_ap242", f"{name}.step")
+    pmi_ui.export_step(doc, sp)
+    out["drawing"] = drawing(doc, body, views, scale, number, name)
+    doc.save()
+    nsol = len(body.Shape.Solids)
+    out["check"] = {"solids": nsol, "valid": body.Shape.isValid(), "volume": round(body.Shape.Volume, 2),
+                    "errors": [f"{o.Name}: {o.State}" for o in doc.Objects if "Invalid" in o.State or "Error" in o.State]}
+    if nsol != 1 or not body.Shape.isValid() or out["check"]["errors"]:
+        raise RuntimeError(f"ECO-002: not one valid solid: {out['check']}")
+    out["dfm_after"] = min_wall(body.Shape)
+    # gate: the change must remove the thin-web error
+    if (out["dfm_after"]["findings"].get("MIN_WALL_THICKNESS:ERROR", 0)
+            >= out["dfm_before"]["findings"].get("MIN_WALL_THICKNESS:ERROR", 0)):
+        raise RuntimeError(f"ECO-002: DFM thin-web error not removed: {out['dfm_after']}")
+    # still the upstream part (shape comparison as at the rebuild; the bearing axis differs by ECO-001's 0.5 mm)
+    with open(os.path.join(B.REF, "y_bearing_pmotor_holder_ender_3v2_alu.json"), encoding="utf-8") as fh:
+        ref = json.load(fh)
+    out["volume_vs_upstream_pct"] = round(100 * (body.Shape.Volume - ref["volume"]) / ref["volume"], 2)
+    out["pmi_invalid"] = [o.Label for o in pmi_ui.all_pmi(doc) if not o.Valid]
+    proj = Project.locate(os.path.join(ROOT, "params", "EnderSpark_Params.FCStd"))
+    proj.record()
+    v2 = next(v for v in proj.versions() if v.name == "V2")
+    v3 = next((v for v in proj.versions() if v.name == "V3"), None) or \
+        proj.create_version("V3", "ECO-002: Y holder clamp relief removed (0.20 mm web, DFM error)")
+    out["compare_V2_V3"] = {k: str(v)[:300] for k, v in proj.diff(v2.sha, v3.sha).items() if "packages" not in k}
+    rels = {(r.part_number, r.revision): r for r in proj.releases()}
+    relC = rels.get(("ES-YA-204", "C")) or proj.release(v3, proj.rel(part_path(name)), "ES-YA-204",
+                                                         description="ECO-002: clamp relief removed")
+    relB = rels[("ES-YA-204", "B")]
+    if relB.state != "Obsolete":
+        proj.set_release_state(relB, "Obsolete", comment="Replaced by rev C (ECO-002)")
+    out["rev_C"] = publish_release(proj, relC, os.path.join(ROOT, "packages"))
+    relB = next(r for r in proj.releases() if r.part_number == "ES-YA-204" and r.revision == "B")
+    out["rev_B_reissued"] = publish_release(proj, relB, os.path.join(ROOT, "packages", "reissued"))
+    out["register"] = [(r.part_number, r.revision, r.state, r.version) for r in proj.releases()]
+    out["versions"] = [v.name for v in proj.versions()]
+    log("ECO-002", out["dfm_upstream"], out["dfm_before"], out["dfm_after"], out["check"])
+    return out
+
+
 # ------------------------------------------------------------------ STEP exports
+def scene_size(doc):
+    """Bounding box of what the 3D view actually draws (Coin scene graph), in mm: a check on the display,
+    independent of the model shapes that clearance and claims read through the links."""
+    from pivy import coin
+    v = Gui.getDocument(doc.Name).ActiveView
+    act = coin.SoGetBoundingBoxAction(v.getViewer().getSoRenderManager().getViewportRegion())
+    act.apply(v.getSceneGraph())
+    box = act.getBoundingBox()
+    if box.isEmpty():
+        return None
+    lo, hi = box.getMin().getValue(), box.getMax().getValue()
+    return [round(hi[i] - lo[i], 1) for i in range(3)]
+
+
+def step_display():
+    """Part documents saved by the headless build have no GuiDocument.xml; opened through the assembly links,
+    their bodies drew nothing (only the GUI-built tank showed). Open and save each part in the GUI so it carries
+    its display state, then reopen the machine and measure what the view draws."""
+    out = {"parts": {}}
+    # control: what the machine draws before the fix (expected: only the tank, about 244 x 244 x 100)
+    doc = App.openDocument(os.path.join(ROOT, "assy", "ES_AS_000_Machine.FCStd"))
+    doc.recompute()
+    pump(1500)
+    out["before"] = {"scene_mm": scene_size(doc)}
+    log("display before", out["before"])
+    for name in [n for n in App.listDocuments()]:
+        App.closeDocument(name)
+    for root, _, files in os.walk(os.path.join(ROOT, "parts")):
+        for f in sorted(files):
+            if not f.endswith(".FCStd"):
+                continue
+            path = os.path.join(root, f)
+            import zipfile
+            with zipfile.ZipFile(path) as z:
+                had = "GuiDocument.xml" in z.namelist()
+            doc = App.openDocument(path)
+            doc.recompute()
+            for body in [o for o in doc.Objects if o.TypeId == "PartDesign::Body"]:
+                body.ViewObject.Visibility = True
+                if body.Tip is not None:
+                    body.Tip.ViewObject.Visibility = True
+            doc.save()
+            with zipfile.ZipFile(path) as z:
+                now = "GuiDocument.xml" in z.namelist()
+            out["parts"][f[:-6]] = {"gui_before": had, "gui_after": now}
+            App.closeDocument(doc.Name)
+    for name in [n for n in App.listDocuments()]:
+        App.closeDocument(name)
+    import layout as L
+    for asm in ("ES_AS_000_Machine",) + tuple(s[0] for s in L.SUBASSEMBLIES):
+        doc = App.openDocument(os.path.join(ROOT, "assy", asm + ".FCStd"))
+        doc.recompute()
+        pump(1500)
+        shot(f"{asm}.png", doc)
+        out[asm] = {"scene_mm": scene_size(doc)}
+        log("display", asm, out[asm])
+        for name in [n for n in App.listDocuments()]:
+            App.closeDocument(name)
+    return out
+
+
 def step_exports():
     import Import
     out = {}
@@ -1147,7 +1353,8 @@ def step_exports():
 
 
 STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank, "assemblies": step_assemblies, "pmi": step_pmi,
-         "dfm": step_dfm, "plm": step_plm, "exports": step_exports}
+         "dfm": step_dfm, "plm": step_plm, "exports": step_exports, "display": step_display,
+         "eco002": step_eco002, "dfm_compare": step_dfm_compare}
 
 
 def standard_unit_schema():

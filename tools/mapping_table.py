@@ -9,6 +9,8 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows = []
 for f in sorted(glob.glob(os.path.join(ROOT, "verification", "ES_*.json"))):
+    if os.path.basename(f).endswith("_revC.json"):      # a later revision's comparison, not the rebuild's
+        continue
     r = json.load(open(f, encoding="utf-8"))
     if "reference" not in r:
         continue
@@ -17,7 +19,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "verification", "ES_*.json"))):
     rows.append((r["reference"], doc, os.path.relpath(path, ROOT).replace("\\", "/") if path else "", r))
 print("| Upstream STEP | Parametric part | Volume (rebuilt / upstream) mm³ | Δ volume | Δ bbox mm | Sketches fully constrained | Check | Note |")
 print("|---|---|---|---|---|---|---|---|")
-for ref, doc, path, r in sorted(rows):
+for ref, doc, path, r in sorted(rows, key=lambda t: (t[0], t[1])):
     tol = r.get("tolerance", {})
     print(f"| `{ref}` | [{doc}]({path}) | {r['volume']:.2f} / {r['ref_volume']:.2f} | {r['volume_dev_pct']:+.2f} % | "
           f"{r['bbox_dev_mm']:.3f} | {r.get('sketches_fully_constrained', '')} | "
