@@ -426,6 +426,10 @@ def ground(asm, link):
         JointObject.GroundedJoint(j, link)
         if App.GuiUp:
             JointObject.ViewProviderGroundedJoint(j.ViewObject)
+            # the grounded joint draws a red padlock in the 3D view: hidden, so views and screenshots are clean
+            # (the joint still holds; show it again with Space on the Joints folder)
+            j.ViewObject.Visibility = False
+            jg.ViewObject.Visibility = False
         return j.Name
     except Exception as ex:
         log("ground failed", ex)
@@ -1474,7 +1478,12 @@ def step_display():
         doc.recompute()
         pump(1500)
         shot(f"{asm}.png", doc)
-        out[asm] = {"scene_mm": scene_size(doc)}
+        # joint markers must come back hidden from the saved file (counted over every open document, so the
+        # sub-assemblies' joints that show through the machine's links count too)
+        shown = [f"{d.Name}:{o.Name}" for d in App.listDocuments().values() for o in d.Objects
+                 if (o.TypeId == "Assembly::JointGroup" or hasattr(o, "ObjectToGround"))
+                 and getattr(o, "ViewObject", None) is not None and o.ViewObject.Visibility]
+        out[asm] = {"scene_mm": scene_size(doc), "joint_markers_shown": shown}
         log("display", asm, out[asm])
         for name in [n for n in App.listDocuments()]:
             App.closeDocument(name)
