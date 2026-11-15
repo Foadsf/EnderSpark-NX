@@ -1,0 +1,33 @@
+Part number,Description,Qty,Make/Buy,Material,Process,Mass each g,Document,Used in,Upstream
+ES-EB-501,Arc generator front panel with engraved labels,1,make,PETG,FDM print,8.38,parts/ebox/ES_EB_501_FrontPanel.FCStd,ES_AS_500_EBox,Parts/Printed parts/Board/text plate.STEP
+ES-EB-502,Front panel labels printed in a second colour,1,make,PLA (contrast colour),"FDM print, colour change",0.04,parts/ebox/ES_EB_502_LabelInlay.FCStd,ES_AS_500_EBox,Parts/Printed parts/Board/aluminium box_text.STEP
+ES-EB-503,Panel plug holding an RJ45 keystone jack in the 22 mm hole,1,make,PETG,FDM print,2.44,parts/ebox/ES_EB_503_RJ45Plug.FCStd,ES_AS_500_EBox,Parts/Printed parts/Board/rj45plug.STEP
+ES-FR-921,"Extrusion 4040, Y rail (nominal length)",1,buy,aluminium 6063-T5,purchased,,parts/frame/ES_FR_921_Ext4040_YRail.FCStd,ES_AS_900_Ender3V2Frame,
+ES-FR-922,"Extrusion 2040, base crossbar (nominal length)",2,buy,aluminium 6063-T5,purchased,,parts/frame/ES_FR_922_Ext2040_Cross.FCStd,ES_AS_900_Ender3V2Frame,
+ES-FR-923,"Extrusion 2040, Z upright (nominal length)",2,buy,aluminium 6063-T5,purchased,,parts/frame/ES_FR_923_Ext2040_Upright.FCStd,ES_AS_900_Ender3V2Frame,
+ES-FR-924,"Extrusion 2020, top bar (nominal length)",1,buy,aluminium 6063-T5,purchased,,parts/frame/ES_FR_924_Ext2020_Top.FCStd,ES_AS_900_Ender3V2Frame,
+ES-FR-925,"Extrusion 2020, X beam (nominal length)",1,buy,aluminium 6063-T5,purchased,,parts/frame/ES_FR_925_Ext2020_XBeam.FCStd,ES_AS_900_Ender3V2Frame,
+ES-HD-101,"Wire feeder steel frame, 4 mm S235 sheet, laser cut, powder coated (insulating)",1,make,"S235JR steel, powder coated","sheet metal, laser cut",82.21,parts/head/ES_HD_101_SteelFrame.FCStd,ES_AS_100_Head,Parts/Sheetmetal/Steel framev5.STEP
+ES-HD-102,Wire feeder frame carrying the extruder and tensioner motors,1,make,PETG,FDM print,83.38,parts/head/ES_HD_102_FeederFrame.FCStd,ES_AS_100_Head,Parts/Printed parts/Head/plastic framev5.STEP
+ES-HD-103,"X carriage on the MGN12H block, carries the feeder",1,make,PETG,FDM print,11.44,parts/head/ES_HD_103_XCarriage.FCStd,ES_AS_100_Head,Parts/Printed parts/Head/xcarriage for v2.STEP
+ES-HD-104,X motor support (NEMA 17) with the 1:3 belt reduction,1,make,PETG,FDM print,32.31,parts/head/ES_HD_104_XMotorSupport.FCStd,ES_AS_300_XDrive,Parts/Printed parts/Head/X motor support.STEP
+ES-HD-105,"X lead-screw bearing holder (F688), left, with the M4 tab",1,make,PETG,FDM print,8.27,parts/head/ES_HD_105_XBearingHolderL.FCStd,ES_AS_300_XDrive,Parts/Printed parts/Head/xbearingholder left.STEP
+ES-HD-106,"X lead-screw bearing holder (F688), right",1,make,PETG,FDM print,5.23,parts/head/ES_HD_106_XBearingHolderR.FCStd,ES_AS_300_XDrive,Parts/Printed parts/Head/xbearingholder right.STEP
+ES-HD-107,Upper water nozzle around the ruby wire guide; water enters at the 4 mm inlet,1,make,PLA,FDM print,3.72,parts/head/ES_HD_107_WaterNozzle.FCStd,ES_AS_100_Head,Parts/Printed parts/Head/water_nozzle.STEP
+ES-HD-108,"Lower wire guide block (brass), holds the 0.4 mm brass nozzle that pushes the wire onto the ceramic bearing",2,make,CuZn39Pb3 brass,CNC machined,13.3,parts/head/ES_HD_108_WireGuide.FCStd,ES_AS_100_Head,Parts/Printed parts/Head/wire guide brass.STEP
+ES-HD-109,Spacer 20/5 x 12,1,make,PETG,FDM print,4.49,parts/head/ES_HD_109_Spacer.FCStd,ES_AS_100_Head,Parts/Printed parts/Head/spacer.STEP
+ES-PP-901,"Tr8x2 anti-backlash nut (plastic), purchased",2,buy,POM,purchased,2.09,parts/std/ES_PP_901_Tr8AntiBacklashNut.FCStd,"ES_AS_200_YAxis, ES_AS_300_XDrive",Parts/Printed parts/Head/Tr8x2 nut set.STEP
+ES-PP-902,"Linear rail MGN12, 300 mm",1,buy,steel,purchased,,parts/std/ES_PP_902_MGN12Rail.FCStd,ES_AS_300_XDrive,
+ES-PP-903,MGN12H carriage block,1,buy,steel,purchased,,parts/std/ES_PP_903_MGN12HBlock.FCStd,ES_AS_300_XDrive,
+ES-PP-904,NEMA 17 stepper 42x40,3,buy,steel/aluminium,purchased,,parts/std/ES_PP_904_Nema17.FCStd,"ES_AS_100_Head, ES_AS_200_YAxis",
+ES-PP-905,"T8x2 lead screw, 2 mm lead",1,buy,stainless steel,purchased,,parts/std/ES_PP_905_LeadScrewX.FCStd,ES_AS_300_XDrive,
+ES-PP-906,"T8x2 lead screw, 2 mm lead",1,buy,stainless steel,purchased,,parts/std/ES_PP_906_LeadScrewY.FCStd,ES_AS_200_YAxis,
+ES-PP-907,Bearing 698 (8x19x6),2,buy,steel / ceramic,purchased,,parts/std/ES_PP_907_Bearing698.FCStd,ES_AS_200_YAxis,
+ES-PP-909,Hybrid ceramic bearing 625 (5x16x5),2,buy,steel / ceramic,purchased,,parts/std/ES_PP_909_Bearing625Ceramic.FCStd,ES_AS_100_Head,
+ES-PP-910,"GT2 pulley 60T, 8 mm bore",1,buy,aluminium,purchased,,parts/std/ES_PP_910_PulleyGT2_60T.FCStd,ES_AS_200_YAxis,
+ES-PP-911,"GT2 pulley 20T, 5 mm bore",1,buy,aluminium,purchased,,parts/std/ES_PP_911_PulleyGT2_20T.FCStd,ES_AS_200_YAxis,
+ES-TK-401,"Tank fixture plate, 11x11 M4 nut traps",1,make,PLA,FDM print,282.07,parts/tank/ES_TK_401_FixturePlate.FCStd,ES_AS_400_Tank,Parts/Printed parts/Tank/Plate.STEP
+ES-TK-403,Outside corner brace for the 5 mm acrylic tank,4,make,PLA,FDM print,5.03,parts/tank/ES_TK_403_CornerBrace.FCStd,ES_AS_400_Tank,Parts/Printed parts/Tank/Equerre.STEP
+ES-TK-410,"Water tank, five 5 mm acrylic panels with tabs and slots",1,make,PMMA (cast acrylic) 5 mm,"laser cut, solvent welded + silicone",,parts/tank/ES_TK_410_WaterTank.FCStd,ES_AS_400_Tank,Parts/Water_container.svg
+ES-YA-201,Y lead-screw end bearing holder (698),1,make,PETG,FDM print,11.3,parts/yaxis/ES_YA_201_YBearingHolder.FCStd,ES_AS_200_YAxis,Parts/Printed parts/Head/y bearing holder ender 3v2.STEP
+ES-YA-204,"Y bearing and motor holder, 6 mm aluminium plate with flexure clamps",1,make,EN AW-6082-T6,"sheet/plate, CNC profile cut",50.42,parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd,ES_AS_200_YAxis,Parts/Sheetmetal/y bearing +motor holder ender 3v2_alu.STEP

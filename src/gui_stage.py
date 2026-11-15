@@ -348,7 +348,676 @@ def step_tank():
     return res
 
 
-STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank}
+# ------------------------------------------------------------------ assemblies
+def part_path(name):
+    for root, _, files in os.walk(os.path.join(ROOT, "parts")):
+        if name + ".FCStd" in files:
+            return os.path.join(root, name + ".FCStd")
+    raise FileNotFoundError(name)
+
+
+def part_targets(name):
+    """What a component links to: the part's Body, or (the tank) its joined panels."""
+    doc = App.listDocuments().get(name) or App.openDocument(part_path(name))
+    bodies = [o for o in doc.Objects if o.TypeId == "PartDesign::Body"]
+    if bodies:
+        return [bodies[0]]
+    gen = [o for o in doc.Objects if o.Name.endswith("_tab") or o.Label.endswith("_tab")]
+    return gen or [o for o in doc.Objects if o.isDerivedFrom("Part::Feature") and o.Visibility]
+
+
+def new_assembly(name, label):
+    path = os.path.join(ROOT, "assy", name + ".FCStd")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if name in App.listDocuments():
+        App.closeDocument(name)
+    if os.path.exists(path):
+        os.remove(path)
+    doc = App.newDocument(name)
+    doc.saveAs(path)
+    asm = doc.addObject("Assembly::AssemblyObject", "Assembly")
+    asm.Label = label
+    return doc, asm
+
+
+def ground(asm, link):
+    """NX Fix: FreeCAD's Grounded joint on the first component."""
+    try:
+        import JointObject
+        jg = next((o for o in asm.Group if o.TypeId == "Assembly::JointGroup"), None) or \
+            asm.newObject("Assembly::JointGroup", "Joints")
+        j = jg.newObject("App::FeaturePython", "GroundedJoint")
+        JointObject.GroundedJoint(j, link)
+        if App.GuiUp:
+            JointObject.ViewProviderGroundedJoint(j.ViewObject)
+        return j.Name
+    except Exception as ex:
+        log("ground failed", ex)
+        return None
+
+
+def add_component(asm, target, label, placement):
+    link = asm.newObject("App::Link", "Link")
+    link.LinkedObject = target
+    link.Label = label
+    link.Placement = placement
+    return link
+
+
+def step_assemblies():
+    import layout as L
+    importlib.reload(L)
+    from nxstyle import clearance, claims
+    out = {"subassemblies": {}}
+    sub_docs = {}
+    for name, label, comps, _ in L.SUBASSEMBLIES:
+        doc, asm = new_assembly(name, label)
+        links = []
+        for pdoc, clabel, pl in comps:
+            for i, t in enumerate(part_targets(pdoc)):
+                links.append(add_component(asm, t, clabel if i == 0 else f"{clabel} {i + 1}", pl))
+        g = ground(asm, links[0]) if links else None
+        doc.recompute()
+        doc.save()
+        sub_docs[name] = (doc, asm)
+        out["subassemblies"][name] = {"components": len(links), "grounded": g}
+        shot(f"{name}.png", doc)
+    # top level: the sub-assemblies as components of the machine
+    doc, asm = new_assembly("ES_AS_000_Machine", "EnderSpark wire EDM on Ender-3 V2")
+    tops = []
+    for name, label, _, pl in L.SUBASSEMBLIES:
+        tops.append(add_component(asm, sub_docs[name][1], label, pl))
+    ground(asm, tops[-1])                     # the printer frame is fixed
+    doc.recompute()
+    doc.save()
+    shot("ES_AS_000_Machine.png", doc)
+    # Assembly Clearance (NX): every solid, 1 mm clearance zone, touching pairs reported
+    cset = clearance.create(doc, objects=(), zone=1.0, label="Machine clearance")
+    clearance.perform(cset)
+    rows, gone = clearance.results_of(cset)
+    rep = clearance.report(cset)
+    with open(os.path.join(ROOT, "verification", "clearance_machine.txt"), "w", encoding="utf-8") as fh:
+        fh.write(rep if isinstance(rep, str) else json.dumps(rep, indent=1, default=str))
+    kinds = {}
+    for r in rows:
+        k = r.get("kind") if isinstance(r, dict) else getattr(r, "kind", str(r))
+        kinds[k] = kinds.get(k, 0) + 1
+    out["clearance_machine_level"] = {"pairs": len(rows), "by_kind": kinds}
+    doc.save()
+
+    def run_clearance(d, label, fname, rules=()):
+        cs = clearance.create(d, objects=(), zone=1.0, label=label)
+        if rules:
+            cs.PairRules = list(rules)            # NX: Exclude Pair
+        log("clearance", label, "rules", list(rules))
+        clearance.perform(cs)
+        rr, _ = clearance.results_of(cs)
+        txt = clearance.report(cs)
+        with open(os.path.join(ROOT, "verification", fname), "w", encoding="utf-8") as fh:
+            fh.write(txt if isinstance(txt, str) else json.dumps(txt, indent=1, default=str))
+        kk = {}
+        for r in rr:
+            k = r.get("kind") if isinstance(r, dict) else str(r)
+            kk[k] = kk.get(k, 0) + 1
+        d.save()
+        return {"pairs": len(rr), "by_kind": kk, "report": fname}
+    # inside each sub-assembly (its components are links in that document)
+    tank_rules = []
+    out["clearance_subassemblies"] = {}
+    for n, (d, a) in sub_docs.items():
+        rules = ()
+        if n == "ES_AS_400_Tank":   # the fixture plate rests on the slotted floor by design; computing that pair crashed FreeCAD
+            fp = next(o for o in d.Objects if o.TypeId == "App::Link" and o.Label == "Fixture plate")
+            rules = [f"{fp.Name}|{o.Name}=exclude" for o in d.Objects if o.TypeId == "App::Link" and o.Label.startswith("Water tank")]
+        out["clearance_subassemblies"][n] = run_clearance(d, f"{n} clearance", f"clearance_{n}.txt", rules)
+    # component level across the machine: NX-Style's clearance and claims take the open document's own
+    # solids, so a linked sub-assembly is one solid; a flattened copy lists every component at its place
+    fdoc, fasm = new_assembly("ES_AS_001_MachineComponents", "EnderSpark machine, flattened for analysis")
+    comp = {}
+    for name, label, comps, top in L.SUBASSEMBLIES:
+        comp[name] = []
+        for pdoc, clabel, pl in comps:
+            for i, t in enumerate(part_targets(pdoc)):
+                comp[name].append(add_component(fasm, t, f"{clabel}{'' if i == 0 else ' ' + str(i + 1)}",
+                                                top.multiply(pl)))
+    fdoc.recompute()
+    fp = next(o for o in comp["ES_AS_400_Tank"] if o.Label == "Fixture plate")
+    rules = [f"{fp.Name}|{o.Name}=exclude" for o in comp["ES_AS_400_Tank"] if o.Label.startswith("Water tank")]
+    out["clearance_components"] = run_clearance(fdoc, "Component clearance", "clearance_components.txt", rules)
+    # volume claims: each module owns the box round its parts; the wire path is a keep-out
+    import Part
+
+    def bbox_of(links):
+        bb = App.BoundBox()
+        for o in links:
+            bb.add(claims.global_shape(o).BoundBox)
+        return bb
+    owners = {"ES_AS_100_Head": "Head", "ES_AS_200_YAxis": "Y axis", "ES_AS_300_XDrive": "X drive",
+              "ES_AS_400_Tank": "Tank", "ES_AS_500_EBox": "Electronics", "ES_AS_900_Ender3V2Frame": "Frame"}
+    made = []
+    for name, owner in owners.items():
+        if name == "ES_AS_900_Ender3V2Frame":
+            continue                           # the printer frame is the reference, not a claimant
+        bb = bbox_of(comp[name])
+        m = 1.0
+        c = claims.create(fdoc, owner=owner, members=comp[name], size=(bb.XLength + 2 * m, bb.YLength + 2 * m,
+                                                                       bb.ZLength + 2 * m),
+                          placement=App.Placement(V(bb.XMin - m, bb.YMin - m, bb.ZMin - m), App.Rotation()),
+                          kind="Keep-in", margin=0.0)
+        made.append(c.Name)
+    # keep-out: the cutting wire between the lower guide (bearing tangent) and the nozzle exit, 4 x 6 mm
+    wire_x = -60 + 101.9 + B.val("brg625_d") / 2         # tangent of the lower ceramic bearing, machine X
+    ko = claims.create(fdoc, owner="Wire path", members=(), size=(4, 6, 50),
+                       placement=App.Placement(V(wire_x - 2, -52, 150), App.Rotation()), kind="Keep-out")
+    made.append(ko.Name)
+    findings, bad = claims.check(fdoc)
+    txt = claims.report(fdoc, findings)
+    with open(os.path.join(ROOT, "verification", "volume_claims.txt"), "w", encoding="utf-8") as fh:
+        fh.write(txt if isinstance(txt, str) else json.dumps(txt, indent=1, default=str))
+    kinds = {}
+    for f in findings:
+        kinds[f.get("kind")] = kinds.get(f.get("kind"), 0) + 1
+    out["volume_claims"] = {"claims": len(made), "findings": kinds}
+    fdoc.save()
+    shot("ES_AS_001_MachineComponents_claims.png", fdoc)
+    return out
+
+
+# ------------------------------------------------------------------ PMI, stack-up, drawings
+def open_part(name):
+    doc = App.listDocuments().get(name) or App.openDocument(part_path(name))
+    App.setActiveDocument(doc.Name)
+    Gui.ActiveDocument = Gui.getDocument(doc.Name)
+    body = next(o for o in doc.Objects if o.TypeId == "PartDesign::Body")
+    doc.recompute()
+    return doc, body
+
+
+def plane(body, axis, value, tol=1e-4, pick="largest"):
+    k = "xyz".index(axis)
+    hits = []
+    for i, f in enumerate(body.Shape.Faces, 1):
+        if type(f.Surface).__name__ != "Plane":
+            continue
+        n = f.normalAt(*f.Surface.parameter(f.CenterOfMass))
+        if abs(abs((n.x, n.y, n.z)[k]) - 1) < 1e-6 and abs((f.CenterOfMass.x, f.CenterOfMass.y, f.CenterOfMass.z)[k] - value) < tol:
+            hits.append((f.Area, f"Face{i}"))
+    if not hits:
+        raise LookupError(f"{body.Document.Name}: no plane {axis}={value}")
+    return max(hits)[1]
+
+
+def cylinder(body, d, near, tol=0.02):
+    """The cylindrical face of diameter d whose axis passes nearest the point near (x, y, z)."""
+    best = None
+    p = V(*near)
+    for i, f in enumerate(body.Shape.Faces, 1):
+        s = f.Surface
+        if type(s).__name__ != "Cylinder" or abs(2 * s.Radius - d) > tol:
+            continue
+        a = V(s.Axis)
+        a.normalize()
+        w = p - s.Center
+        dist = (w - a * w.dot(a)).Length
+        if best is None or dist < best[0]:
+            best = (dist, f"Face{i}")
+    if best is None or best[0] > 1.0:
+        raise LookupError(f"{body.Document.Name}: no cylinder d{d} near {near}")
+    return best[1]
+
+
+def pmi_on(name, build):
+    """Tolerancing ISO GPS + ISO 2768-mK, then the part's PMI; inspection plan and checks written out."""
+    from nxstyle import pmi, pmi_ui
+    doc, body = open_part(name)
+    for o in list(pmi_ui.all_pmi(doc)):
+        doc.removeObject(o.Name)
+    g = pmi_ui.folder(doc)
+    for prop, val in (("Standard", "ISO GPS"), ("GeneralTolerance", "ISO 2768-mK")):
+        if prop in g.PropertiesList:
+            try:
+                setattr(g, prop, val)
+            except Exception:
+                pass
+    made = build(doc, body, lambda kind, picks, **v: pmi_ui.create(kind, [(body, p) for p in picks], doc, **v))
+    doc.recompute()
+    anns = pmi_ui.annotations(doc)
+    std, general = pmi_ui.settings(doc)
+    issues = pmi.check(anns, std, general)
+    plan = pmi.inspection_plan(anns, general=general)
+    txt = pmi_ui.plan_text(doc)
+    with open(os.path.join(ROOT, "verification", f"{name}_inspection_plan.txt"), "w", encoding="utf-8") as fh:
+        fh.write(txt)
+    doc.save()
+    invalid = [o.Label for o in pmi_ui.all_pmi(doc) if not o.Valid]
+    return doc, body, {"pmi": len(pmi_ui.all_pmi(doc)), "invalid": invalid, "standard": std, "general": general,
+                       "characteristics": len(plan), "callouts": [o.Callout for o in pmi_ui.all_pmi(doc)],
+                       "checks": [list(i) for i in issues]}
+
+
+def pmi_alu_holder(doc, body, P):
+    by, bx = B.val("yal_by"), B.val("ya_bx")
+    mx, my = B.val("yal_mx"), B.val("ym_my")
+    top = B.val("yal_t")
+    A = plane(body, "z", 0.0)
+    bore = cylinder(body, 19, (bx, by, 3))
+    P("Datum Feature", [A], Letter="A")
+    P("Dimension", [bore], DimensionType="Diameter", Fit="H7", Envelope=True)
+    P("Datum Feature", [bore], Letter="B")
+    P("Feature Control Frame", [bore], Characteristic="Perpendicularity", Tolerance=0.02, ZoneDiameter=True,
+      DatumReferences=["A"])
+    P("Feature Control Frame", [A], Characteristic="Flatness", Tolerance=0.05)
+    mb = cylinder(body, 28, (mx, my, 3))
+    P("Dimension", [mb], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0)
+    P("Feature Control Frame", [mb], Characteristic="Position", Tolerance=0.1, ZoneDiameter=True,
+      DatumReferences=["A", "B"])
+    h = cylinder(body, 5.2, (10, 10, 3))
+    P("Dimension", [h], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0, Quantity=4)
+    P("Feature Control Frame", [h], Characteristic="Position", Tolerance=0.2, ZoneDiameter=True,
+      MaterialCondition="MMC", DatumReferences=["A", "B"])
+    P("Dimension", [A, plane(body, "z", top)], DimensionType="Distance", UpperDeviation=0.1, LowerDeviation=0.1)
+
+
+def pmi_printed_holder(doc, body, P):
+    bx, by = B.val("ya_bx"), B.val("ya_by")
+    A = plane(body, "z", B.val("ya_z0"))
+    seat = cylinder(body, 19, (bx, by, 3))
+    P("Datum Feature", [A], Letter="A")
+    P("Dimension", [seat], DimensionType="Diameter", Fit="H8", Envelope=True)
+    P("Datum Feature", [seat], Letter="B")
+    P("Feature Control Frame", [seat], Characteristic="Perpendicularity", Tolerance=0.05, ZoneDiameter=True,
+      DatumReferences=["A"])
+    P("Dimension", [plane(body, "z", 0.0, pick="seat"), plane(body, "z", B.val("ya_z0") + B.val("ya_t"))],
+      DimensionType="Distance", UpperDeviation=0.2, LowerDeviation=0.0)
+    h = cylinder(body, 5.2, (10, 10, 3))
+    P("Dimension", [h], DimensionType="Diameter", UpperDeviation=0.2, LowerDeviation=0.0, Quantity=2)
+    P("Feature Control Frame", [h], Characteristic="Position", Tolerance=0.3, ZoneDiameter=True,
+      MaterialCondition="MMC", DatumReferences=["A", "B"])
+
+
+def pmi_xbearing(doc, body, P):
+    bx, by, top = B.val("xb_bx"), B.val("xb_by"), B.val("xb_top")
+    A = plane(body, "z", top)
+    seat = cylinder(body, 16, (bx, by, 2))
+    P("Datum Feature", [A], Letter="A")
+    P("Dimension", [seat], DimensionType="Diameter", Fit="H7", Envelope=True)
+    P("Datum Feature", [seat], Letter="B")
+    P("Feature Control Frame", [seat], Characteristic="Perpendicularity", Tolerance=0.03, ZoneDiameter=True,
+      DatumReferences=["A"])
+    rec = cylinder(body, 18, (bx, by, 5))
+    P("Dimension", [rec], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0)
+    P("Dimension", [A, plane(body, "z", top - B.val("brg_f688_fdep"))], DimensionType="Distance",
+      UpperDeviation=0.1, LowerDeviation=0.0)
+    sc = cylinder(body, 8.5, (bx, by, -5))
+    P("Feature Control Frame", [sc], Characteristic="Concentricity", Tolerance=0.2, ZoneDiameter=True,
+      DatumReferences=["B"])
+
+
+def pmi_nozzle(doc, body, P):
+    A = cylinder(body, 16, (0, 10, 0))
+    P("Datum Feature", [A], Letter="A")
+    g = cylinder(body, 8, (0, 1, 0))
+    P("Dimension", [g], DimensionType="Diameter", Fit="H8", Envelope=True)
+    P("Feature Control Frame", [g], Characteristic="Concentricity", Tolerance=0.05, ZoneDiameter=True,
+      DatumReferences=["A"])
+    P("Dimension", [plane(body, "y", 0.0), plane(body, "y", B.val("wn_l") + B.val("wn_tip_l"))],
+      DimensionType="Distance", UpperDeviation=0.1, LowerDeviation=0.1)
+    P("Note", [plane(body, "y", 0.0)], Text=["Print in PLA, 0.1 mm layers, tip up", "Ruby guide bore: ream H8 after printing"])
+
+
+def pmi_wire_guide(doc, body, P):
+    A = plane(body, "z", 0.0)
+    C = plane(body, "y", B.val("wg_h"))
+    P("Datum Feature", [A], Letter="A")
+    P("Datum Feature", [C], Letter="C")
+    bore = cylinder(body, B.val("wg_hole_d"), (8.3, B.val("wg_axis_y"), B.val("wg_axis_z")))
+    P("Dimension", [bore], DimensionType="Diameter", Fit="H7", Envelope=True)
+    P("Feature Control Frame", [bore], Characteristic="Position", Tolerance=0.05, ZoneDiameter=True,
+      DatumReferences=["A", "C"])
+    P("Dimension", [plane(body, "x", 2.9), plane(body, "x", 6.1)], DimensionType="Distance",
+      UpperDeviation=0.1, LowerDeviation=0.0, Quantity=2)
+    P("Dimension", [A, plane(body, "z", B.val("wg_t"))], DimensionType="Distance", UpperDeviation=0.05,
+      LowerDeviation=0.05)
+
+
+def pmi_steel_frame(doc, body, P):
+    A = plane(body, "z", 0.0)
+    P("Datum Feature", [A], Letter="A")
+    P("Feature Control Frame", [A], Characteristic="Flatness", Tolerance=0.2)
+    hb = cylinder(body, 4, (36, 94.5, 2))
+    hc = cylinder(body, 4, (77, 94.5, 2))
+    P("Dimension", [hb], DimensionType="Diameter", UpperDeviation=0.1, LowerDeviation=0.0, Quantity=2)
+    P("Datum Feature", [hb], Letter="B")
+    P("Datum Feature", [hc], Letter="C")
+    ax = cylinder(body, 5, (101.9, 5, 2))
+    P("Dimension", [ax], DimensionType="Diameter", Fit="H7", Quantity=2)
+    P("Feature Control Frame", [ax], Characteristic="Position", Tolerance=0.1, ZoneDiameter=True,
+      DatumReferences=["A", "B", "C"])
+
+
+def wire_stackup(doc):
+    """Wire alignment along X: lower guide (tangent of the ceramic bearing on the steel frame's Ø5 axle)
+    against the upper guide (ruby holder on the feeder frame's M4 hole), both from datum B of the frame."""
+    from nxstyle import pmi_ui, stackup_ui
+    for s in stackup_ui.stackups(doc):
+        doc.removeObject(s.Name)
+    pos = next(o for o in pmi_ui.all_pmi(doc) if o.PMIType == "Feature Control Frame" and o.Characteristic == "Position")
+    rows = [
+        {"name": "Steel frame: datum B to lower-guide axle (basic)", "nominal": 65.9, "direction": 1, "plus": 0.0,
+         "minus": 0.0, "kind": "dimension", "source": "ES-HD-101 drawing, theoretically exact"},
+        {"name": "Lower-guide axle hole position (PMI)", "nominal": 0.0, "direction": 1, "kind": "position",
+         "pmi": pos.Name, "pmi_part": "tolerance", "plus": 0.05, "minus": 0.05},
+        {"name": "Axle in Ø5 H7 hole (floats)", "nominal": 0.0, "direction": 1, "plus": 0.01, "minus": 0.01,
+         "kind": "assembly shift", "source": "hole LMC 5.012 - axle MMC 4.992"},
+        {"name": "Ceramic bearing 625: outer radius", "nominal": 8.0, "direction": 1, "plus": 0.0, "minus": 0.004,
+         "kind": "dimension", "source": "ISO 492 normal class, D 16 0/-0.008"},
+        {"name": "Bearing radial clearance (C0)", "nominal": 0.0, "direction": 1, "plus": 0.0065, "minus": 0.0065,
+         "kind": "other", "source": "625 C0: 0.002-0.013"},
+        {"name": "Steel / feeder frame lap: M4 in Ø4.1 holes (floats)", "nominal": 0.0, "direction": 1, "plus": 0.075,
+         "minus": 0.075, "kind": "assembly shift", "source": "hole LMC 4.1 - screw MMC 3.95"},
+        {"name": "Feeder frame: lap hole to upper-guide M4 hole", "nominal": 72.0, "direction": -1, "plus": 0.1,
+         "minus": 0.1, "kind": "dimension", "source": "ES-HD-102, printed (FDM capability)"},
+        {"name": "Ruby guide holder: hole to wire axis", "nominal": 1.9, "direction": -1, "plus": 0.05, "minus": 0.05,
+         "kind": "dimension", "source": "holder not in upstream; required offset"},
+    ]
+    s = stackup_ui.create(doc, "Wire alignment X (lower vs upper guide)")
+    s.Direction = V(1, 0, 0)
+    stackup_ui.set_rows(s, rows, [])
+    s.CheckMinimum, s.Minimum, s.CheckMaximum, s.Maximum = True, -0.1, True, 0.1
+    doc.recompute()
+    rep = s.Report if "Report" in s.PropertiesList else ""
+    with open(os.path.join(ROOT, "verification", "stackup_wire_alignment.txt"), "w", encoding="utf-8") as fh:
+        fh.write(rep)
+    with open(os.path.join(ROOT, "verification", "stackup_wire_alignment.csv"), "w", encoding="utf-8") as fh:
+        for r in stackup_ui.csv_rows(s):
+            fh.write(",".join(f"\"{c}\"" for c in r) + "\n")
+    return {k: getattr(s, k) for k in ("Nominal", "WorstCaseMin", "WorstCaseMax", "RSSMin", "RSSMax", "AdjustedMin",
+                                       "AdjustedMax", "MonteCarloPPM", "Verdict", "Valid") if k in s.PropertiesList}
+
+
+def drawing(doc, body, views, scale, number, name):
+    """A3 sheet with base views, PMI inherited into them, ISO title block; PDF and DXF written."""
+    from nxstyle import pmi_ui, titleblock_ui
+    import TechDraw
+    for o in [o for o in doc.Objects if o.TypeId == "TechDraw::DrawPage"]:
+        for v in list(o.Views):
+            try:
+                doc.removeObject(v.Name)
+            except Exception:
+                pass
+        doc.removeObject(o.Name)
+    page = doc.addObject("TechDraw::DrawPage", "Sheet")
+    tpl = doc.addObject("TechDraw::DrawSVGTemplate", "Template")
+    tpl.Template = os.path.join(App.getResourceDir(), "Mod", "TechDraw", "Templates", "ISO", "A3_Landscape_ISO5457_advanced.svg")
+    page.Template = tpl
+    page.Label = f"{number} drawing"
+    made = []
+    for direction, xdir, pos in views:
+        v = doc.addObject("TechDraw::DrawViewPart", "View")
+        page.addView(v)
+        v.Source = [body]
+        v.Direction, v.XDirection = direction, xdir
+        v.ScaleType = "Custom"
+        v.Scale = scale
+        v.X, v.Y = pos
+        made.append(v)
+    doc.recompute()
+    pump(500)
+    inherited = 0
+    for v in made:
+        before = len(page.Views)
+        pmi_ui.inherit(v)
+        doc.recompute()
+        inherited += len(page.Views) - before
+    try:
+        values = titleblock_ui.info(page)
+        values.update({"title": body.Label, "part_number": number, "document_number": number,
+                       "material": getattr(body, "ES_Material", ""), "company": "EnderSpark-NX (CERN-OHL-S-2.0)"})
+        titleblock_ui.apply(page, values, template=titleblock_ui.iso_template(page))
+    except Exception as ex:
+        log("title block", number, ex)
+    doc.recompute()
+    pump(800)
+    os.makedirs(os.path.join(ROOT, "drawings"), exist_ok=True)
+    pdf = os.path.join(ROOT, "drawings", f"{name}.pdf")
+    dxf = os.path.join(ROOT, "drawings", f"{name}.dxf")
+    try:
+        import TechDrawGui
+        TechDrawGui.exportPageAsPdf(page, pdf)
+    except Exception as ex:
+        log("pdf", name, ex)
+    try:
+        TechDraw.writeDXFPage(page, dxf)
+    except Exception as ex:
+        log("dxf", name, ex)
+    doc.save()
+    return {"views": len(made), "inherited": inherited, "pdf": os.path.exists(pdf) and os.path.getsize(pdf),
+            "dxf": os.path.exists(dxf) and os.path.getsize(dxf)}
+
+
+TOP = (V(0, 0, 1), V(1, 0, 0))
+FRONT = (V(0, -1, 0), V(1, 0, 0))
+RIGHT = (V(1, 0, 0), V(0, 1, 0))
+
+PMI_PARTS = [  # name, part number, build, drawing views (direction, xdir, sheet position), scale
+    ("ES_YA_204_YBearingMotorHolderAlu", "ES-YA-204", pmi_alu_holder, [(*TOP, (200, 170)), (*FRONT, (200, 70))], 2.0),
+    ("ES_YA_201_YBearingHolder", "ES-YA-201", pmi_printed_holder, [(*TOP, (140, 160)), (*FRONT, (300, 160))], 2.5),
+    ("ES_HD_105_XBearingHolderL", "ES-HD-105", pmi_xbearing, [(*TOP, (140, 170)), (*FRONT, (300, 170))], 2.5),
+    ("ES_HD_107_WaterNozzle", "ES-HD-107", pmi_nozzle, [(*FRONT, (140, 160)), (*TOP, (300, 160))], 4.0),
+    ("ES_HD_108_WireGuide", "ES-HD-108", pmi_wire_guide, [(*TOP, (140, 170)), (*FRONT, (300, 170))], 5.0),
+    ("ES_HD_101_SteelFrame", "ES-HD-101", pmi_steel_frame, [(*TOP, (200, 150))], 2.0),
+]
+
+
+def step_pmi():
+    from nxstyle import pmi_ui
+    out = {}
+    for name, number, build, views, scale in PMI_PARTS:
+        r = {}
+        try:
+            doc, body, r = pmi_on(name, build)
+            if name == "ES_HD_101_SteelFrame":
+                r["stackup"] = wire_stackup(doc)
+            os.makedirs(os.path.join(ROOT, "export", "step_ap242"), exist_ok=True)
+            sp = os.path.join(ROOT, "export", "step_ap242", f"{name}.step")
+            try:
+                res = pmi_ui.export_step(doc, sp)
+                r["step_ap242"] = {"bytes": os.path.getsize(sp) if os.path.exists(sp) else 0, "result": str(res)[:400]}
+            except Exception as ex:
+                r["step_ap242"] = f"{type(ex).__name__}: {ex}"
+            r["drawing"] = drawing(doc, body, views, scale, number, name)
+            doc.save()
+        except Exception as ex:
+            r["exception"] = f"{type(ex).__name__}: {ex}"
+            r["trace"] = traceback.format_exc()[-1500:]
+        out[name] = r
+        log("PMI", name, r.get("pmi"), r.get("exception", ""))
+    return out
+
+
+# ------------------------------------------------------------------ DFM
+DFM_PARTS = [  # part, process, material, build / pull direction (part coordinates)
+    ("ES_HD_102_FeederFrame", "FDM 3D Printing", "PETG", (0, 0, 1)),
+    ("ES_HD_103_XCarriage", "FDM 3D Printing", "PETG", (0, 1, 0)),
+    ("ES_HD_104_XMotorSupport", "FDM 3D Printing", "PETG", (0, 1, 0)),
+    ("ES_HD_105_XBearingHolderL", "FDM 3D Printing", "PETG", (0, 0, 1)),
+    ("ES_HD_107_WaterNozzle", "FDM 3D Printing", "PLA", (0, 1, 0)),
+    ("ES_YA_201_YBearingHolder", "FDM 3D Printing", "PETG", (0, 0, 1)),
+    ("ES_YA_203_YBearingMotorHolder", "FDM 3D Printing", "PETG", (0, 0, 1)),
+    ("ES_TK_401_FixturePlate", "FDM 3D Printing", "PLA", (0, 0, 1)),
+    ("ES_TK_403_CornerBrace", "FDM 3D Printing", "PLA", (0, 0, 1)),
+    ("ES_EB_501_FrontPanel", "FDM 3D Printing", "PETG", (0, 0, 1)),
+    ("ES_YA_204_YBearingMotorHolderAlu", "CNC Profile Cutting", "Aluminium 6082", (0, 0, 1)),
+    ("ES_HD_101_SteelFrame", "CNC Profile Cutting", "Steel S235 (laser)", (0, 0, 1)),
+    ("ES_HD_108_WireGuide", "CNC Profile Cutting", "Default", (0, 0, 1)),
+]
+
+
+def step_dfm():
+    import shutil
+    from OCP.gp import gp_Dir
+    udir = os.path.join(App.getUserAppDataDir(), "dfm", "processes")
+    os.makedirs(udir, exist_ok=True)
+    for f in os.listdir(os.path.join(ROOT, "dfm")):
+        if f.endswith(".yaml"):
+            shutil.copy(os.path.join(ROOT, "dfm", f), os.path.join(udir, f))     # Process Library: user processes
+    from freecad.DFM.core.registries.process_registry import ProcessRegistry
+    from freecad.DFM.app.analysis_runner import AnalysisRunner
+    reg = ProcessRegistry.get_instance()
+    reg.discover_processes()
+    out = {"processes": sorted(p.name for p in getattr(reg, "processes", {}).values())
+           if isinstance(getattr(reg, "processes", None), dict) else str(getattr(reg, "processes", ""))[:300]}
+    rows = []
+    for name, proc, mat, pull in DFM_PARTS:
+        r = {"part": name, "process": proc, "material": mat}
+        try:
+            doc, body = open_part(name)
+            t0 = time.time()
+            kw = {"PULL_DIRECTION": gp_Dir(*pull), "PRINT_ORIENTATION": gp_Dir(*pull)}
+            res = AnalysisRunner().run_analysis(proc, mat, body.Shape, **kw)
+            r["seconds"] = round(time.time() - t0, 1)
+            summary = {}
+            for c in res:
+                key = f"{c.rule_id.name}:{c.severity.name}"
+                summary[key] = summary.get(key, 0) + 1
+            r["findings"] = summary
+            r["examples"] = [{"rule": c.rule_id.name, "severity": c.severity.name, "value": round(c.value, 3)
+                              if isinstance(c.value, float) else c.value, "limit": c.limit,
+                              "where": [str(g) for g in c.refs[:4]], "msg": c.message[:160]}
+                             for c in res if c.severity.name in ("ERROR", "WARNING")][:6]
+        except Exception as ex:
+            r["exception"] = f"{type(ex).__name__}: {ex}"
+            r["trace"] = traceback.format_exc()[-1200:]
+        rows.append(r)
+        log("DFM", name, r.get("findings"), r.get("exception", ""))
+    with open(os.path.join(ROOT, "verification", "dfm_results.json"), "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, indent=1, default=str)
+    out["parts"] = rows
+    return out
+
+
+# ------------------------------------------------------------------ PLM with Strata
+RELEASES = [("ES_YA_204_YBearingMotorHolderAlu", "ES-YA-204", "Y bearing + motor holder, 6 mm aluminium"),
+            ("ES_YA_201_YBearingHolder", "ES-YA-201", "Y rear bearing holder (printed)"),
+            ("ES_HD_105_XBearingHolderL", "ES-HD-105", "X bearing holder left (printed)"),
+            ("ES_HD_107_WaterNozzle", "ES-HD-107", "Water nozzle (printed)"),
+            ("ES_HD_108_WireGuide", "ES-HD-108", "Lower wire guide (brass)"),
+            ("ES_HD_101_SteelFrame", "ES-HD-101", "Wire feeder steel frame (sheet metal)")]
+
+
+def publish_release(project, rel, out_root):
+    import tempfile
+    from nxstyle import package, package_ui
+    meta = package_ui.release_meta(rel)
+    tmp = tempfile.mkdtemp(prefix="es-pkg-")
+    released = project.export_document(rel.sha, rel.document, tmp)
+    name = os.path.splitext(os.path.basename(rel.document))[0]
+    doc, body = open_part(name)
+    folder, m, z = package_ui.publish(doc, out_root, meta, None, released, True)
+    problems = package.verify(folder)
+    files = [e["path"] for e in m.get("files", [])]
+    return {"package": os.path.relpath(folder, ROOT), "zip": os.path.relpath(z, ROOT) if z else None, "files": len(files),
+            "verify": problems or "all files match", "step_pmi": m.get("package", {}).get("step_pmi", ""),
+            "state": meta["state"], "revision": meta["revision"]}
+
+
+def step_plm():
+    from strata.project import Project
+    out = {}
+    proj = Project.locate(os.path.join(ROOT, "params", "EnderSpark_Params.FCStd")) or \
+        Project.create(ROOT, "EnderSpark-NX build", "noreply@example.invalid")
+    out["project"] = proj.root
+    proj.record()
+    vnames = [v.name for v in proj.versions()]
+    v1 = next((v for v in proj.versions() if v.name == "V1"), None) or \
+        proj.create_version("V1", "Parametric rebuild of EnderSpark (CERN-OHL-S-v2), verified against the upstream STEP")
+    rels = {(r.part_number, r.revision): r for r in proj.releases()}
+    pk = os.path.join(ROOT, "packages")
+    out["releases_A"] = []
+    for doc_name, pn, desc in RELEASES:
+        rel = rels.get((pn, "A")) or proj.release(v1, proj.rel(part_path(doc_name)), pn, description=desc)
+        r = {"part_number": pn, "revision": rel.revision, "state": rel.state}
+        try:
+            r.update(publish_release(proj, rel, pk))
+        except Exception as ex:
+            r["publish_error"] = f"{type(ex).__name__}: {ex}"
+            r["trace"] = traceback.format_exc()[-800:]
+        out["releases_A"].append(r)
+        log("release", pn, r.get("revision"), r.get("verify"), r.get("publish_error", ""))
+    # ECO-001: the aluminium holder's bearing sits 0.5 mm above the rear holder's (34.5 vs 34.0 over the same
+    # screw row), tilting the Y lead screw; move it to 34.0 in the master sheet
+    m = B.open_master()
+    sheet = m.getObject("Params")
+    cell = next(c for c in sheet.getUsedCells() if sheet.getAlias(c) == "yal_by")
+    before = sheet.get(cell)
+    sheet.set(cell, "=34 mm")
+    m.recompute()
+    m.save()
+    doc, body = open_part("ES_YA_204_YBearingMotorHolderAlu")
+    for o in doc.Objects:
+        o.touch()
+    doc.recompute()
+    from nxstyle import pmi_ui
+    pmi_ui.refresh_inherited(doc)
+    doc.recompute()
+    doc.save()
+    bore = next(o for o in pmi_ui.all_pmi(doc) if o.PMIType == "Dimension" and getattr(o, "Fit", "") == "H7")
+    out["eco"] = {"parameter": "yal_by", "before": str(before), "after": "34 mm", "bore_callout": bore.Callout,
+                  "bore_valid": bore.Valid, "volume": round(body.Shape.Volume, 2)}
+    proj.record()
+    v2 = next((v for v in proj.versions() if v.name == "V2"), None) or \
+        proj.create_version("V2", "ECO-001: Y holder bearing axis 34.5 -> 34.0 mm, in line with the rear holder")
+    diff = proj.diff(v1.sha, v2.sha)
+    out["compare_V1_V2"] = {k: str(v)[:300] for k, v in diff.items()}
+    relB = rels.get(("ES-YA-204", "B")) or proj.release(v2, proj.rel(part_path("ES_YA_204_YBearingMotorHolderAlu")),
+                                                         "ES-YA-204", description="ECO-001: bearing axis 34.0 mm")
+    relA = next(r for r in proj.releases() if r.part_number == "ES-YA-204" and r.revision == "A")
+    if relA.state != "Obsolete":
+        proj.set_release_state(relA, "Obsolete", comment="Replaced by rev B (ECO-001)")
+    relA = next(r for r in proj.releases() if r.part_number == "ES-YA-204" and r.revision == "A")
+    out["rev_B"] = publish_release(proj, relB, pk)
+    out["rev_A_reissued"] = publish_release(proj, relA, os.path.join(ROOT, "packages", "reissued"))
+    out["register"] = [(r.part_number, r.revision, r.state, r.version) for r in proj.releases()]
+    out["versions"] = [v.name for v in proj.versions()]
+    return out
+
+
+# ------------------------------------------------------------------ STEP exports
+def step_exports():
+    import Import
+    out = {}
+    d = os.path.join(ROOT, "export", "step")
+    os.makedirs(d, exist_ok=True)
+    for root, _, files in os.walk(os.path.join(ROOT, "parts")):
+        for f in sorted(files):
+            if not f.endswith(".FCStd") or f.endswith("_Flat.FCStd"):
+                continue
+            name = f[:-6]
+            try:
+                doc = App.openDocument(os.path.join(root, f))
+                doc.recompute()
+                objs = [o for o in doc.Objects if o.TypeId == "PartDesign::Body"] or \
+                    [o for o in doc.Objects if o.Name.endswith("_tab")]
+                path = os.path.join(d, name + ".step")
+                Import.export(objs, path)
+                out[name] = os.path.getsize(path)
+            except Exception as ex:
+                out[name] = f"{type(ex).__name__}: {ex}"
+    for name in ("ES_AS_000_Machine", "ES_AS_001_MachineComponents"):
+        try:
+            doc = App.openDocument(os.path.join(ROOT, "assy", name + ".FCStd"))
+            doc.recompute()
+            asm = [o for o in doc.Objects if o.TypeId == "Assembly::AssemblyObject"]
+            path = os.path.join(d, name + ".step")
+            Import.export(asm, path)
+            out[name] = os.path.getsize(path)
+        except Exception as ex:
+            out[name] = f"{type(ex).__name__}: {ex}"
+    return out
+
+
+STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank, "assemblies": step_assemblies, "pmi": step_pmi,
+         "dfm": step_dfm, "plm": step_plm, "exports": step_exports}
 
 
 def run():

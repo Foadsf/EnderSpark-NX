@@ -1,0 +1,13 @@
+Assembly clearance: ES_AS_100_Head clearance
+Default clearance zone 1 mm; 0 hard, 0 containment, 8 touching, 1 soft
+
+Object 1               Object 2               Interference  Distance Penetration  Volume mm³  Status
+Feeder frame           Steel frame            touching         0.000       0.000         0.0  New
+Feeder frame           Water nozzle           touching         0.000       0.000         0.0  New
+Feeder frame           Extruder motor         touching         0.000       0.000         0.0  New
+Feeder frame           Tensioner motor        touching         0.000       0.000         0.0  New
+Steel frame            Wire guide (left arm)  touching         0.000       0.000         0.0  New
+Steel frame            Wire guide (bottom arm touching         0.000       0.000         0.0  New
+Steel frame            Ceramic bearing (botto touching         0.000       0.000         0.0  New
+Steel frame            Ceramic bearing (botto touching         0.000       0.000         0.0  New
+Feeder frame           X carriage             soft             1.000       0.000         0.0  New
