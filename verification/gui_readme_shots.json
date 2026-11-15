@@ -1,0 +1,20 @@
+{
+ "step": "readme_shots",
+ "result": {
+  "hero_machine": 107388,
+  "head_front": 24102,
+  "head_iso": 42504,
+  "yaxis": 55923,
+  "xdrive": 55713,
+  "tank": 69500,
+  "ebox": 39707,
+  "part_steel_frame": 19756,
+  "part_feeder_frame": 28383,
+  "part_water_nozzle": 40205,
+  "part_wire_guide": 26124,
+  "part_alu_holder": 25614,
+  "part_y_holder": 21332,
+  "part_fixture_plate": 37502
+ },
+ "ok": true
+}

@@ -1,18 +1,16 @@
 unit schema Internal
-clearance ES_AS_100_Head clearance rules []
-clearance ES_AS_200_YAxis clearance rules ['Link005|Link006=exclude']
-clearance ES_AS_300_XDrive clearance rules ['Link005|Link006=exclude']
-clearance ES_AS_400_Tank clearance rules ['Link001|Link002=exclude', 'Link001|Link003=exclude', 'Link001|Link004=exclude', 'Link001|Link005=exclude', 'Link002|Link003=exclude', 'Link002|Link004=exclude', 'Link002|Link005=exclude', 'Link003|Link004=exclude', 'Link003|Link005=exclude', 'Link004|Link005=exclude']
-clearance ES_AS_500_EBox clearance rules []
-clearance ES_AS_900_Ender3V2Frame clearance rules []
-clearance Component clearance rules ['Link015|Link016=exclude', 'Link024|Link025=exclude', 'Link030|Link031=exclude', 'Link030|Link032=exclude', 'Link030|Link033=exclude', 'Link030|Link034=exclude', 'Link031|Link032=exclude', 'Link031|Link033=exclude', 'Link031|Link034=exclude', 'Link032|Link033=exclude', 'Link032|Link034=exclude', 'Link033|Link034=exclude']
-STEP assemblies True 
-display before {'scene_mm': [370.0, 412.0, 460.0]}
-display ES_AS_000_Machine {'scene_mm': [370.0, 412.0, 460.0], 'joint_markers_shown': []}
-display ES_AS_100_Head {'scene_mm': [126.1, 178.0, 66.4], 'joint_markers_shown': []}
-display ES_AS_200_YAxis {'scene_mm': [96.2, 412.0, 93.1], 'joint_markers_shown': []}
-display ES_AS_300_XDrive {'scene_mm': [352.0, 112.0, 321.2], 'joint_markers_shown': []}
-display ES_AS_400_Tank {'scene_mm': [260.0, 260.0, 185.0], 'joint_markers_shown': []}
-display ES_AS_500_EBox {'scene_mm': [75.0, 91.0, 11.0], 'joint_markers_shown': []}
-display ES_AS_900_Ender3V2Frame {'scene_mm': [370.0, 380.0, 460.0], 'joint_markers_shown': []}
-STEP display True 
+readme shot hero_machine 107388
+readme shot head_front 24102
+readme shot head_iso 42504
+readme shot yaxis 55923
+readme shot xdrive 55713
+readme shot tank 69500
+readme shot ebox 39707
+readme shot part_steel_frame 19756
+readme shot part_feeder_frame 28383
+readme shot part_water_nozzle 40205
+readme shot part_wire_guide 26124
+readme shot part_alu_holder 25614
+readme shot part_y_holder 21332
+readme shot part_fixture_plate 37502
+STEP readme_shots True 

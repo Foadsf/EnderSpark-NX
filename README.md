@@ -1,12 +1,80 @@
-# EnderSpark-NX
+<h1 align="center">EnderSpark-NX</h1>
 
-A fully parametric, FLOSS rebuild of **[EnderSpark](https://github.com/Almostcompletedprojects/EnderSpark)**, the conversion of a Creality Ender-3 V2 printer into a wire-EDM machine, in **FreeCAD 1.1** with **[NX-Style](https://github.com/Foadsf/freecad-nxstyle)** (its PMI/MBD, tolerance stack-up, assembly clearance, volume claims, Strata PLM and the bundled SheetMetal, LCInterlocking and DFM add-ons).
+<p align="center"><b>A Creality Ender-3 V2 turned into a wire-EDM machine, rebuilt as fully parametric open-source hardware in FreeCAD.</b></p>
 
-Upstream ships its mechanical CAD only as dumb STEP files exported from Fusion 360. Here every part is a native parametric model: PartDesign or SheetMetal features on fully constrained sketches, with every driving dimension taken from one master parameter sheet. The STEP files were used only as dimensional references, and every rebuilt part is checked against its STEP (volume, bounding box, hole diameters).
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: CERN-OHL-S-2.0" src="https://img.shields.io/badge/licence-CERN--OHL--S--2.0-2a78d6"></a>
+  <img alt="FreeCAD 1.1" src="https://img.shields.io/badge/FreeCAD-1.1.4-c0392b">
+  <a href="https://github.com/Foadsf/freecad-nxstyle"><img alt="Built with NX-Style" src="https://img.shields.io/badge/built%20with-NX--Style-eb6834"></a>
+  <a href="docs/mapping.md"><img alt="22 of 22 parts verified against upstream" src="https://img.shields.io/badge/parts%20vs%20upstream-22%2F22%20pass-1baf7a"></a>
+  <a href="verification/assembly_check.txt"><img alt="Assembly gate: 0 failures" src="https://img.shields.io/badge/assembly%20gate-0%20failures-1baf7a"></a>
+</p>
+
+<p align="center"><img src="docs/img/readme/hero_machine.png" alt="The EnderSpark-NX machine: Ender-3 V2 frame, wire-feeder head on the X rail, acrylic water tank on the Y carriage" width="620"></p>
+
+This is a rebuild of **[EnderSpark](https://github.com/Almostcompletedprojects/EnderSpark)**, Almostcompletedprojects' wire-EDM conversion of the Ender-3 V2, in **FreeCAD 1.1** with **[NX-Style](https://github.com/Foadsf/freecad-nxstyle)**. Upstream ships its mechanical CAD only as STEP files exported from Fusion 360. Here every part is a native parametric model: PartDesign or SheetMetal features on fully constrained sketches, every driving dimension on one master parameter sheet, each part checked against upstream's STEP.
 
 **Licence:** CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0), the same as upstream (`LICENSE`). Original design © Almostcompletedprojects (EnderSpark); this rebuild is a modified version under the same licence. Fonts: DejaVu Sans Bold (`fonts/LICENSE_DEJAVU.txt`).
 
 > **Safety (from upstream):** the arc generator runs above SELV in a wet environment and emits strong EMF. Treat it as a lethal risk. Read the upstream README before building.
+
+## At a glance
+
+| | |
+|---|---|
+| **Parts** | 23 upstream STEP parts rebuilt parametrically; all 22 with a measurable reference pass against it ([mapping](docs/mapping.md)). 293 named parameters drive them. |
+| **Manufacturing** | Sheet-metal flat patterns, laser-cut tank panels, DFM on every part, checked against upstream's own STEP |
+| **Tolerancing** | ISO GPS PMI on six functional parts, STEP AP242 with semantic PMI, A3 drawings that inherit it, and a wire-alignment stack-up |
+| **Release** | Strata versions V1–V3, release packages with checksummed manifests, and two ECOs (ES-YA-204 rev C) |
+| **Assembly** | A joint graph with measured evidence: 43 components, 0 failures, 0 hard interferences; a URDF with the slides' travel |
+| **Findings about upstream** | Y lead screw out of level, wire alignment outside ±0.1 mm, thin printed walls, and a fixture plate that doesn't fit the tank; details [below](#findings-about-upstreams-design) |
+
+## Gallery
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/img/readme/head_front.png" alt="Wire-feeder head, front view" width="300"><br><sub><b>Wire-feeder head</b>: red steel C-frame, copper feeder frame, brass lower wire guides, ceramic guide bearings, cooling nozzle</sub></td>
+    <td align="center"><img src="docs/img/readme/head_iso.png" alt="Wire-feeder head, isometric" width="380"><br><sub><b>Head, isometric</b>: extruder and tensioner motors behind the feeder frame</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/readme/xdrive.png" alt="X drive" width="340"><br><sub><b>X drive</b>: MGN12 rail and block, T8 lead screw in printed bearing holders, NEMA 17 with a 1:3 GT2 belt reduction</sub></td>
+    <td align="center"><img src="docs/img/readme/yaxis.png" alt="Y axis" width="340"><br><sub><b>Y axis</b>: 6 mm aluminium bearing and motor holder (rev C), 1:3 belt reduction, 400 mm T8 screw</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/readme/tank.png" alt="Water tank" width="340"><br><sub><b>Water tank</b>: five 5 mm acrylic panels with tab joints, printed corner braces and an 11 × 11 nut-trap fixture plate, on the Y carriage</sub></td>
+    <td align="center"><img src="docs/img/readme/ebox.png" alt="Electronics box front panel" width="260"><br><sub><b>Electronics box panel</b>: engraved front panel with a two-colour label inlay. The RJ45 plug shown beside it mounts in the aluminium enclosure, which upstream doesn't supply (separate unit, not in the machine)</sub></td>
+  </tr>
+</table>
+
+### Parts
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/img/readme/part_steel_frame.png" width="230" alt="Steel frame"><br><sub>Steel frame, 4 mm S235 (sheet metal)</sub></td>
+    <td align="center"><img src="docs/img/readme/part_feeder_frame.png" width="230" alt="Feeder frame"><br><sub>Feeder frame (printed)</sub></td>
+    <td align="center"><img src="docs/img/readme/part_alu_holder.png" width="230" alt="Aluminium Y holder"><br><sub>Y bearing + motor holder, 6 mm 6082, rev C</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/readme/part_water_nozzle.png" width="170" alt="Water nozzle"><br><sub>Cooling water nozzle (printed)</sub></td>
+    <td align="center"><img src="docs/img/readme/part_wire_guide.png" width="200" alt="Wire guide"><br><sub>Lower wire guide (brass)</sub></td>
+    <td align="center"><img src="docs/img/readme/part_fixture_plate.png" width="230" alt="Fixture plate"><br><sub>Fixture plate, 11 × 11 M4 nut traps</sub></td>
+  </tr>
+</table>
+
+### Drawings, cutting files and tolerancing
+
+<table>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/img/readme/drawing_alu_holder.png" width="760" alt="Drawing of the aluminium holder, rev C"><br><sub><b>ES-YA-204 rev C</b>: A3 ISO drawing with the PMI inherited from the model (Ø19 H7 Ⓔ, positions, perpendicularity, flatness), stamped with its released revision</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/img/readme/flat_steel_frame.png" width="330" alt="Steel frame cutting outline"><br><sub>Steel frame flat pattern for laser cutting</sub></td>
+    <td align="center"><img src="docs/img/readme/flat_tank.png" width="260" alt="Tank panels"><br><sub>Tank panels with tab joints (LCInterlocking)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/img/readme/stackup.png" width="620" alt="Wire alignment stack-up chart"><br><sub>As designed, the upper ruby guide cannot hold ±0.1 mm. Doweling its holder to the steel frame brings the statistical result inside the requirement.</sub></td>
+  </tr>
+</table>
 
 ## What is here
 

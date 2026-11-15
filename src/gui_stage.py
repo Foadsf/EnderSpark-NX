@@ -1437,6 +1437,67 @@ def colour(doc):
     return c
 
 
+README_SHOTS = [   # document, image name, view, width x height
+    ("assy/ES_AS_000_Machine.FCStd", "hero_machine", "iso", (2000, 1500)),
+    ("assy/ES_AS_100_Head.FCStd", "head_front", "top", (1600, 1400)),
+    ("assy/ES_AS_100_Head.FCStd", "head_iso", "iso", (1600, 1200)),
+    ("assy/ES_AS_200_YAxis.FCStd", "yaxis", "iso", (1600, 1200)),
+    ("assy/ES_AS_300_XDrive.FCStd", "xdrive", "iso", (1600, 1200)),
+    ("assy/ES_AS_400_Tank.FCStd", "tank", "iso", (1600, 1200)),
+    ("assy/ES_AS_500_EBox.FCStd", "ebox", "iso", (1200, 1200)),
+    ("parts/head/ES_HD_101_SteelFrame.FCStd", "part_steel_frame", "iso", (1400, 1100)),
+    ("parts/head/ES_HD_102_FeederFrame.FCStd", "part_feeder_frame", "iso", (1400, 1100)),
+    ("parts/head/ES_HD_107_WaterNozzle.FCStd", "part_water_nozzle", "iso", (1100, 1100)),
+    ("parts/head/ES_HD_108_WireGuide.FCStd", "part_wire_guide", "iso", (1100, 1100)),
+    ("parts/yaxis/ES_YA_204_YBearingMotorHolderAlu.FCStd", "part_alu_holder", "iso", (1400, 1100)),
+    ("parts/yaxis/ES_YA_201_YBearingHolder.FCStd", "part_y_holder", "iso", (1100, 1100)),
+    ("parts/tank/ES_TK_401_FixturePlate.FCStd", "part_fixture_plate", "iso", (1400, 1100)),
+]
+
+
+def step_readme_shots():
+    """Renders for the README (docs/img/readme): the machine, sub-assemblies and key parts, in colour, with the
+    construction geometry (sketches, origins, PMI, drawings) hidden; tools/readme_images.py crops them."""
+    out = {}
+    d = os.path.join(ROOT, "docs", "img", "readme")
+    os.makedirs(d, exist_ok=True)
+    for rel, name, view, (w, h) in README_SHOTS:
+        for n in list(App.listDocuments()):
+            App.closeDocument(n)
+        doc = App.openDocument(os.path.join(ROOT, *rel.split("/")))
+        doc.recompute()
+        gdoc = Gui.getDocument(doc.Name)
+        for o in doc.Objects:                          # only the solids: no sketches, origins, PMI or claims
+            vo = getattr(o, "ViewObject", None)
+            if vo is None:
+                continue
+            if o.TypeId.startswith(("Sketcher", "App::Origin", "App::Line", "App::Plane")) or \
+                    getattr(o, "PMIType", None) or "Pmi" in o.Name or "PMI" in o.Name:
+                vo.Visibility = False
+        pump(1500)
+        # a part with a drawing opens on its sheet: take its 3D view instead
+        views = gdoc.mdiViewsOfType("Gui::View3DInventor")
+        if not views:
+            gdoc.createView("Gui::View3DInventor")
+            pump(500)
+            views = gdoc.mdiViewsOfType("Gui::View3DInventor")
+        v = views[0]
+        try:
+            gdoc.setActiveView(v)
+        except Exception:
+            pass
+        {"iso": v.viewIsometric, "top": v.viewTop, "front": v.viewFront}[view]()
+        v.fitAll()
+        pump(500)
+        path = os.path.join(d, name + ".png")
+        v.saveImage(path, w, h, "White")
+        out[name] = os.path.getsize(path) if os.path.exists(path) else 0
+        log("readme shot", name, out[name])
+    for n in list(App.listDocuments()):
+        App.closeDocument(n)
+    return out
+
+
 def step_display():
     """Part documents saved by the headless build have no GuiDocument.xml; opened through the assembly links,
     their bodies drew nothing (only the GUI-built tank showed). Open and save each part in the GUI so it carries
@@ -1525,7 +1586,8 @@ def step_exports():
 
 STEPS = {"sheetmetal": step_sheetmetal, "tank": step_tank, "assemblies": step_assemblies, "pmi": step_pmi,
          "dfm": step_dfm, "plm": step_plm, "exports": step_exports, "display": step_display,
-         "eco002": step_eco002, "dfm_compare": step_dfm_compare, "corners": step_corners}
+         "eco002": step_eco002, "dfm_compare": step_dfm_compare, "corners": step_corners,
+         "readme_shots": step_readme_shots}
 
 
 def standard_unit_schema():
