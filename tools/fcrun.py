@@ -8,13 +8,18 @@ kill-on-close, one run at a time, timeout). Two modes:
                                                                               hidden desktop, script run as a macro
 
 The script must end FreeCAD itself in nx mode (FreeCADGui.getMainWindow().close() or os._exit).
+NXSTYLE_DIR: the freecad-nxstyle checkout (https://github.com/Foadsf/freecad-nxstyle); default: a
+freecad-nxstyle folder next to this repository.
 """
 import argparse
 import os
 import sys
 import tempfile
 
-NX = r"C:\Users\FoadS\Downloads\20261011\FreeCAD_NX\freecad-nxstyle"
+NX = os.environ.get("NXSTYLE_DIR") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "freecad-nxstyle")
+if not os.path.isfile(os.path.join(NX, "launch_nx.py")):
+    sys.exit(f"fcrun: NX-Style not found at {NX}; set NXSTYLE_DIR to your freecad-nxstyle checkout")
 sys.path.insert(0, NX)
 import launch_nx as L  # noqa: E402
 

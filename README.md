@@ -191,7 +191,7 @@ All eleven were fixed in NX-Style main during the build; item 8 by bundling a DF
 
 ## How to rebuild
 
-Windows, FreeCAD 1.1.4 and an NX-Style checkout (its launcher finds FreeCAD and the bundled add-ons):
+Windows, FreeCAD 1.1.4 and an NX-Style checkout (its launcher finds FreeCAD and the bundled add-ons). Set `NXSTYLE_DIR` to the checkout, or put it in a `freecad-nxstyle` folder next to this repository:
 
 ```powershell
 python tools/fcrun.py cmd src/build.py                     # master sheet + all parts, verified against reference/upstream
