@@ -1,16 +1,15 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-11-15T14:54:51',('Author'),(
+FILE_NAME('Open CASCADE Shape Model','2026-11-15T16:07:11',('Author'),(
     ''),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
-FILE_SCHEMA((
-'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF. {1 0 10303 442 1 1 4 
-}'));
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;
 #1 = APPLICATION_PROTOCOL_DEFINITION('international standard',
-  'ap242_managed_model_based_3d_engineering',2013,#2);
-#2 = APPLICATION_CONTEXT('Managed model based 3d engineering');
+  'automotive_design',2000,#2);
+#2 = APPLICATION_CONTEXT(
+  'core data for automotive mechanical design processes');
 #3 = SHAPE_DEFINITION_REPRESENTATION(#4,#10);
 #4 = PRODUCT_DEFINITION_SHAPE('','',#5);
 #5 = PRODUCT_DEFINITION('design','',#6,#9);
@@ -167,7 +166,7 @@ DATA;
 #155 = AXIS2_PLACEMENT_3D('',#156,#157,#158);
 #156 = CARTESIAN_POINT('',(10.,10.,-1.));
 #157 = DIRECTION('',(0.,0.,1.));
-#158 = DIRECTION('',(1.,0.,0.));
+#158 = DIRECTION('',(1.,0.,-0.));
 #159 = FACE_BOUND('',#160,.F.);
 #160 = EDGE_LOOP('',(#161));
 #161 = ORIENTED_EDGE('',*,*,#162,.F.);
@@ -178,7 +177,7 @@ DATA;
 #166 = AXIS2_PLACEMENT_3D('',#167,#168,#169);
 #167 = CARTESIAN_POINT('',(30.,10.,-1.));
 #168 = DIRECTION('',(0.,0.,1.));
-#169 = DIRECTION('',(1.,0.,0.));
+#169 = DIRECTION('',(1.,0.,-0.));
 #170 = FACE_BOUND('',#171,.F.);
 #171 = EDGE_LOOP('',(#172));
 #172 = ORIENTED_EDGE('',*,*,#173,.F.);
@@ -234,7 +233,7 @@ DATA;
 #222 = AXIS2_PLACEMENT_3D('',#223,#224,#225);
 #223 = CARTESIAN_POINT('',(10.,10.,6.));
 #224 = DIRECTION('',(0.,0.,1.));
-#225 = DIRECTION('',(1.,0.,0.));
+#225 = DIRECTION('',(1.,0.,-0.));
 #226 = FACE_BOUND('',#227,.T.);
 #227 = EDGE_LOOP('',(#228));
 #228 = ORIENTED_EDGE('',*,*,#229,.F.);
@@ -245,7 +244,7 @@ DATA;
 #233 = AXIS2_PLACEMENT_3D('',#234,#235,#236);
 #234 = CARTESIAN_POINT('',(30.,10.,6.));
 #235 = DIRECTION('',(0.,0.,1.));
-#236 = DIRECTION('',(1.,0.,0.));
+#236 = DIRECTION('',(1.,0.,-0.));
 #237 = FACE_BOUND('',#238,.T.);
 #238 = EDGE_LOOP('',(#239));
 #239 = ORIENTED_EDGE('',*,*,#240,.F.);
@@ -324,7 +323,7 @@ DATA;
 #311 = AXIS2_PLACEMENT_3D('',#312,#313,#314);
 #312 = CARTESIAN_POINT('',(10.,10.,0.));
 #313 = DIRECTION('',(0.,0.,1.));
-#314 = DIRECTION('',(1.,0.,0.));
+#314 = DIRECTION('',(1.,0.,-0.));
 #315 = ADVANCED_FACE('',(#316),#326,.F.);
 #316 = FACE_BOUND('',#317,.F.);
 #317 = EDGE_LOOP('',(#318,#319,#324,#325));
@@ -341,7 +340,7 @@ DATA;
 #327 = AXIS2_PLACEMENT_3D('',#328,#329,#330);
 #328 = CARTESIAN_POINT('',(30.,10.,0.));
 #329 = DIRECTION('',(0.,0.,1.));
-#330 = DIRECTION('',(1.,0.,0.));
+#330 = DIRECTION('',(1.,0.,-0.));
 #331 = ADVANCED_FACE('',(#332),#351,.F.);
 #332 = FACE_BOUND('',#333,.F.);
 #333 = EDGE_LOOP('',(#334,#343,#349,#350));

@@ -293,7 +293,7 @@ def step_tank():
     click("Add faces", 800)
     joints = list(join.faces.lst) if join is not None else []
     jattrs = {k: str(v)[:60] for k, v in vars(joints[0]).items()} if joints else {}
-    for j in joints:                        # several tabs along each 240 mm edge
+    for j in joints:                        # several tabs along each 244 mm edge
         for attr in ("tabs_number", "tab_number", "number"):
             if hasattr(j, attr) and jt == "Tab":
                 setattr(j, attr, int(os.environ.get("ES_TANK_TABS", "4")))

@@ -47,7 +47,7 @@ Every sketch is fully constrained (the solver reports 0 degrees of freedom), and
 ## Sheet metal and laser cutting
 
 - **Steel frame** (ES-HD-101, 4 mm S235) and **aluminium Y bearing + motor holder** (ES-YA-204, 6 mm 6082): SheetMetal *Base Wall* features made through NX-Style's sheet-metal application, then NX-Style *Flat Pattern*. The cutting outlines are in `flat/*_flat.dxf`. Both are flat parts, so the flat pattern equals the part outline; the check is that it reproduces the upstream outline (steel frame: exact).
-- **Water tank** (ES-TK-410, 240 × 240 × 100 mm, 5 mm acrylic): five panels joined with LCInterlocking (*Laser Cut* application) tab joints, 4 tabs per edge; `flat/ES_TK_410_WaterTank_panels.dxf` / `.svg`. Continuous joints were tried first and split the floor (reported, see below).
+- **Water tank** (ES-TK-410, 244 × 244 × 100 mm, 5 mm acrylic; upstream 240 × 240, widened so the fixture plate fits, see finding 4): five panels joined with LCInterlocking (*Laser Cut* application) tab joints, 4 tabs per edge; `flat/ES_TK_410_WaterTank_panels.dxf` / `.svg`. Continuous joints were tried first and split the floor (reported, see below).
 
 ## Assemblies
 
@@ -55,15 +55,15 @@ Every sketch is fully constrained (the solver reports 0 degrees of freedom), and
 
 **Layout assumptions.** Upstream gives no assembly. Positions come from the upstream photos and from the parts' own mating features (hole patterns, bearing seats, rail widths), so they are a plausible arrangement, not a surveyed one. Upstream's Ender-3 V2 frame is not supplied; the frame here uses nominal Creality extrusion lengths.
 
-**Clearance** (`verification/clearance_*.txt`, 1 mm clearance zone): on the flattened machine: 4 hard interferences, all the fixture plate against the four tank walls (1 mm deep, 1 150–1 160 mm³ each; finding 4); 0 containments; 41 touching contacts (all designed: bearing seats, rail on beam, tank braces on panels, plate on floor, screw in bearing); and 4 soft (under 1 mm). Three hard interferences found by the first run were fixed in the models: the MGN12H block channel depth, the aluminium holder's clamp tongue (0.6 mm into the Ø19 bore) and the X motor support position. The tank's own panel pairs and the lead screws in their nuts are excluded with pair rules, as designed press fits. The tab joints overlap by 64.5 mm³ per panel pair, which is the tabs' press-fit allowance (measured by the NX-Style maintainer on the full tank). The fixture plate is checked, and it is a **real clash** with the four walls (finding 4 below).
+**Clearance** (`verification/clearance_*.txt`, 1 mm clearance zone): on the flattened machine: 0 hard interferences and 0 containments; 41 touching contacts (all designed: bearing seats, rail on beam, tank braces on panels, plate on floor, screw in bearing); and 8 soft (under 1 mm), four of them the fixture plate's 1 mm clearance to the tank walls. At upstream's 240 mm tank the same check found 4 hard interferences, the plate against the four walls (1 mm deep, 1 150–1 160 mm³ each; finding 4). Three hard interferences found by the first run were fixed in the models: the MGN12H block channel depth, the aluminium holder's clamp tongue (0.6 mm into the Ø19 bore) and the X motor support position. The tank's own panel pairs and the lead screws in their nuts are excluded with pair rules, as designed press fits. The tab joints overlap by 64.5 mm³ per panel pair, which is the tabs' press-fit allowance (measured by the NX-Style maintainer on the full tank). The fixture plate is checked. At upstream's 240 mm tank it was a **real clash** with the four walls (finding 4 below), and the tank is now 244 mm.
 
 **Volume claims** (`verification/volume_claims.txt`, image `docs/img/ES_AS_001_MachineComponents_claims.png`). Each module claims the union of its parts' bounding boxes. The head's claim is swept ±50 mm along X (`xtravel_half`), and a 1 × 2 × 50 mm keep-out runs along the wire from its tangent on the lower ceramic bearing. Result:
 
 - No part enters the wire keep-out. The keep-out overlaps the head's claim by 9 mm³, because the wire runs through the head.
-- The electronics claim is clean.
-- The other overlaps are where modules meet by design. The head's travel envelope covers the MGN12 rail it rides on (9 345 mm³) and one tank wall, where the head's lower arm reaches into the water (213 mm³). The Y holders' boxes overlap the 4040 rail they bolt to, and the X holder's overlaps the Z upright it clamps.
+- The tank and electronics claims are clean.
+- The other overlaps are where modules meet by design. The head's travel envelope covers the MGN12 rail it rides on (9 345 mm³). The Y holders' boxes overlap the 4040 rail they bolt to, and the X holder's overlaps the Z upright it clamps.
 
-Box envelopes cannot separate an interface from a collision. The solid-geometry clearance above can: its only real clash is the fixture plate in the tank.
+Box envelopes cannot separate an interface from a collision. The solid-geometry clearance above can, and with the 244 mm tank it finds no clash.
 
 ## PMI, drawings and tolerance stack-up
 
@@ -125,7 +125,7 @@ The Strata store (`.strata/`) is local and not in git. The packages are in git, 
 1. **Y lead-screw misalignment (ECO-001).** The aluminium Y holder's bearing axis is 34.5 mm above its base, while the rear holder's is 34.0 mm, so the Y lead screw runs 0.5 mm out of level over its length. Fixed in rev B ([`docs/ECO-001.md`](docs/ECO-001.md)).
 2. **Wire alignment.** As designed, the upper guide is located through a printed part and a screwed lap joint, which cannot hold ±0.1 mm (stack-up above).
 3. **Printability.** The water nozzle has walls below 0.8 mm, and three head parts have unsupported overhangs in any flat orientation (DFM above).
-4. **The fixture plate does not fit in the tank.** Upstream's plate (`Plate.STEP`) is 232 × 232 mm. Upstream's tank (`Water_container.svg`, Makercase) is 240 mm outside, panels included, with 5 mm tabs, so 5 mm sheet and 230 × 230 mm inside. Laid on the floor, the plate overlaps every wall by 1 mm. Both parts are kept at upstream's size here, so they verify against upstream. The fix is a parameter change: `tb_w` and `tb_d` to 244 mm (1 mm clearance each side), or the plate's border trimmed to 228 mm.
+4. **The fixture plate does not fit in the tank.** Upstream's plate (`Plate.STEP`) is 232 × 232 mm. Upstream's tank (`Water_container.svg`, Makercase) is 240 mm outside, panels included, with 5 mm tabs, so 5 mm sheet and 230 × 230 mm inside. Laid on the floor, the plate overlaps every wall by 1 mm (clearance found 4 hard interferences of 1 150–1 160 mm³). **Fixed in this rebuild** by a parameter change: `tb_w` and `tb_d` are 244 mm, giving a 234 mm interior and 1 mm clearance on each side of the plate. The plate stays at upstream's size; the tank's cutting files are the 244 mm version.
 
 ## NX-Style issues found and reported
 
@@ -143,6 +143,12 @@ Reported to the NX-Style maintainer with repro steps, versions and logs:
 10. `titleblock_ui.apply()` did not take the keys that `info()` returns (fixed upstream after this build).
 
 Items 1–7 and 9–10 were fixed in NX-Style main during the build; 8 needs a fork of the DFM add-on. NX-Style versions: main 2095ec3 for the part, sheet-metal, laser-cut and DFM stages; 404ac9c for the STEP exports; 4068f75 (with the fixes) for the final PMI, drawing, Strata and assembly runs.
+
+## Deliberate deviations from upstream
+
+- Water tank 244 × 244 mm outside instead of 240 × 240, so the fixture plate fits (finding 4).
+- Aluminium Y holder bearing axis 34.0 mm instead of 34.5, so the Y lead screw is level (ECO-001, rev B).
+- Y lead screw 400 mm long: upstream gives no length, and it has to reach both bearings, which sit 381 mm apart.
 
 ## Limitations
 

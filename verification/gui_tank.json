@@ -9,8 +9,8 @@
   "joint_type": "Tab",
   "generated": 5,
   "solids_ok": true,
-  "volume_before": 734500.0,
-  "volume_after": 734824.4,
+  "volume_before": 751780.0,
+  "volume_after": 752104.4,
   "overlap_mm3": 467.31,
   "joint_attrs": {
    "obj_class": "TabProperties",
@@ -23,7 +23,7 @@
    "tab_name": "Front.Face5",
    "description": "Front.Face5 (Tab)",
    "thickness": "5.0",
-   "y_length": "240.0",
+   "y_length": "244.0",
    "tabs_number": "1",
    "tabs_width": "10",
    "tabs_shift": "0.0",
@@ -44,40 +44,40 @@
     "valid": true,
     "solids": 1,
     "shells": 1,
-    "volume": 284045.6,
-    "source_volume": 288000.0
+    "volume": 293725.6,
+    "source_volume": 297680.0
    },
    {
     "name": "Panel_Front_tab",
     "valid": true,
     "solids": 1,
     "shells": 1,
-    "volume": 113056.2,
-    "source_volume": 114000.0
+    "volume": 114956.2,
+    "source_volume": 115900.0
    },
    {
     "name": "Panel_Back_tab",
     "valid": true,
     "solids": 1,
     "shells": 1,
-    "volume": 113797.6,
-    "source_volume": 114000.0
+    "volume": 115697.6,
+    "source_volume": 115900.0
    },
    {
     "name": "Panel_Left_tab",
     "valid": true,
     "solids": 1,
     "shells": 1,
-    "volume": 112350.0,
-    "source_volume": 109250.0
+    "volume": 114250.0,
+    "source_volume": 111150.0
    },
    {
     "name": "Panel_Right_tab",
     "valid": true,
     "solids": 1,
     "shells": 1,
-    "volume": 111575.0,
-    "source_volume": 109250.0
+    "volume": 113475.0,
+    "source_volume": 111150.0
    }
   ],
   "flat_views": 5,

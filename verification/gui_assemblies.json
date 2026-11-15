@@ -61,7 +61,7 @@
     "pairs": 17,
     "by_kind": {
      "touching": 13,
-     "hard": 4
+     "soft": 4
     },
     "report": "clearance_ES_AS_400_Tank.txt"
    },
@@ -85,16 +85,15 @@
    "pairs": 49,
    "by_kind": {
     "touching": 41,
-    "soft": 4,
-    "hard": 4
+    "soft": 8
    },
    "report": "clearance_components.txt"
   },
   "volume_claims": {
    "claims": 7,
    "findings": {
-    "intrusion": 8,
-    "overlap": 5
+    "intrusion": 7,
+    "overlap": 4
    }
   }
  },

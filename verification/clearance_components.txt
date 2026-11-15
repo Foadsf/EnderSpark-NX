@@ -1,11 +1,7 @@
 Assembly clearance: Component clearance
-Default clearance zone 1 mm; 4 hard, 0 containment, 41 touching, 4 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 41 touching, 8 soft
 
 Object 1                                         Object 2                                         Interference  Distance Penetration  Volume mm³  Status
-Water tank (acrylic, laser cut) 2                Fixture plate                                    hard             0.000       1.000      1160.0  New
-Water tank (acrylic, laser cut) 3                Fixture plate                                    hard             0.000       1.000      1160.0  New
-Water tank (acrylic, laser cut) 4                Fixture plate                                    hard             0.000       1.000      1150.0  New
-Water tank (acrylic, laser cut) 5                Fixture plate                                    hard             0.000       1.000      1150.0  New
 Feeder frame                                     Steel frame                                      touching         0.000       0.000         0.0  New
 Feeder frame                                     Water nozzle                                     touching         0.000       0.000         0.0  New
 Feeder frame                                     Extruder motor                                   touching         0.000       0.000         0.0  New
@@ -48,6 +44,10 @@ Z upright left                                   X beam                         
 Z upright right                                  Top bar                                          touching         0.000       0.000         0.0  New
 Z upright right                                  X beam                                           touching         0.000       0.000         0.0  New
 X bearing holder right                           X lead screw (behind the beam)                   soft             0.250       0.000         0.0  New
-X motor support (on top of the X beam)           X bearing holder left                            soft             1.000       0.000         0.0  New
 Feeder frame                                     X carriage                                       soft             1.000       0.000         0.0  New
+X motor support (on top of the X beam)           X bearing holder left                            soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 2                Fixture plate                                    soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 3                Fixture plate                                    soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 4                Fixture plate                                    soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 5                Fixture plate                                    soft             1.000       0.000         0.0  New
 Front panel                                      RJ45 plug                                        soft             1.000       0.000         0.0  New

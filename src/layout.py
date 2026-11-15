@@ -62,14 +62,15 @@ YAXIS = [
 # ---- tank on the Y bed, the head's lower arm inside it
 TANK = [
     ("ES_TK_410_WaterTank", "Water tank (acrylic, laser cut)", P()),
-    ("ES_TK_401_FixturePlate", "Fixture plate", P(V(10, 210, 5), R())),
+    # plate (local x -6..226, y -206..26) centred in the 244 mm tank's 234 mm interior: 1 mm to each wall
+    ("ES_TK_401_FixturePlate", "Fixture plate", P(V(12, 212, 5), R())),
     # outside corner braces: their 2 mm walls hug the tank corners, the cap rests on the wall tops
     ("ES_TK_403_CornerBrace", "Corner brace (front left)", P(V(-2, -2, -5), R())),
-    ("ES_TK_403_CornerBrace", "Corner brace (front right)", P(V(242, -2, -5), rot(("z", 90)))),
-    ("ES_TK_403_CornerBrace", "Corner brace (back right)", P(V(242, 242, -5), rot(("z", 180)))),
-    ("ES_TK_403_CornerBrace", "Corner brace (back left)", P(V(-2, 242, -5), rot(("z", 270)))),
+    ("ES_TK_403_CornerBrace", "Corner brace (front right)", P(V(246, -2, -5), rot(("z", 90)))),
+    ("ES_TK_403_CornerBrace", "Corner brace (back right)", P(V(246, 246, -5), rot(("z", 180)))),
+    ("ES_TK_403_CornerBrace", "Corner brace (back left)", P(V(-2, 246, -5), rot(("z", 270)))),
 ]
-TANK_IN_MACHINE = P(V(-120, -120, 120), R())   # fixture plate top at Z 130, 4 mm under the lower guide
+TANK_IN_MACHINE = P(V(-122, -122, 120), R())   # centred on the bed; fixture plate top at Z 130, 4 mm under the lower guide
 
 # ---- electronics box panel, beside the machine
 EBOX = [

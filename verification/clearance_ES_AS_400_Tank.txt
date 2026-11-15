@@ -1,11 +1,7 @@
 Assembly clearance: ES_AS_400_Tank clearance
-Default clearance zone 1 mm; 4 hard, 0 containment, 13 touching, 0 soft
+Default clearance zone 1 mm; 0 hard, 0 containment, 13 touching, 4 soft
 
 Object 1                          Object 2                          Interference  Distance Penetration  Volume mm³  Status
-Water tank (acrylic, laser cut) 2 Fixture plate                     hard             0.000       1.000      1160.0  New
-Water tank (acrylic, laser cut) 3 Fixture plate                     hard             0.000       1.000      1160.0  New
-Water tank (acrylic, laser cut) 4 Fixture plate                     hard             0.000       1.000      1150.0  New
-Water tank (acrylic, laser cut) 5 Fixture plate                     hard             0.000       1.000      1150.0  New
 Water tank (acrylic, laser cut)   Fixture plate                     touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)   Corner brace (front left)         touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut)   Corner brace (front right)        touching         0.000       0.000         0.0  New
@@ -19,3 +15,7 @@ Water tank (acrylic, laser cut) 4 Corner brace (front left)         touching    
 Water tank (acrylic, laser cut) 4 Corner brace (back left)          touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 5 Corner brace (front right)        touching         0.000       0.000         0.0  New
 Water tank (acrylic, laser cut) 5 Corner brace (back right)         touching         0.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 2 Fixture plate                     soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 3 Fixture plate                     soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 4 Fixture plate                     soft             1.000       0.000         0.0  New
+Water tank (acrylic, laser cut) 5 Fixture plate                     soft             1.000       0.000         0.0  New
