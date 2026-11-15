@@ -30,6 +30,23 @@ for m in mods:
         except Exception as ex:
             r = {"part": fn.__name__, "pass": False, "exception": f"{type(ex).__name__}: {ex}",
                  "trace": traceback.format_exc()}
+            import FreeCAD as App
+            diag = []
+            for dn, d in App.listDocuments().items():
+                if not dn.startswith("ES_"):
+                    continue
+                for o in d.Objects:
+                    sh = getattr(o, "Shape", None)
+                    ok = None
+                    try:
+                        ok = sh.isValid() if sh is not None and not sh.isNull() else None
+                    except Exception:
+                        ok = "?"
+                    if "Invalid" in o.State or "Error" in o.State or ok is False:
+                        diag.append(f"{dn}.{o.Name}: state {o.State} valid {ok} status {o.getStatusString()}")
+                App.closeDocument(dn)
+            r["diagnostics"] = diag
+            print("DIAG", fn.__name__, json.dumps(diag), flush=True)
         results.append(r)
         print("BUILT", json.dumps({k: r.get(k) for k in ("part", "pass", "volume_dev_pct", "bbox_dev_mm",
                                                            "hole_diameters_missing", "hole_diameters_extra",

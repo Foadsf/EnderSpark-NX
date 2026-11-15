@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_106_XBearingHolderR",
+ "reference": "Parts/Printed parts/Head/xbearingholder right.STEP",
+ "volume": 4119.88,
+ "ref_volume": 4119.79,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -1.0,
+  -0.0,
+  -21.0
+ ],
+ "bbox_max": [
+  20.0,
+  20.0,
+  5.5
+ ],
+ "ref_bbox_min": [
+  -1.0,
+  -0.0,
+  -21.0
+ ],
+ "ref_bbox_max": [
+  20.0,
+  20.0,
+  5.5
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 14,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "7/7",
+ "under_constrained": []
+}

@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_103_XCarriage",
+ "reference": "Parts/Printed parts/Head/xcarriage for v2.STEP",
+ "volume": 9009.65,
+ "ref_volume": 9009.65,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -0.0,
+  -0.0,
+  -34.0
+ ],
+ "bbox_max": [
+  50.0,
+  15.0,
+  7.5
+ ],
+ "ref_bbox_min": [
+  -0.0,
+  -0.0,
+  -34.0
+ ],
+ "ref_bbox_max": [
+  50.0,
+  15.0,
+  7.5
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 8,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "4/4",
+ "under_constrained": []
+}

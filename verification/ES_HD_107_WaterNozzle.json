@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_107_WaterNozzle",
+ "reference": "Parts/Printed parts/Head/water_nozzle.STEP",
+ "volume": 3000.14,
+ "ref_volume": 2901.47,
+ "volume_dev_pct": 3.4,
+ "bbox_min": [
+  -8.0,
+  0.0,
+  -15.336
+ ],
+ "bbox_max": [
+  8.0,
+  25.0,
+  8.0
+ ],
+ "ref_bbox_min": [
+  -8.0,
+  0.0,
+  -15.001
+ ],
+ "ref_bbox_max": [
+  8.0,
+  25.0,
+  8.0
+ ],
+ "bbox_dev_mm": 0.335,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 20,
+ "errors": [],
+ "note": "helical ridge modelled as 5 annular ridges of the same pitch and section (FreeCAD 1.1.4's AdditiveHelix sweeps this section out to r 11.7); rounds r0.2/r0.5 left out; the inlet transition is a ruled loft (upstream: a B-spline blend)",
+ "pass": false,
+ "sketches_fully_constrained": "9/9",
+ "under_constrained": []
+}

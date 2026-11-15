@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_109_Spacer",
+ "reference": "Parts/Printed parts/Head/spacer.STEP",
+ "volume": 3534.29,
+ "ref_volume": 3534.29,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -10.0,
+  -10.0,
+  0.0
+ ],
+ "bbox_max": [
+  10.0,
+  10.0,
+  12.0
+ ],
+ "ref_bbox_min": [
+  -10.0,
+  -10.0,
+  0.0
+ ],
+ "ref_bbox_max": [
+  10.0,
+  10.0,
+  12.0
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 2,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "1/1",
+ "under_constrained": []
+}

@@ -204,7 +204,7 @@ def profile(sk, items):
     n = len(items)
     pts = [_xy(it[1:3]) for it in items]
     area = sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n)) / 2
-    ccw = area > 0
+    ccw = area > 0 or (abs(area) < 1e-9 and all(it[0] == "C" for it in items))
     sgn = 1 if ccw else -1
 
     def unit(a, b):
@@ -230,6 +230,21 @@ def profile(sk, items):
             if (dirx * (c[1] - base[1]) - diry * (c[0] - base[0])) * sgn > 0:
                 return t
         return t
+
+    def common_tangent(c1, r1, c2, r2):
+        """Points (p1, p2) of the line from circle 1 to circle 2 with both on the material side."""
+        dx, dy = c2[0] - c1[0], c2[1] - c1[1]
+        Lc = math.hypot(dx, dy)
+        th = math.acos(max(-1.0, min(1.0, (r2 - r1) / Lc)))
+        base = math.atan2(dy, dx)
+        for s in (1, -1):
+            nx, ny = math.cos(base + s * th), math.sin(base + s * th)     # normal from the line to the centres
+            if sgn < 0:
+                pass
+            dirx, diry = (ny, -nx) if sgn > 0 else (-ny, nx)              # direction with the centres on the left (CCW)
+            if dirx * dx + diry * dy > 0:
+                return (c1[0] - r1 * nx, c1[1] - r1 * ny), (c2[0] - r2 * nx, c2[1] - r2 * ny)
+        return c1, c2
 
     # ends[i] = (point where the incoming line ends, point where the outgoing line starts, centre, convex)
     ends = [(p, p, None, None) for p in pts]
@@ -263,9 +278,17 @@ def profile(sk, items):
                 c = pts[i]
                 r = _num(it[3])[0]
                 jp, jn = (i - 1) % n, (i + 1) % n
-                qp = ends[jp][1] if items[jp][0] != "P" and ends[jp][2] is not None else pts[jp]
-                qn = ends[jn][0] if items[jn][0] != "P" and ends[jn][2] is not None else pts[jn]
-                ends[i] = (tangent_point(c, r, qp, False), tangent_point(c, r, qn, True), c, True)
+                if items[jp][0] == "C":
+                    a = common_tangent(pts[jp], _num(items[jp][3])[0], c, r)[1]
+                else:
+                    qp = ends[jp][1] if items[jp][0] != "P" and ends[jp][2] is not None else pts[jp]
+                    a = tangent_point(c, r, qp, False)
+                if items[jn][0] == "C":
+                    b = common_tangent(c, r, pts[jn], _num(items[jn][3])[0])[0]
+                else:
+                    qn = ends[jn][0] if items[jn][0] != "P" and ends[jn][2] is not None else pts[jn]
+                    b = tangent_point(c, r, qn, True)
+                ends[i] = (a, b, c, True)
     lines = []
     for i in range(n):
         a = ends[i][1]
@@ -356,6 +379,41 @@ def slot(sk, c1, c2, w):
     fix_point(sk, a1, 3, *c1)
     fix_point(sk, a2, 3, *c2)
     return [a1, a2, l1, l2]
+
+
+def arc_slot(sk, c, R, w, a0, a1):
+    """Slot along an arc about c = (x, y) (numbers or (value, expr)): mean radius R, width w, from angle
+    a0 to a1 (degrees, CCW), round ends. Fully constrained: centre, radii, end angles."""
+    cxv, cyv = _num(c[0])[0], _num(c[1])[0]
+    Rv, Re = _num(R)
+    wv, we = _num(w)
+    A0v, A0e = _num(a0)
+    A1v, A1e = _num(a1)
+    t0, t1 = math.radians(A0v), math.radians(A1v)
+    cen = V(cxv, cyv, 0)
+    ri, ro, rc = Rv - wv / 2, Rv + wv / 2, wv / 2
+    inner = sk.addGeometry(Part.ArcOfCircle(Part.Circle(cen, V(0, 0, 1), ri), t0, t1), False)
+    outer = sk.addGeometry(Part.ArcOfCircle(Part.Circle(cen, V(0, 0, 1), ro), t0, t1), False)
+    c0 = cen + V(math.cos(t0), math.sin(t0), 0) * Rv
+    c1 = cen + V(math.cos(t1), math.sin(t1), 0) * Rv
+    cap0 = sk.addGeometry(Part.ArcOfCircle(Part.Circle(c0, V(0, 0, 1), rc), t0 + math.pi, t0 + 2 * math.pi), False)
+    cap1 = sk.addGeometry(Part.ArcOfCircle(Part.Circle(c1, V(0, 0, 1), rc), t1, t1 + math.pi), False)
+    C = Sketcher.Constraint
+    _con(sk, C("Coincident", outer, 3, inner, 3))
+    _con(sk, C("Tangent", inner, 1, cap0, 1))
+    _con(sk, C("Tangent", cap0, 2, outer, 1))
+    _con(sk, C("Tangent", outer, 2, cap1, 1))
+    _con(sk, C("Tangent", cap1, 2, inner, 2))
+    _con(sk, C("Radius", inner, ri), f"({Re}) - ({we}) / 2" if Re and we else None)
+    _con(sk, C("Radius", outer, ro), f"({Re}) + ({we}) / 2" if Re and we else None)
+    fix_point(sk, inner, 3, c[0], c[1])
+    # end angles: construction lines from the centre to each cap centre
+    for cap, cc, Av, Ae in ((cap0, c0, A0v, A0e), (cap1, c1, A1v, A1e)):
+        ln = sk.addGeometry(Part.LineSegment(cen, cc), True)
+        _con(sk, C("Coincident", ln, 1, inner, 3))
+        _con(sk, C("Coincident", ln, 2, cap, 3))
+        _con(sk, C("Angle", ln, math.radians(Av)), Ae)
+    return [inner, outer, cap0, cap1]
 
 
 def check_sketch(sk):
@@ -472,7 +530,7 @@ def _cyl_set(shape):
     return out
 
 
-def compare(doc, body, ref_json, tol_vol=0.02, out=None, note=""):
+def compare(doc, body, ref_json, tol_vol=0.02, out=None, note="", tol_bbox=0.05):
     """Compare the body with the upstream STEP measurements; returns a result dict."""
     doc.recompute()
     shp = body.Shape
@@ -496,7 +554,7 @@ def compare(doc, body, ref_json, tol_vol=0.02, out=None, note=""):
         "valid": shp.isValid(), "hole_diameters_missing": missing, "hole_diameters_extra": extra,
         "features": len(body.Group), "errors": errors, "note": note,
     }
-    res["pass"] = bool(abs(vol_dev) <= tol_vol and res["bbox_dev_mm"] <= 0.05 and res["valid"] and len(shp.Solids) == 1
+    res["pass"] = bool(abs(vol_dev) <= tol_vol and res["bbox_dev_mm"] <= tol_bbox and res["valid"] and len(shp.Solids) == 1
                        and not errors)
     if out:
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -505,7 +563,7 @@ def compare(doc, body, ref_json, tol_vol=0.02, out=None, note=""):
     return res
 
 
-def finish(doc, body, ref_json=None, tol_vol=0.02, note=""):
+def finish(doc, body, ref_json=None, tol_vol=0.02, note="", tol_bbox=0.05):
     """Recompute, check every sketch, save, compare with the reference; returns the comparison."""
     solids = [o for o in body.Group if o.isDerivedFrom("PartDesign::Feature") and o.TypeId != "Sketcher::SketchObject"]
     if solids and body.Tip != solids[-1]:
@@ -529,7 +587,8 @@ def finish(doc, body, ref_json=None, tol_vol=0.02, note=""):
     body = doc.getObject(bname)
     res = {"part": doc.Name}
     if ref_json:
-        res = compare(doc, body, ref_json, tol_vol, note=note)
+        res = compare(doc, body, ref_json, tol_vol, note=note, tol_bbox=tol_bbox)
+        res["tolerance"] = {"volume_pct": 100 * tol_vol, "bbox_mm": tol_bbox}
     res["sketches_fully_constrained"] = f"{sum(dof.values())}/{len(dof)}"
     res["under_constrained"] = [k for k, v in dof.items() if not v]
     out = os.path.join(ROOT, "verification", doc.Name + ".json")

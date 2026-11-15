@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_105_XBearingHolderL",
+ "reference": "Parts/Printed parts/Head/xbearingholder left.STEP",
+ "volume": 6510.05,
+ "ref_volume": 6509.95,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -0.0,
+  -0.0,
+  -21.0
+ ],
+ "bbox_max": [
+  21.0,
+  40.0,
+  5.5
+ ],
+ "ref_bbox_min": [
+  0.0,
+  -0.0,
+  -21.0
+ ],
+ "ref_bbox_max": [
+  21.0,
+  40.0,
+  5.5
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 18,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "9/9",
+ "under_constrained": []
+}

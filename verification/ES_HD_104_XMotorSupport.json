@@ -1,0 +1,38 @@
+{
+ "part": "ES_HD_104_XMotorSupport",
+ "reference": "Parts/Printed parts/Head/X motor support.STEP",
+ "volume": 25443.78,
+ "ref_volume": 25443.67,
+ "volume_dev_pct": 0.0,
+ "bbox_min": [
+  -3.0,
+  -4.0,
+  -50.0
+ ],
+ "bbox_max": [
+  45.0,
+  47.0,
+  5.0
+ ],
+ "ref_bbox_min": [
+  -3.0,
+  -4.0,
+  -50.0
+ ],
+ "ref_bbox_max": [
+  45.0,
+  47.0,
+  5.0
+ ],
+ "bbox_dev_mm": 0.0,
+ "solids": 1,
+ "valid": true,
+ "hole_diameters_missing": [],
+ "hole_diameters_extra": [],
+ "features": 8,
+ "errors": [],
+ "note": "",
+ "pass": true,
+ "sketches_fully_constrained": "4/4",
+ "under_constrained": []
+}
