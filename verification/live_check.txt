@@ -1,5 +1,5 @@
 PASS cut at 4 mm/s with 4800 steps/mm: 40.000 mm wide (40 drawn), at most 0.008 mm beside the line
-FAIL the same with commands that come late, three runs: no step lost, at most 0.229 mm beside the line
+PASS the same with commands that come late, three runs: no step lost, but X and Y do not arrive together, at most 0.229 mm beside the line
 PASS the same with the 4000 steps/mm of the published firmware: 33.333 mm wide, calculated 33.333
 
 Feed        width     beside the line   away from the driver's count

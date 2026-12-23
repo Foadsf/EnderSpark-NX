@@ -32,7 +32,7 @@ This is a rebuild of **[EnderSpark](https://github.com/Almostcompletedprojects/E
 
 ## Live: cut a gear on the virtual machine
 
-<p align="center"><a href="live/README.md"><img src="docs/img/live/cut.gif" alt="The MyLibreLab panel cuts a gear while the FreeCAD model of the machine moves" width="900"></a></p>
+<p align="center"><a href="live/README.md"><img src="docs/img/live/cut.gif" alt="The MyLibreLab panel cuts a gear while the machine moves" width="900"></a></p>
 
 The model also runs. NX-Style puts stepper motors on the X and Y slides of the assembly and exports it as one file, a *virtual twin*; [MyLibreLab](https://github.com/MyLibreLab/MyLibreLab) is its control panel. With the published belt and screw the panel cuts a 40 mm gear to 40.000 mm. With the 4000 steps/mm of upstream's published firmware the same gear comes out at **33.33 mm**, and at the firmware's homing speed the simulated motors stall. Both are cheaper to find here than in the water. [Try it, and see what is simulated and what isn't](live/README.md).
 
@@ -260,7 +260,7 @@ All eleven were fixed in NX-Style main during the build; item 8 by bundling a DF
 
 ## Limitations
 
-- **Assembly: checked, not surveyed.** Every joint is now backed by measured contact or coaxial holes, except 4 declared assumptions (see "How the assembly is validated"). Where upstream gives no evidence the arrangement is still a judgement: the X motor's side of the support, the Y carriage's shape, the base's side profiles and the X carriage, which is left out. The FreeCAD assemblies place components with grounded joints at the validated positions. The joint graph with its slides lives in `src/joints.py` and the URDF; FreeCAD-native Slider/Fixed joints on the features are not built.
+- **Assembly: checked, not surveyed.** Every joint is now backed by measured contact or coaxial holes, except 4 declared assumptions (see "How the assembly is validated"). Where upstream gives no evidence the arrangement is still a judgement: the X motor's side of the support, the Y carriage's shape, the base's side profiles and the X carriage, which is left out. The FreeCAD assemblies place components with grounded joints at the validated positions. The joint graph with its slides lives in `src/joints.py` and the URDF; of FreeCAD's own joints only the X and Y sliders are built, in `assy/ES_AS_002_LiveMachine`.
 - The label inlay's font differs from upstream's.
 - On three drawings an automatically placed callout overlaps a dimension: datum A on the wire guide's Ø2 H7, and the control frames on the steel frame's and X holder's seat diameters. The PMI is complete in the model and in the STEP AP242; only the sheet layout needs a manual touch.
 - Purchased parts are simplified envelopes at catalogue dimensions.

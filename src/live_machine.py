@@ -251,11 +251,15 @@ def interference(links, parent):
 
 
 def hide(doc):
-    """Joint markers and element symbols out of the picture."""
+    """Joint markers out of the picture, and the whole machine in it when the file is opened."""
     if App.GuiUp:
         for o in doc.Objects:
             if o.TypeId == "Assembly::JointGroup" or hasattr(o, "JointType") or hasattr(o, "ObjectToGround"):
                 o.ViewObject.Visibility = False
+        import FreeCADGui as Gui
+        for view in Gui.getDocument(doc.Name).mdiViewsOfType("Gui::View3DInventor"):
+            view.viewIsometric()
+            view.fitAll()
 
 
 def main():

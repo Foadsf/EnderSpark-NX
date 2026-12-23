@@ -4,7 +4,7 @@ The CAD model of this repository runs as a *virtual twin*, with a control panel 
 
 ![The panel and the machine during the same cut](../docs/img/live/cut.gif)
 
-*Left: the panel in MyLibreLab. Right: the FreeCAD model, drawn at the positions recorded in the same run.*
+*Left: the panel in MyLibreLab. Right: the machine at the positions recorded in the same run, drawn afterwards from the meshes of the CAD model (`export/urdf`). Blue is the water in the tank, red is the cut so far.*
 
 ## What it found
 
@@ -26,7 +26,7 @@ You need 64 bit Windows, Python 3.9 or newer on the `PATH`, and MyLibreLab with 
 2. START gives the motors power. CUT cuts the gear, which takes about 50 seconds.
 3. Change a setting and cut again. After lost steps, stop and start the diagram: that puts the machine back to its beginning.
 
-To see the model move as well, open `assy/ES_AS_002_LiveMachine.FCStd` in FreeCAD NX-Style ([freecad-nxstyle#97](https://github.com/Foadsf/freecad-nxstyle/pull/97)), start the diagram, and choose *Application > Motion > Machine > Watch Machine* with the port 19110.
+The model in FreeCAD should be able to follow the panel. This way has been tested with other machines, but not yet with this one: open `assy/ES_AS_002_LiveMachine.FCStd` in FreeCAD NX-Style ([freecad-nxstyle#97](https://github.com/Foadsf/freecad-nxstyle/pull/97)), start the diagram, and choose *Application > Motion > Machine > Watch Machine* with the port 19110.
 
 Without MyLibreLab, `python tools/check_live.py` makes the same cuts and compares them with the drawn contour. Its result is in [`verification/live_check.txt`](../verification/live_check.txt).
 
@@ -41,6 +41,8 @@ Without MyLibreLab, `python tools/check_live.py` makes the same cuts and compare
 - Along Y the tank moves and not the wire, so the sign of Y is turned round.
 
 ## What is measured, published and assumed
+
+![The machine during the cut](../docs/img/live/machine.png)
 
 | From | Values |
 |---|---|
@@ -63,7 +65,7 @@ So the feed at which steps are lost, between 6 and 8 mm/s here, is an estimate u
 | `assy/ES_AS_002_LiveMachine.FCStd` | the assembly with joints, motors, sensors and masses |
 | `src/contour.py` | the gear; `python src/contour.py` prints it for *Taught_Positions* |
 | `src/live_machine.py` | builds the assembly from `src/layout.py` and `src/joints.py`, checks it and exports the machine |
-| `src/live_pictures.py` | draws the model at recorded positions |
+| `tools/live_pictures.py` | draws the machine at recorded positions, without FreeCAD and without a graphics card |
 | `tools/check_live.py` | the cuts by script, with cases that must fail |
 
 Build it again with `python tools/fcrun.py nx --gb 6 --timeout 1500 src/live_machine.py`, which needs NX-Style and JModelica.
