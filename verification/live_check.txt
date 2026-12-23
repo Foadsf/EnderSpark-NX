@@ -1,0 +1,22 @@
+PASS cut at 4 mm/s with 4800 steps/mm: 40.000 mm wide (40 drawn), at most 0.008 mm beside the line
+PASS the same with commands that come late, three runs: no step lost, but X and Y do not arrive together, at most 0.229 mm beside the line
+PASS the same with the 4000 steps/mm of the published firmware: 33.333 mm wide, calculated 33.333
+
+Feed        width     beside the line   away from the driver's count
+   2 mm/s   40.001 mm    0.001 mm          0.001 mm
+   3 mm/s   40.000 mm    0.003 mm          0.001 mm
+   4 mm/s   40.000 mm    0.008 mm          0.001 mm
+   5 mm/s   40.000 mm    0.009 mm          0.002 mm
+   6 mm/s   40.000 mm    0.015 mm          0.002 mm
+   8 mm/s    4.029 mm    2.847 mm         47.706 mm
+  10 mm/s    2.169 mm    1.216 mm         49.393 mm
+  15 mm/s    3.040 mm    1.707 mm         46.817 mm
+
+PASS the motors keep up to 6 mm/s, and lose steps at the next one tried
+PASS 40 mm at the firmware's homing speed of 50 mm/s: the driver has counted to -40.00 mm, the head is at -0.20 mm
+PASS head to 50 mm: it is at 50.000 mm
+PASS head to 70 mm, into the tank's wall: the driver has counted to 70.00 mm, the head is at 60.31 mm
+PASS STOP at 10 mm: power off, the head stays at 10.006 mm
+
+Motor torque, its fall with speed and the drag of the slides are assumed (src/live_machine.py), so the feed at
+which steps are lost is an estimate. The other numbers follow from the drive's ratio and the measured travel.

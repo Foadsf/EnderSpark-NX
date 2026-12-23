@@ -27,7 +27,14 @@ This is a rebuild of **[EnderSpark](https://github.com/Almostcompletedprojects/E
 | **Tolerancing** | ISO GPS PMI on six functional parts, STEP AP242 with semantic PMI, A3 drawings that inherit it, and a wire-alignment stack-up |
 | **Release** | Strata versions V1–V3, release packages with checksummed manifests, and two ECOs (ES-YA-204 rev C) |
 | **Assembly** | A joint graph with measured evidence: 43 components, 0 failures, 0 hard interferences; a URDF with the slides' travel |
-| **Findings about upstream** | Y lead screw out of level, wire alignment outside ±0.1 mm, thin printed walls, and a fixture plate that doesn't fit the tank; details [below](#findings-about-upstreams-design) |
+| **Live** | A virtual twin of the X and Y drives with a MyLibreLab panel that cuts a gear, checked by script ([live](live/README.md)) |
+| **Findings about upstream** | Y lead screw out of level, wire alignment outside ±0.1 mm, thin printed walls, a fixture plate that doesn't fit the tank, and steps per mm that don't fit the drive; details [below](#findings-about-upstreams-design) |
+
+## Live: cut a gear on the virtual machine
+
+<p align="center"><a href="live/README.md"><img src="docs/img/live/cut.gif" alt="The MyLibreLab panel cuts a gear while the machine moves" width="900"></a></p>
+
+The model also runs. NX-Style puts stepper motors on the X and Y slides of the assembly and exports it as one file, a *virtual twin*; [MyLibreLab](https://github.com/MyLibreLab/MyLibreLab) is its control panel. With the published belt and screw the panel cuts a 40 mm gear to 40.000 mm. With the 4000 steps/mm of upstream's published firmware the same gear comes out at **33.33 mm**, and at the firmware's homing speed the simulated motors stall. Both are cheaper to find here than in the water. [Try it, and see what is simulated and what isn't](live/README.md).
 
 ## Gallery
 
@@ -83,6 +90,7 @@ This is a rebuild of **[EnderSpark](https://github.com/Almostcompletedprojects/E
 | `params/` | `EnderSpark_Params.FCStd`: the master spreadsheet (alias per driving dimension); `parameters.csv`, the same as a table |
 | `parts/` | The part documents (`.FCStd`) by module: `head/`, `yaxis/`, `tank/`, `ebox/`, `std/` (purchased, simplified), `frame/` (Ender-3 V2 extrusions, nominal) |
 | `assy/` | Assemblies: `ES_AS_000_Machine` (top level), sub-assemblies `ES_AS_100…900`, `ES_AS_001_MachineComponents` (flattened, for component-level analysis) |
+| `live/` | The virtual twin and its control panel, with a guide; `assy/ES_AS_002_LiveMachine` is the assembly behind it |
 | `drawings/` | Drawings of the documented parts, PDF and DXF, with the PMI inherited |
 | `flat/` | Flat patterns and cutting files: steel frame and aluminium holder (DXF), tank panels (DXF, SVG) |
 | `export/step/`, `export/step_ap242/`, `export/urdf/` | STEP of every part and the assemblies; STEP AP242 with semantic PMI of the documented parts; URDF of the machine's joint graph with one mesh per component |
@@ -222,6 +230,7 @@ The Strata store (`.strata/`) is local and not in git. The packages are in git, 
 2. **Wire alignment.** As designed, the upper guide is located through a printed part and a screwed lap joint, which cannot hold ±0.1 mm (stack-up above).
 3. **Printability.** The water nozzle has walls below 0.8 mm, and three head parts have unsupported overhangs in any flat orientation (DFM above).
 4. **The fixture plate does not fit in the tank.** Upstream's plate (`Plate.STEP`) is 232 × 232 mm. Upstream's tank (`Water_container.svg`, Makercase) is 240 mm outside, panels included, with 5 mm tabs, so 5 mm sheet and 230 × 230 mm inside. Laid on the floor, the plate overlaps every wall by 1 mm (clearance found 4 hard interferences of 1 150–1 160 mm³). **Fixed in this rebuild** by a parameter change: `tb_w` and `tb_d` are 244 mm, giving a 234 mm interior and 1 mm clearance on each side of the plate. The plate stays at upstream's size; the tank's cutting files are the 244 mm version.
+5. **Steps per mm.** Upstream's README gives a 1:3 belt and a screw with 2 mm lead. With 200 steps and 16 microsteps that is 4800 steps/mm, but `DEFAULT_AXIS_STEPS_PER_UNIT` in the published `Configuration.h` is 4000 for X and Y, which would cut everything to 83.3 % of its size. One of the two must be out of date (4000 would fit a 1:2.5 belt). Shown on the virtual twin ([live](live/README.md)); not checked on a real machine.
 
 ## NX-Style issues found and reported
 
@@ -251,7 +260,7 @@ All eleven were fixed in NX-Style main during the build; item 8 by bundling a DF
 
 ## Limitations
 
-- **Assembly: checked, not surveyed.** Every joint is now backed by measured contact or coaxial holes, except 4 declared assumptions (see "How the assembly is validated"). Where upstream gives no evidence the arrangement is still a judgement: the X motor's side of the support, the Y carriage's shape, the base's side profiles and the X carriage, which is left out. The FreeCAD assemblies place components with grounded joints at the validated positions. The joint graph with its slides lives in `src/joints.py` and the URDF; FreeCAD-native Slider/Fixed joints on the features are not built.
+- **Assembly: checked, not surveyed.** Every joint is now backed by measured contact or coaxial holes, except 4 declared assumptions (see "How the assembly is validated"). Where upstream gives no evidence the arrangement is still a judgement: the X motor's side of the support, the Y carriage's shape, the base's side profiles and the X carriage, which is left out. The FreeCAD assemblies place components with grounded joints at the validated positions. The joint graph with its slides lives in `src/joints.py` and the URDF; of FreeCAD's own joints only the X and Y sliders are built, in `assy/ES_AS_002_LiveMachine`.
 - The label inlay's font differs from upstream's.
 - On three drawings an automatically placed callout overlaps a dimension: datum A on the wire guide's Ø2 H7, and the control frames on the steel frame's and X holder's seat diameters. The PMI is complete in the model and in the STEP AP242; only the sheet layout needs a manual touch.
 - Purchased parts are simplified envelopes at catalogue dimensions.

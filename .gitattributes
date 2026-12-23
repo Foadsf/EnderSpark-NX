@@ -8,3 +8,7 @@ flat/** -text
 *.step -text
 *.dxf -text
 *.svg -text
+# The live machine and its panel: programs and diagrams as they were written
+*.fmu binary
+*.vlogic binary
+*.gif binary
