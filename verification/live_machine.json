@@ -1,0 +1,92 @@
+{
+ "ok": true,
+ "solver": 0,
+ "moved_by_the_solver": [],
+ "moving": [
+  {
+   "parts": [
+    "Feeder frame",
+    "Steel frame",
+    "Water nozzle",
+    "Wire guide (left arm)",
+    "Wire guide (bottom arm)",
+    "Ceramic bearing (bottom left)",
+    "Ceramic bearing (bottom right, lower wire guide)",
+    "Spacer (behind the bottom-left bearing)",
+    "Extruder motor",
+    "Tensioner motor",
+    "MGN12H block",
+    "X nut",
+    "Wire"
+   ],
+   "mass_kg": 0.826
+  },
+  {
+   "parts": [
+    "Y nut",
+    "Y carriage (simplified)",
+    "Water tank (acrylic, laser cut)",
+    "Water tank (acrylic, laser cut) 2",
+    "Water tank (acrylic, laser cut) 3",
+    "Water tank (acrylic, laser cut) 4",
+    "Water tank (acrylic, laser cut) 5",
+    "Fixture plate",
+    "Corner brace (front left)",
+    "Corner brace (front right)",
+    "Corner brace (back right)",
+    "Corner brace (back left)",
+    "Water in the tank",
+    "Workpiece on its stand"
+   ],
+   "mass_kg": 5.601
+  }
+ ],
+ "steps_per_mm": 4800.0,
+ "description": [
+  "Signal                       Type    Unit    Meaning",
+  "",
+  "From the panel or controller",
+  "enable                       bool            Power for the drives. It must change from false to true; false is the emergency stop",
+  "XMotor.target                int     steps   Position to go to; 4800 steps are 1 mm",
+  "XMotor.rate                  float   steps/s Largest speed on the way to the target (0 to 240000)",
+  "YMotor.target                int     steps   Position to go to; 4800 steps are 1 mm",
+  "YMotor.rate                  float   steps/s Largest speed on the way to the target (0 to 240000)",
+  "",
+  "To the panel or controller",
+  "drives_on                    bool            The drives have power",
+  "fault                        string          Why the drives were switched off",
+  "XMotor.steps                 int     steps   Steps the driver has made",
+  "XMotor.force                 float   N       What the drive puts on X_slide",
+  "YMotor.steps                 int     steps   Steps the driver has made",
+  "YMotor.force                 float   N       What the drive puts on Y_slide",
+  "XAxis.position               float   mm      True position of X_slide",
+  "XAxis.speed                  float   mm/s    True speed of X_slide",
+  "YAxis.position               float   mm      True position of Y_slide",
+  "YAxis.speed                  float   mm/s    True speed of Y_slide"
+ ],
+ "report": [
+  "2 moving link(s), 2 joint(s), 2 degree(s) of freedom, 0 driver(s)",
+  "",
+  "Link                            Mass kg  Centre of mass mm (assembly)        Mass from",
+  "Ground                                   Y bearing + motor holder (aluminium), Y front bearing 698, Y motor, Y pulley 60T (lead screw), Y pulley 20T (motor), Y lead screw, Y rear bearing holder, Y rear bearing 698, MGN12 rail, X motor support (on top of the X beam), X bearing holder left, X bearing holder right, X lead screw (behind the beam), X motor, X pulley 20T (motor), X pulley 60T (lead screw), Y rail 4040, Base crossbar front, Base crossbar rear, Z upright left, Z upright right, Top bar, X beam",
+  "Feeder frame + 12                0.8258  -2.60, -10.83, 266.47               1270 kg/m3, 7850 kg/m3, 1240 kg/m3, 8470 kg/m3, 5000 kg/m3, 3854.81 kg/m3, 5983.87 kg/m3, 1410 kg/m3, 8500 kg/m3",
+  "Y nut + 13                        5.601  1.26, 0.56, 134.28                  1410 kg/m3, 2700 kg/m3, 1190 kg/m3, 1240 kg/m3, 1000 kg/m3",
+  "",
+  "Joint                Kind         Between                                  Position and limits",
+  "X_slide              Slider       Ground - Feeder frame + 12               -2.631e-14 mm (from -51.9 to 60.3)",
+  "Y_slide              Slider       Ground - Y nut + 13                      -2.125e-14 mm (from -90 to 70)"
+ ],
+ "interference_mm3": {
+  "0,0": 0.0,
+  "0,10": 0.0,
+  "20,30": 0.0,
+  "-20,30": 0.0,
+  "0,50": 0.0,
+  "15,45": 0.0,
+  "-15,45": 0.0,
+  "15,15": 0.0,
+  "-15,15": 0.0,
+  "control: the wire in the plate at 0,30": 3.016
+ },
+ "stale_after_reopening": ""
+}
